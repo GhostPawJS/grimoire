@@ -43,7 +43,9 @@ let read_file line =
 
 let is_plain file =
   (file.mode = "100644" || file.mode = "100755")
-  && not (List.exists (function "" | "." | ".." -> true | _ -> false) (Text.split file.name "/"))
+  && List.for_all
+       (function "" | "." | ".." -> false | name -> Paths.is_one_name name)
+       (Text.split file.name "/")
 
 (* The files of the spell with their contents, or [None] if some cannot be restored. *)
 let read_files dir hash path =
@@ -90,7 +92,9 @@ let run (context : Git.context) path reference =
       && (ignore (Safe_path.spell context.root path);
           Git_dir.has_repository dir)
       && (Git_index.check_scope (Git_index.files dir);
-          match restore context dir path reference with restored -> restored | exception _ -> false)
+          match restore context dir path reference with
+          | restored -> restored
+          | exception error when Fault.is_own error -> false)
       && (let message = "rollback " ^ path ^ " to " ^ reference ^ "\n\nGrimoire-Rollback: " ^ reference in
           ignore (Seal.run ~message context [ path ]);
           true))

@@ -43,7 +43,7 @@ let discover root =
               match Files.kind (file (root ^ "/" ^ path)) with
               | File | Directory -> Some { chapter; name; path }
               | Missing | Link | Other -> None
-              | exception _ -> None)
+              | exception error when Fault.is_own error -> None)
           (folders (root ^ "/" ^ chapter)))
       (folders root)
 
@@ -57,12 +57,12 @@ let check_exists root path =
 
 let read_files folder =
   let within name =
-    let path = folder ^ "/" ^ name in
+    let path = Paths.child folder name in
     match Files.kind path with
     | Missing | Link -> []
     | Directory | File | Other ->
         List.filter_map
-          (fun (name, kind) -> if kind = Files.File then Some (path ^ "/" ^ name) else None)
+          (fun (name, kind) -> if kind = Files.File then Some (Paths.child path name) else None)
           (Files.entries path)
   in
   { scripts = within "scripts"; references = within "references"; assets = within "assets" }

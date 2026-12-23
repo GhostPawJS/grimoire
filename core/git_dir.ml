@@ -8,7 +8,7 @@ let belongs_to legacy root =
   let configured =
     match Git.query legacy [ "config"; "--get"; "core.worktree" ] with
     | out -> Text.trim (Blob.text out)
-    | exception _ -> ""
+    | exception error when Fault.is_own error -> ""
   in
   if configured <> "" then Paths.resolve legacy configured = Paths.absolute root
   else
@@ -17,7 +17,11 @@ let belongs_to legacy root =
     |> fun files ->
     Text.split files "\n"
     |> List.for_all (fun file ->
-           file = "" || match Safe_path.inside root file with path -> Files.exists path | exception _ -> false)
+           file = ""
+           ||
+           match Safe_path.inside root file with
+           | path -> Files.exists path
+           | exception error when Fault.is_own error -> false)
 
 let is_safe legacy root =
   match
@@ -26,7 +30,7 @@ let is_safe legacy root =
     belongs
   with
   | belongs -> belongs
-  | exception _ -> false
+  | exception error when Fault.is_own error -> false
 
 (* Releases before 0.5 kept the history beside the root. *)
 let migrate legacy destination root =
@@ -44,7 +48,8 @@ let resolve root = function
       let destination = own root in
       match Files.read_text (Paths.join explicit "MIGRATED_TO") with
       | text when Text.trim text = destination -> destination
-      | _ | (exception _) -> explicit)
+      | _ -> explicit
+      | exception error when Fault.is_own error -> explicit)
   | None ->
       let destination = own root in
       let legacy = Paths.resolve root ("../" ^ name) in

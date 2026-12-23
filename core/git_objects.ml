@@ -4,7 +4,11 @@
 let[@tail_mod_cons] rec split blob at left =
   if left = 0 then []
   else
-    let rec line_end at = if at >= Blob.length blob then raise Exit else if Blob.byte blob at = 10 then at else line_end (at + 1) in
+    let rec line_end at =
+      if at >= Blob.length blob then Fault.other "Unexpected end"
+      else if Blob.byte blob at = 10 then at
+      else line_end (at + 1)
+    in
     let stop = line_end at in
     match Text.split (Blob.text (Blob.sub blob at (stop - at))) " " with
     | [ _; "blob"; size ] when Text.is_digits size ->

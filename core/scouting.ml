@@ -106,7 +106,8 @@ let read_skill ~strict ~is_direct folder inner_path =
 
 let has_own_file folder =
   let file = Paths.join folder "SKILL.md" in
-  Files.exists file && Files.kind file <> Link
+  (* In this order: nobody knows where the link of a stranger leads. *)
+  Files.kind file <> Link && Files.exists file
 
 (** The skills in a folder: itself, or every one below it. *)
 let find_skills ?(strict = false) folder =
@@ -118,7 +119,7 @@ let find_skills ?(strict = false) folder =
         else
           let inner_path = Paths.relative folder full in
           match Safe_path.check_name name with
-          | exception error ->
+          | exception error when Fault.is_own error ->
               let report = { Skill_md.errors = [ Fault.message error ]; warnings = [] } in
               [ { name; description = ""; folder = full; inner_path; report } ]
           | () ->
@@ -222,13 +223,14 @@ let adopt_all ?db ?now ?origin ?strict ?chapter (context : Git.context) folders 
     if Git_dir.has_repository dir then Git_index.check_scope (Git_index.files dir)
   in
   match check () with
-  | exception error -> ([], [ { folder = context.root; error = Fault.message error; is_seal = true } ])
+  | exception error when Fault.is_own error ->
+      ([], [ { folder = context.root; error = Fault.message error; is_seal = true } ])
   | () ->
       List.partition_map
         (fun folder ->
           match adopt ?db ?now ?origin ?strict ?chapter context folder with
           | adoption -> Left adoption
-          | exception error ->
+          | exception error when Fault.is_own error ->
               Right { folder; error = Fault.message error; is_seal = Fault.code error = Some State })
         folders
 
@@ -303,11 +305,12 @@ let original_content (context : Git.context) dir path history =
     | (first : History.entry) :: _ -> (
         match Git_objects.read dir [ first.hash ^ ":" ^ Spell.file path ^ "\n" ] with
         | [ Some blob ] -> Some (Text.trim (Blob.text blob))
-        | _ | (exception _) -> None)
+        | _ -> None
+        | exception error when Fault.is_own error -> None)
   in
   match committed with
   | Some text -> text
-  | None -> ( match Spell.content context.root path with text -> text | exception _ -> "")
+  | None -> ( match Spell.content context.root path with text -> text | exception error when Fault.is_own error -> "")
 
 (* A spell that nobody honed here takes over what its source offers now. *)
 let take_over (context : Git.context) db (provenance : Provenance.t) rank upstream =

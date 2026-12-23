@@ -95,6 +95,6 @@ let read_line () =
   else None
 
 let read_file path =
-  match Files.read_text path with text -> Some text | exception _ -> None
+  match Files.read_text path with text -> Some text | exception error when Fault.is_own error -> None
 
 let home () = match env "HOME" with Some home -> home | None -> user_home ()

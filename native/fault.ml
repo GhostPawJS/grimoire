@@ -50,6 +50,12 @@ let message = function
   | Stack_overflow -> "Maximum call stack size exceeded"
   | error -> Printexc.to_string error
 
+(** Whether the engine or OCaml raised the error. Anything else comes from a signal handler of the
+    program around the library, a timeout for instance, and is not the engine's to answer. *)
+let is_own error =
+  let name = Printexc.exn_slot_name error in
+  (not (String.contains name '.')) || String.starts_with ~prefix:"Grimoire_engine" name
+
 (** The error as shown for unexpected failures: class name and message. *)
 let describe error =
   (match error with Grimoire (code, _) -> class_name code | _ -> "Error") ^ ": " ^ message error

@@ -26,7 +26,8 @@ let build ?chapters (context : Git.context) =
       match if is_wanted place then Skill_md.parse (Spell.content context.root place.path) else Error "" with
       | Ok { frontmatter; body } ->
           Some { place; rank = History.rank ranks place.path; description = frontmatter.description; body }
-      | Error _ | (exception _) -> None)
+      | Error _ -> None
+      | exception error when Fault.is_own error -> None)
     places
   |> sort by_rank
 

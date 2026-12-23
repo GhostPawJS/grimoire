@@ -42,7 +42,8 @@ let duplicates root path description =
         | Ok { frontmatter; _ } ->
             let similarity = Trigrams.similarity wanted (Trigrams.of_text frontmatter.description) in
             if similarity >= Defaults.routing_threshold then Some { existing = place.path; similarity } else None
-        | Error _ | (exception _) -> None)
+        | Error _ -> None
+        | exception error when Fault.is_own error -> None)
     (Spell.discover root)
 
 type inscription = { spell : Spell.t; warnings : duplicate list; no_op : bool }
@@ -101,7 +102,11 @@ let checkpoint context dir has_repository paths message =
   if has_repository then Seal.checkpoint context dir paths message
 
 (* A spell that comes from another place of this library is no longer what its source offers. *)
-let detach db path = Option.iter (fun db -> ignore (try Provenance.try_update db path Provenance.local with _ -> false)) db
+let detach db path =
+  Option.iter
+    (fun db ->
+      ignore (try Provenance.try_update db path Provenance.local with error when Fault.is_own error -> false))
+    db
 
 (* Gives the front matter of a moved spell its new name, and leaves the rest as it is written. *)
 let rename_field content name =
@@ -194,5 +199,5 @@ let delete ?db (context : Git.context) path =
       Option.iter
         (fun db ->
           Db.run db "DELETE FROM spell_events WHERE spell = ?" [ Db.of_text path ];
-          ignore (try Provenance.try_delete db path with _ -> false))
+          ignore (try Provenance.try_delete db path with error when Fault.is_own error -> false))
         db)

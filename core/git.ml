@@ -28,14 +28,17 @@ let is_available () =
   match !available with
   | Some known -> known
   | None ->
+      let answers () = (Program.start ~timeout:limit "git" [ "--version" ]).code = 0 in
       let found =
-        match search_path () with
-        | None | (exception _) -> false
-        | Some path when is_placeholder path -> (
-            match Program.start ~timeout:limit "git" [ "--version" ] with
-            | outcome -> outcome.code = 0
-            | exception _ -> false)
-        | Some _ -> true
+        match
+          (* Windows has rules of its own for finding programs. *)
+          if Paths.is_windows () then answers ()
+          else match search_path () with
+            | None -> false
+            | Some path -> (not (is_placeholder path)) || answers ()
+        with
+        | found -> found
+        | exception error when Fault.is_own error -> false
       in
       available := Some found;
       found
@@ -83,7 +86,7 @@ let work ?shown context dir arguments =
 (* Whether some file sets an address, as far as that can be told without Git. *)
 let has_address path =
   match Files.read_text path with
-  | exception _ -> `Unset
+  | exception error when Fault.is_own error -> `Unset
   | text ->
       let lines = List.map Text.trim (Text.split text "\n") in
       let value line =
@@ -108,13 +111,16 @@ let has_address path =
 
 let is_set name = Host.env name <> None
 
+let nobody = [ "-c"; "user.name=grimoire"; "-c"; "user.email=grimoire@localhost" ]
+
 (** What a commit needs if nobody has told Git who is writing. *)
 let identity dir =
   let home = Host.home () in
   let ask () =
     match query dir [ "config"; "user.email" ] with
     | out when Text.trim (Blob.text out) <> "" -> []
-    | _ | (exception _) -> [ "-c"; "user.name=grimoire"; "-c"; "user.email=grimoire@localhost" ]
+    | _ -> nobody
+    | exception error when Fault.is_own error -> nobody
   in
   if List.exists is_set [ "GIT_CONFIG_COUNT"; "GIT_CONFIG_PARAMETERS"; "GIT_CONFIG_GLOBAL"; "XDG_CONFIG_HOME" ] then ask ()
   else
@@ -126,7 +132,11 @@ let identity dir =
 (* After every commit, Git starts another process that looks whether it is time to tidy up. These are
    its own signs for that, so the process is only needed when they show. *)
 let tidying dir =
-  let count name = match Files.entries (Paths.join dir name) with found -> List.length found | exception _ -> 0 in
+  let count name =
+    match Files.entries (Paths.join dir name) with
+    | found -> List.length found
+    | exception error when Fault.is_own error -> 0
+  in
   if count "objects/17" > 26 || count "objects/pack" > 100 then []
   else [ "-c"; "maintenance.auto=false"; "-c"; "gc.auto=0" ]
 

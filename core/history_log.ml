@@ -79,14 +79,17 @@ let read_chunks blob =
   if size >= start && Blob.text (Blob.sub blob 0 start) = header then go no_commits start
   else no_commits
 
-let load path = match Files.read_blob path with blob -> read_chunks blob | exception _ -> no_commits
+let load path =
+  match Files.read_blob path with blob -> read_chunks blob | exception error when Fault.is_own error -> no_commits
 
 let replace path content =
   let draft = Lock.draft path in
   try
     Files.write_blob draft content;
     Files.rename draft path
-  with _ -> ( try Files.remove draft with _ -> ())
+  with error ->
+    (try Files.remove draft with _ -> ());
+    if not (Fault.is_own error) then Fault.rethrow error
 
 (* Whether a file still starts with these answers. Another process may have put other ones there, even
    ones that reach as far. *)
@@ -97,7 +100,7 @@ let starts_with known blob =
 (* Only a holder of the lock may add to the file; everybody else replaces it as a whole. A chunk that
    ends up in a file it does not continue is not read, and the next one to save removes it. *)
 let save dir path known chunk =
-  let complete = match Files.size path with size -> size = known.size | exception _ -> false in
+  let complete = match Files.size path with size -> size = known.size | exception error when Fault.is_own error -> false in
   if known.size = 0 then replace path (Blob.join (Blob.of_text header) chunk)
   else if complete && Lock.is_held dir then Files.append path chunk
   else
@@ -122,13 +125,14 @@ let extend dir path known head =
       if known.head = "" then None
       else match answer known [ known.head ^ ".." ^ head ] with
         | (_, _, found) as newer when leads_to known.head found -> Some newer
-        | _ | (exception _) -> None
+        | _ -> None
+        | exception error when Fault.is_own error -> None
     in
     match newer with Some newer -> newer | None -> answer no_commits [ head ]
   in
   let line = chunk_head known.head head (Blob.length out) in
   let chunk = Blob.join (Blob.of_text line) out in
-  (try save dir path known chunk with _ -> ());
+  (try save dir path known chunk with error when Fault.is_own error -> ());
   let start = if known.size = 0 then Text.length header else known.size in
   {
     head;

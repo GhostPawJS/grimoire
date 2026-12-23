@@ -15,6 +15,11 @@ let draft path = Text.concat "." [ path; Num.show (Host.process_id ()); Num.show
 let stale_after = 60_000.
 let patience = 10_000.
 
+let is_old path =
+  match Files.modified path with
+  | time -> Clock.now () -. time > stale_after
+  | exception error when Fault.is_own error -> false
+
 (** Whether the lock was left behind: its process is gone, or it is older than any real one. *)
 let is_abandoned path =
   match
@@ -23,11 +28,9 @@ let is_abandoned path =
     if Json.is_number id && Json.is_number time then Some (Json.to_int id, Json.to_number time) else None
   with
   | Some (id, time) -> Clock.now () -. time > stale_after || not (Host.is_running id)
-  | None | (exception _) -> (
-      (* Its writer may still be filling it in. *)
-      match Files.modified path with
-      | time -> Clock.now () -. time > stale_after
-      | exception _ -> false)
+  (* Its writer may still be filling it in. *)
+  | None -> is_old path
+  | exception error when Fault.is_own error -> is_old path
 
 let content () =
   Json.print
@@ -46,6 +49,7 @@ let create path ~is_ours =
     | exception error ->
         Files.remove draft;
         (* Some file systems give no second names. *)
+        if not (Fault.is_own error) then Fault.rethrow error;
         if Fault.system error <> "EEXIST" then is_ours := Files.create_new path (content ()));
   !is_ours
 
@@ -56,8 +60,7 @@ let take_away path =
   if Files.create_new guard "" then (
     if is_abandoned path then Files.remove path;
     Files.remove guard)
-  else if match Files.modified guard with time -> Clock.now () -. time > stale_after | exception _ -> false
-  then Files.remove guard
+  else if is_old guard then Files.remove guard
 
 let acquire path ~is_ours =
   let start = Clock.now () in

@@ -9,7 +9,9 @@ let record dir spell content =
 (** The SKILL.md of spells as last committed. *)
 let committed dir spells =
   let names = List.map (fun spell -> "HEAD:" ^ Spell.file spell ^ "\n") spells in
-  match Git_objects.read dir names with contents -> contents | exception _ -> List.map (fun _ -> None) spells
+  match Git_objects.read dir names with
+  | contents -> contents
+  | exception error when Fault.is_own error -> List.map (fun _ -> None) spells
 
 (** The spells whose SKILL.md was changed since a tool wrote it. *)
 let direct_edits (context : Git.context) spells =
@@ -21,7 +23,7 @@ let direct_edits (context : Git.context) spells =
       let content = Files.read_text file in
       match Files.read_text (path dir spell) with
       | known -> if known <> Blob.hash content then `Yes else `No
-      | exception _ -> `Unknown content
+      | exception error when Fault.is_own error -> `Unknown content
   in
   let looked = List.map (fun spell -> (spell, look spell)) spells in
   let unknown = List.filter_map (function spell, `Unknown content -> Some (spell, content) | _ -> None) looked in

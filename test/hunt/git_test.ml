@@ -64,7 +64,7 @@ let%prop "a damaged index is read or left to Git [budget 5s: 2,000 files]" =
       let index = Lazy.force index in
       let bytes = Bytes.of_string index in
       Bytes.set bytes (at mod Bytes.length bytes) by;
-      let is_read index = match Git_index.parse index with _ -> true | exception (Exit | Invalid_argument _) -> true in
+      let is_read index = match Git_index.parse index with _ -> true | exception (Fault.Other _ | Invalid_argument _) -> true in
       is_read (Bytes.to_string bytes) && is_read (String.sub index 0 (at mod String.length index)))
 
 (* {1 History} *)

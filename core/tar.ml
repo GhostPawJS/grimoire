@@ -122,7 +122,8 @@ let inner_path name =
   match List.filter (( <> ) "") (Text.split name "/") with
   | [] | [ _ ] -> None
   | _ :: parts ->
-      if List.mem ".." parts || Text.contains name "\000" then refuse ("its entry " ^ name ^ " leads outside");
+      if List.mem ".." parts || Text.contains name "\000" || not (List.for_all Paths.is_one_name parts) then
+        refuse ("its entry " ^ name ^ " leads outside");
       ( match List.filter (( <> ) ".") parts with [] -> None | parts -> Some (Text.concat "/" parts))
 
 let make_folder folder path = Files.make_directories (Safe_path.inside folder path)
@@ -147,7 +148,10 @@ let unpack_entry blob folder entry path =
         (make_room folder path)
         (Blob.sub blob entry.start entry.size)
   (* Nothing is ever written or read through a link, wherever it leads. *)
-  | Soft_link -> Files.make_link entry.target (make_room folder path)
+  | Soft_link ->
+      if Paths.is_windows () && (Paths.is_absolute entry.target || not (List.for_all Paths.is_one_name (Text.split entry.target "/")))
+      then refuse ("its entry " ^ entry.name ^ " leads outside");
+      Files.make_link entry.target (make_room folder path)
   | Hard_link -> (
       match inner_path entry.target with
       | None -> refuse ("its entry " ^ entry.name ^ " leads outside")

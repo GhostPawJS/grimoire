@@ -8,7 +8,7 @@ let inner value = if Text.length value < 2 then "" else Text.sub value 1 (Text.l
 
 let strip_quotes value =
   if Text.starts_with value "\"" && Text.ends_with value "\"" then
-    match Json.parse value with parsed -> Json.to_text parsed | exception _ -> inner value
+    match Json.parse value with parsed -> Json.to_text parsed | exception error when Fault.is_own error -> inner value
   else if Text.starts_with value "'" && Text.ends_with value "'" then Text.replace_all (inner value) "''" "'"
   else value
 

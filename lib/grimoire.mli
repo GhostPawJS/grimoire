@@ -18,9 +18,8 @@
     behind the [ghostpaw-grimoire] command line and npm package, and all of them may use a library at
     the same time. The program [git] keeps the history; without it, everything else still works.
     Times are milliseconds since 1970; [now] defaults to the clock. Every function may raise the
-    exceptions below. An exception from a signal handler, such as a timeout, leaves the library as
-    usable as before. It counts as a failure of the step it interrupts, so it may show up inside an
-    {!Error}, and a change of files may not be sealed yet. *)
+    exceptions below. An exception from a signal handler, such as a timeout, comes out as it is and
+    leaves the library as usable as before; a change of files may not be sealed yet. *)
 
 (** {1 Libraries} *)
 

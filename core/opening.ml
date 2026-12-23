@@ -69,7 +69,7 @@ let make_folder path =
   let folder = Paths.dirname path in
   match Files.make_directories folder with
   | () -> ()
-  | exception error ->
+  | exception error when Fault.is_own error ->
       let reason =
         match Fault.system error with
         | "ENOTDIR" | "EEXIST" -> "a path component is not a directory"

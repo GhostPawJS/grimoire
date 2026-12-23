@@ -52,3 +52,18 @@ let relative from target =
   in
   let up, down = apart (parts from, parts target) in
   String.concat "/" (List.map (fun _ -> "..") up @ down)
+
+(* {1 Separators} *)
+
+(** Whether paths are those of Windows. *)
+let is_windows () = false
+
+(** The names that a path consists of, one that {!relative} answers for instance. *)
+let parts path = List.filter (( <> ) "") (String.split_on_char '/' path)
+
+(** The path of something in a folder. *)
+let child folder name = if String.ends_with ~suffix:"/" folder then folder ^ name else folder ^ "/" ^ name
+
+(** Whether a name between slashes is one name here as well. On Windows, others may lead to another
+    folder, drive or stream. *)
+let is_one_name (_ : string) = true

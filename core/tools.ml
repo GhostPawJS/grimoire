@@ -551,7 +551,7 @@ let distill db ids path =
     (fun id ->
       match Notes.distill db id path with
       | () -> Left id
-      | exception _ ->
+      | exception error when Fault.is_own error ->
           Right
             {
               code = "invalid_state";
@@ -686,7 +686,7 @@ let manage_spell =
       if path = "" then None
       else match write_data context ~verbose:(is_set input "verbose") path with
       | data -> Some data
-      | exception _ -> None
+      | exception error when Fault.is_own error -> None
     in
     (* What is known of a spell before it is deleted or shelved. *)
     let before = describe path in

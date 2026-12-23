@@ -5,7 +5,9 @@ let number blob at =
   lor Blob.byte blob (at + 3)
 
 let rec find_zero blob at =
-  if at >= Blob.length blob then raise Exit else if Blob.byte blob at = 0 then at else find_zero blob (at + 1)
+  if at >= Blob.length blob then Fault.other "Unexpected end"
+  else if Blob.byte blob at = 0 then at
+  else find_zero blob (at + 1)
 
 (* Entries start with 62 bytes of fixed size, or 64 with extended flags. *)
 let entry_head blob at = if Blob.byte blob (at + 60) land 0x40 <> 0 then 64 else 62
@@ -69,7 +71,7 @@ let parse blob =
 let uses_other_hash dir =
   match Files.read_text (Paths.join dir "config") with
   | config -> Text.contains (Text.lowercase config) "objectformat"
-  | exception _ -> true
+  | exception error when Fault.is_own error -> true
 
 let is_set name = match Host.env name with Some value -> value <> "" | None -> false
 
@@ -82,11 +84,12 @@ let files dir =
   if is_set "GIT_INDEX_FILE" || uses_other_hash dir then ask_git dir
   else
     match Files.read_blob path with
-    | exception error -> if Fault.system error = "ENOENT" then [] else ask_git dir
+    | exception error when Fault.is_own error -> if Fault.system error = "ENOENT" then [] else ask_git dir
     | blob -> (
         match parse blob with
         | Some names -> List.map Blob.text names
-        | None | (exception _) -> ask_git dir)
+        | None -> ask_git dir
+        | exception error when Fault.is_own error -> ask_git dir)
 
 (** The files among [files] below the folder [path]. *)
 let below files path = List.filter (fun file -> Text.starts_with file (path ^ "/")) files

@@ -74,7 +74,7 @@ let ranks dir =
   if not (Git.is_available ()) then no_ranks
   else
     match History_log.commits dir with
-    | exception _ -> no_ranks
+    | exception error when Fault.is_own error -> no_ranks
     | commits ->
         let known, counts = !counted in
         if known == commits then counts
@@ -102,7 +102,7 @@ let touches path entry = List.exists (fun file -> Text.starts_with file (path ^ 
 
 let commits dir =
   if not (Git.is_available ()) then []
-  else match History_log.commits dir with commits -> commits | exception _ -> []
+  else match History_log.commits dir with commits -> commits | exception error when Fault.is_own error -> []
 
 (** All commits, or those that a spell went through under any of its names; newest first. *)
 let entries ?path dir =

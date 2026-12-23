@@ -1,8 +1,16 @@
-// Smoke test for a built SEA binary: version, a SQLite write and read, and an
-// MCP initialize + tools/list round trip over stdio.
+// Smoke test for a built SEA binary: version, a SQLite write and read, history in
+// Git, a link out of the spell root, and an MCP initialize + tools/list round trip over stdio.
 //   node scripts/sea/smoke.mjs [path-to-binary]   (default: this host's build in dist-sea/)
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	symlinkSync,
+	writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -58,6 +66,38 @@ const added = JSON.parse(
 if (!added.ok) fail(`write failed: ${JSON.stringify(added)}`);
 const found = JSON.parse(run(['review', 'notes', '--db', db, '--json']));
 if (found.data?.notes?.length !== 1) fail(`read failed: ${JSON.stringify(found)}`);
+
+// History needs git, links must not lead out of the root: both depend on how a system writes paths.
+const root = join(dir, 'spells');
+const outside = join(dir, 'outside', 'two');
+const skill = (name, body) => `---\nname: ${name}\ndescription: Smoke\n---\n${body}\n`;
+const file = (name, text) => {
+	writeFileSync(join(dir, name), text);
+	return `@${join(dir, name)}`;
+};
+const state = ['--db', db, '--json'];
+run(['spell', 'inscribe', 'smoke', '--content', file('one.md', skill('smoke', 'One')), ...state]);
+run([
+	'spell',
+	'update',
+	'general/smoke',
+	'--content',
+	file('two.md', skill('smoke', 'Two')),
+	...state,
+]);
+run(['spell', 'hone', 'general/smoke', ...state]);
+const honed = JSON.parse(run(['inspect', 'general/smoke', ...state])).data;
+if (honed?.spell?.rank !== 2 || honed.history?.length !== 2)
+	fail(`no history: ${JSON.stringify(honed)}`);
+mkdirSync(outside, { recursive: true });
+writeFileSync(join(outside, 'SKILL.md'), skill('two', 'Outside'));
+symlinkSync(join(dir, 'outside'), join(root, 'linked'), 'junction');
+const crossed = spawnSync(binary, ['spell', 'delete', 'linked/two', ...state], {
+	encoding: 'utf8',
+	env,
+});
+if (crossed.status === 0 || !existsSync(join(outside, 'SKILL.md')))
+	fail('a link led out of the root');
 
 const tools = await new Promise((done) => {
 	const child = spawn(binary, ['mcp', '--db', db], {

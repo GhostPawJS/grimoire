@@ -176,7 +176,7 @@ let%test_unit "a signal handler may raise at any time [budget 60s: hundreds of t
            timer (0.00001 +. Random.float limit);
            work ();
            is_armed := false
-         with Timeout | Grimoire.Error _ -> incr interrupted);
+         with Timeout -> incr interrupted);
         is_armed := false;
         timer 0.
       in
@@ -205,3 +205,62 @@ let%test_unit "a signal handler may raise at any time [budget 60s: hundreds of t
       check "sealed" ((Grimoire.seal library ~message:"last" []).paths = [ "general/one" ]);
       check "noted" (Grimoire.drop_note library ~source:"practice" "last" > 0);
       check "without waiting" (Unix.gettimeofday () -. start < 5.))
+
+let%test_unit "nothing mistakes a caller's timeout for an answer [budget 60s: hundreds of timeouts, some of them in Git]" =
+  with_library (fun library ->
+      for index = 1 to 12 do
+        let name = Printf.sprintf "tea-%d" index in
+        ignore (Grimoire.inscribe library ~name (skill ~description:("Brew tea number " ^ string_of_int index) name))
+      done;
+      let call tool fields () = ignore (Grimoire.call library tool (Record fields)) in
+      let calls =
+        [
+          ("search", 300, fun () -> ignore (Grimoire.search library "brew tea"));
+          ("list", 300, fun () -> ignore (Grimoire.list library));
+          ("validate", 300, fun () -> ignore (Grimoire.validate_all library ()));
+          ("history", 200, fun () -> ignore (Grimoire.history ~path:"general/tea-1" library));
+          ("search tool", 200, call "search_grimoire" [ ("query", Text "brew tea") ]);
+          ("catalogue", 200, call "run_catalogue" []);
+          ("pending", 60, fun () -> ignore (Grimoire.pending library));
+          ( "seal", 40, fun () ->
+              Grimoire.update library "general/tea-1" (skill ~body:(string_of_float (Unix.gettimeofday ())) "tea-1");
+              ignore (Grimoire.seal library []) );
+          ("bad note", 200, fun () -> for _ = 1 to 50 do call "hone_spell" [ ("noteIds", List [ Number 99. ]) ] () done);
+        ]
+      in
+      let timer after = ignore (Unix.setitimer ITIMER_REAL { it_interval = 0.; it_value = after }) in
+      let is_armed = ref false and has_raised = ref false in
+      let before =
+        Sys.signal Sys.sigalrm
+          (Signal_handle (fun _ -> if !is_armed then (is_armed := false; has_raised := true; raise Timeout)))
+      in
+      let swallowed (name, times, call) =
+        let started = Unix.gettimeofday () in
+        for _ = 1 to 5 do call () done;
+        let usual = (Unix.gettimeofday () -. started) /. 5. in
+        let missing = ref 0 and interrupted = ref 0 in
+        for _ = 1 to times do
+          has_raised := false;
+          (try
+             is_armed := true;
+             timer (0.00001 +. Random.float usual);
+             call ();
+             is_armed := false;
+             if !has_raised then incr missing
+           with
+          | Timeout -> incr interrupted
+          | error -> check (name ^ " raised " ^ Printexc.to_string error) false);
+          timer 0.
+        done;
+        check (Printf.sprintf "%s is interrupted often enough: %d" name !interrupted) (10 * !interrupted > times);
+        if !missing = 0 then None else Some (Printf.sprintf "%s: %d of %d" name !missing (!missing + !interrupted))
+      in
+      let swallowed =
+        Fun.protect
+          ~finally:(fun () ->
+            is_armed := false;
+            timer 0.;
+            Sys.set_signal Sys.sigalrm before)
+          (fun () -> List.filter_map swallowed calls)
+      in
+      check (String.concat ", " swallowed) (swallowed = []))

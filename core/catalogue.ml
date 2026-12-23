@@ -132,7 +132,7 @@ type finding = { path : string; parsed : Skill_md.t option; state : staleness; i
 
 let examine db options events root (place : Spell.place) =
   match Spell.content root place.path with
-  | exception _ -> None
+  | exception error when Fault.is_own error -> None
   | content ->
       let parsed = Skill_md.parse content in
       let lines = float_of_int (Skill_md.body_lines content parsed) in

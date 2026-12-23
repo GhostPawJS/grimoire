@@ -58,7 +58,7 @@ let changes (context : Git.context) ?path () =
   if not (Git.is_available ()) then []
   else
     match Git.work context (Git_dir.of_context context) ("status" :: "--porcelain" :: "-uall" :: own_files) with
-    | exception _ -> []
+    | exception error when Fault.is_own error -> []
     | out -> group (List.filter_map (fun line -> if Text.length line > 3 then read line else None) (Text.split (Text.trim_end out) "\n"))
 
 (** What Git shows as changed in a spell; nothing if it fails. *)
@@ -68,7 +68,7 @@ let diff (context : Git.context) path =
   else
     match Git.work context (Git_dir.of_context context) [ "diff"; "--"; path ^ "/" ] with
     | out -> Text.trim out
-    | exception _ -> ""
+    | exception error when Fault.is_own error -> ""
 
 (** The spells with something to commit. *)
 let pending context =
@@ -142,7 +142,7 @@ let commit (context : Git.context) dir paths message =
       match History.commits dir with
       | latest :: _ -> changed_among paths (List.map unquote (History.entry latest).files)
       | [] -> paths)
-  | exception error ->
+  | exception error when Fault.is_own error ->
       (* Git also refuses when there is nothing to commit. *)
       if not adding then add context dir scoped;
       let staged = Git.work context dir ("diff" :: "--cached" :: "--name-only" :: "-z" :: "--" :: scoped) in
@@ -180,6 +180,7 @@ let run ?db ?message context paths =
     | exception error -> (
         match Fault.code error with
         | Some (Not_found | State | Validation) -> Fault.rethrow error
+        | _ when not (Fault.is_own error) -> Fault.rethrow error
         | _ ->
             Fault.raise_ State
               ("Could not seal spell changes: " ^ Fault.message error

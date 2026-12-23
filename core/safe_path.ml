@@ -60,18 +60,22 @@ let real_root root =
   | real -> real
   | exception error -> if Fault.system error = "ENOENT" then root else Fault.rethrow error
 
+(** The names that lead from one folder down to [target], or [None] if it is somewhere else. *)
+let way_down folder target =
+  let way = Paths.relative folder target in
+  match Paths.parts way with
+  | ".." :: _ -> None
+  | _ when Paths.is_absolute way -> None
+  | parts -> Some parts
+
 (** Resolves [path] below [root] and refuses links and special files on the way. *)
 let inside root path =
   let base = real_root root in
   let target = Paths.resolve base path in
-  let relative = Paths.relative base target in
-  let parts = if relative = "" then [] else Text.split relative "/" in
-  if (match parts with ".." :: _ -> true | _ -> false) then
-    invalid ("path " ^ target ^ " must stay inside the root");
   let rec walk current = function
     | [] -> ()
     | part :: rest -> (
-        let current = if current = "/" then "/" ^ part else current ^ "/" ^ part in
+        let current = Paths.child current part in
         match Files.kind current with
         | Files.Missing -> ()
         | Link -> invalid ("path " ^ current ^ " resolves through a symbolic link")
@@ -79,8 +83,11 @@ let inside root path =
         | File when rest = [] -> ()
         | File | Other -> invalid ("path " ^ current ^ " must be a regular file or directory"))
   in
-  walk base parts;
-  target
+  match way_down base target with
+  | None -> invalid ("path " ^ target ^ " must stay inside the root")
+  | Some parts ->
+      walk base parts;
+      target
 
 let spell ?strict root path =
   ignore (parse ?strict path);
@@ -94,7 +101,7 @@ let files root paths =
     | File -> shown :: found
     | Directory ->
         List.fold_left
-          (fun found (name, kind) -> visit found (shown ^ "/" ^ name) (absolute ^ "/" ^ name) kind)
+          (fun found (name, kind) -> visit found (shown ^ "/" ^ name) (Paths.child absolute name) kind)
           found (Files.entries absolute)
     | Link -> invalid ("path " ^ absolute ^ " resolves through a symbolic link")
     | Other -> invalid ("path " ^ absolute ^ " must be a regular file or directory")

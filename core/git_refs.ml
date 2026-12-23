@@ -14,11 +14,11 @@ let is_hash text =
 let ask_git dir =
   match Git.query dir [ "rev-parse"; "--verify"; "HEAD" ] with
   | out -> Some (Text.trim (Blob.text out))
-  | exception _ -> None
+  | exception error when Fault.is_own error -> None
 
 let packed dir name =
   match Files.read_text (Paths.join dir "packed-refs") with
-  | exception _ -> None
+  | exception error when Fault.is_own error -> None
   | text ->
       List.find_map
         (fun line ->
@@ -30,12 +30,13 @@ let packed dir name =
 (** The commit at HEAD; [None] before the first one. *)
 let head dir =
   match Text.trim (Files.read_text (Paths.join dir "HEAD")) with
-  | exception _ -> None
+  | exception error when Fault.is_own error -> None
   | text when is_hash text -> Some text
   | text when Text.starts_with text "ref: refs/heads/" && not (Text.contains text ".invalid") -> (
       let name = Text.from text 5 in
       match Text.trim (Files.read_text (Paths.join dir name)) with
       | hash when is_hash hash -> Some hash
       | _ -> ask_git dir
-      | exception _ -> ( match packed dir name with Some hash -> Some hash | None -> ask_git dir))
+      | exception error when Fault.is_own error -> (
+          match packed dir name with Some hash -> Some hash | None -> ask_git dir))
   | _ -> ask_git dir

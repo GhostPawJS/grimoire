@@ -41,7 +41,8 @@ let kinds = [| Missing; File; Directory; Link; Other |]
 let kind path = kinds.(status path ~follow:false)
 
 (** The kind of what the path leads to; missing as well when it cannot be told. *)
-let target path = match status path ~follow:true with kind -> kinds.(kind) | exception _ -> Missing
+let target path =
+  match status path ~follow:true with kind -> kinds.(kind) | exception error when Fault.is_own error -> Missing
 
 let exists path = target path <> Missing
 

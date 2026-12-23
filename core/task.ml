@@ -22,17 +22,21 @@ let rec bind task next =
 let ( let* ) = bind
 let map task f = bind task (fun value -> Done (f value))
 
-(** Handles whatever [start] raises, at once or after a response. *)
-let rec catch start handle =
+(* Handles whatever [start] raises, at once or after a response. *)
+let rec intercept start handle =
   match start () with
   | Done _ as ended -> ended
-  | Fetch (request, rest) -> Fetch (request, fun outcome -> catch (fun () -> rest outcome) handle)
+  | Fetch (request, rest) -> Fetch (request, fun outcome -> intercept (fun () -> rest outcome) handle)
   | exception error -> handle error
+
+(** Answers an error of [start] with [handle], but none that a caller's signal handler raised. *)
+let catch start handle =
+  intercept start (fun error -> if Fault.is_own error then handle error else Fault.rethrow error)
 
 (** Runs [finally] once the work has ended, one way or another. *)
 let protect ~finally start =
   let ended =
-    catch
+    intercept
       (fun () -> map (start ()) Result.ok)
       (fun error -> Done (Error error))
   in

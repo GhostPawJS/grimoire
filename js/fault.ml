@@ -113,4 +113,7 @@ let message_of : Js.Exn.t -> string =
 
 let message = function Js.Exn.Error error -> message_of error | error -> display error
 
+(** Always, as nothing can interrupt JavaScript. *)
+let is_own _ = true
+
 let describe = function Js.Exn.Error error -> display error | error -> display error

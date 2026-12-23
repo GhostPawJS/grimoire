@@ -20,6 +20,9 @@ DIR="${GHOSTPAW_INSTALL_DIR:-$HOME/.local/bin}"
 
 while [ $# -gt 0 ]; do
 	case "$1" in
+	--version | --dir) [ $# -gt 1 ] || { echo "install.sh: $1 needs a value" >&2; exit 2; } ;;
+	esac
+	case "$1" in
 	--target)
 		TARGET="${2-}"
 		case "$TARGET" in

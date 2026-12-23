@@ -352,7 +352,7 @@ let read_object () =
   if Text.is_blank raw then []
   else
     match Json.parse raw with
-    | exception _ -> Args.usage_error "Invalid stdin JSON"
+    | exception error when Fault.is_own error -> Args.usage_error "Invalid stdin JSON"
     | json when Json.is_object json -> Json.fields json
     | _ -> Args.usage_error "Expected stdin JSON object"
 
