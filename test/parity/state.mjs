@@ -56,6 +56,9 @@ function rows(path) {
 				all.push(`${name} ${JSON.stringify(row)}`);
 		}
 		return all;
+	} catch (error) {
+		if (error.errstr !== 'file is not a database') throw error;
+		return [readFileSync(path, 'latin1')];
 	} finally {
 		db.close();
 	}

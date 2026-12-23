@@ -6,7 +6,7 @@
 
 **Agent skills as SKILL.md folders, every improvement sealed as a git commit you can roll back.**
 
-A procedural knowledge engine for Node.js, built on Git, SQLite, and the filesystem.
+A procedural knowledge engine for Node.js, OCaml and the command line, built on Git, SQLite, and the filesystem.
 
 Grimoire treats spells (learned procedures), evidence, versioning, and health
 as one coherent model instead of separate systems. It ships as a single
@@ -133,6 +133,27 @@ const notes = read.pendingNotes(db);
 db.close();
 ```
 
+### OCaml library
+
+The engine itself is an OCaml library with SQLite built in. It works on the same
+folders and files as the command line and the npm package. Pin the repository
+with opam, or vendor it into a dune workspace, and use the library
+`ghostpaw-grimoire` (it needs the headers of libcurl and zlib):
+
+```ocaml
+let () =
+  Grimoire.with_open ~db:"grimoire.db" "spells" (fun grimoire ->
+      let content =
+        "---\nname: release-check\ndescription: Verify a release\n---\n# Release\n\nRun the tests."
+      in
+      let { Grimoire.spell; _ } = Grimoire.inscribe grimoire ~name:"release-check" content in
+      ignore (Grimoire.drop_note grimoire ~source:"practice" "Check the changelog as well");
+      List.iter (fun (hit : Grimoire.hit) -> print_endline hit.path) (Grimoire.search grimoire "verify");
+      print_endline (Grimoire.tier_name spell.rank))
+```
+
+`lib/grimoire.mli` documents every function.
+
 A session with a linux-x64 release binary against a fresh database and spell directory (output piped through `jq` to keep it short):
 
 ![ghostpaw-grimoire 0.6.0: version, writing a SKILL.md, spell inscribe --content @SKILL.md, a note starting with a literal @, review notes, search, inspect history and the spell file on disk](https://raw.githubusercontent.com/GhostPawJS/grimoire/main/docs/assets/cli.png)
@@ -189,10 +210,15 @@ Set `GHOSTPAW_VERIFY=attestation` for attestation verification in `install.sh`.
 Binaries are unsigned; macOS binaries carry an ad-hoc signature. For a browser
 download on macOS, remove quarantine with
 `xattr -d com.apple.quarantine /path/to/ghostpaw-grimoire`.
-Linux binaries require glibc 2.28+; use npx on Alpine.
+Linux binaries after 0.7.4 are fully static and run on any distribution, Alpine
+included; up to 0.7.4 they need glibc 2.28+. macOS binaries link only libraries
+of the system and need macOS 13 or later. `git` stays a separate program: without
+it, spells and evidence work, but there is no history and no rank.
 See the [binary build workflow](.github/workflows/release-binaries.yml).
 
-Archive and binary sizes vary by release; see the assets on the release page.
+The macOS and Linux binaries are native code with SQLite built in, about 5 MB and
+11 MB (Linux also carries its own TLS). The Windows binary embeds Node.js and is
+about 105 MB.
 
 The install check runs on ubuntu-24.04, macos-15 and windows-2025.
 
@@ -497,7 +523,7 @@ surface designed to minimize LLM cognitive load:
 ```ts
 import { tools, skills, soul } from '@ghostpaw/grimoire';
 
-// 10 intent-shaped tools with JSON Schema inputs and structured results
+// 11 intent-shaped tools with JSON Schema inputs and structured results
 const allTools = tools.grimoireTools;
 const searchTool = tools.getGrimoireToolByName('search_grimoire')!;
 const result = await searchTool.handler({ root, db }, { query: 'deploy' });
@@ -546,7 +572,7 @@ so harnesses can wire them without parsing vague prose.
 - **Derived health signals.** Resonance, staleness, dormancy, and health scores are computed at read time from evidence and commit history — never stored as flags.
 - **Intention-shaped writes.** `inscribe`, `seal`, `hone`, `dropNote`, `distill`, `adoptSpell`: operations that say what happened, not generic CRUD.
 - **Additive AI runtime.** `soul` for posture, `tools` for actions, `skills` for workflow guidance — layered over the same direct-code API.
-- **Colocated tests.** Every non-type module has a colocated `.test.ts` file. The documented behavior is backed by executable coverage.
+- **Tested twice.** The same tests run on the npm build and the native binary, next to property tests, a model of all writes, and hostile archives, links and names.
 
 ## Package Surface
 
@@ -575,25 +601,36 @@ import type {
 } from '@ghostpaw/grimoire';
 ```
 
+@@PERF@@
+
 ## Documentation
 
 | Document | Audience |
 |---|---|
 | [HUMAN.md](docs/HUMAN.md) | Human developers using the low-level `read` / `write` API |
 | [LLM.md](docs/LLM.md) | Agent builders wiring `soul`, `tools`, and `skills` into LLM systems |
-| [docs/README.md](docs/README.md) | Architecture overview: model, storage topology, and source layout |
+| [docs/README.md](docs/README.md) | Architecture overview: model and storage topology |
+| [AGENTS.md](AGENTS.md) | Source layout, build and rules for contributors |
 | [docs/entities/](docs/entities/) | Per-concept manuals: spells, notes, events, health, drafts, provenance, registry |
 
 ## Development
 
+The engine is OCaml, so building needs [opam](https://opam.ocaml.org) with OCaml
+5.4 besides Node. [AGENTS.md](AGENTS.md) names the packages and explains the
+layout.
+
 ```bash
 npm install
-npm test            # node:test runner
-npm run typecheck   # tsc --noEmit
-npm run lint        # biome check
-npm run build       # ESM + CJS + declarations via tsup
+npm run check       # both builds, types, lint, all tests, surfaces, size, API, consumer, startup
+npm run build       # the npm package
+npm test            # its tests; npm run test:native and test:hunt cover the native side
+npm run bench       # benchmarks at 10,000 notes
 npm run demo:serve  # build and serve the browser demo
 ```
+
+`npm run check` is the single gate, locally and in CI. It fails when a bundle
+outgrows `budgets.json` or the public API differs from `api-surface.json`;
+`npm run budgets:update` rewrites both, and the diff shows what changed.
 
 The repo is pinned to **Node 24.14.0** via `.nvmrc` / `.node-version` /
 `.tool-versions` / `mise.toml` / Volta. Use whichever version manager you

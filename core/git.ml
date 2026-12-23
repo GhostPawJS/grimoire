@@ -30,7 +30,7 @@ let is_available () =
   | None ->
       let found =
         match search_path () with
-        | None -> false
+        | None | (exception _) -> false
         | Some path when is_placeholder path -> (
             match Program.start ~timeout:limit "git" [ "--version" ] with
             | outcome -> outcome.code = 0

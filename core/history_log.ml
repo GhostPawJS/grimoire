@@ -82,7 +82,7 @@ let read_chunks blob =
 let load path = match Files.read_blob path with blob -> read_chunks blob | exception _ -> no_commits
 
 let replace path content =
-  let draft = path ^ "." ^ Num.show (Host.process_id ()) in
+  let draft = Lock.draft path in
   try
     Files.write_blob draft content;
     Files.rename draft path

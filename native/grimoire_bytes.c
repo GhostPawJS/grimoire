@@ -1,4 +1,5 @@
-/* Unpacking gzip data, and SHA-256 (FIPS 180-4). */
+/* Unpacking gzip data, SHA-256 (FIPS 180-4) and finding a text in another. */
+#define _GNU_SOURCE
 #include <stdint.h>
 #include <string.h>
 
@@ -94,4 +95,13 @@ value grimoire_sha256(value text) {
   for (size_t at = 0; at < end; at += 64) digest_block(state, last + at);
   for (int i = 0; i < 64; i++) hex[i] = digits[state[i / 8] >> (28 - 4 * (i % 8)) & 15];
   return caml_copy_string(hex);
+}
+
+/* Where [pattern] begins in [text] at or after [from], else -1. */
+intnat grimoire_find(value text, intnat from, value pattern) {
+  size_t size = caml_string_length(text);
+  if ((size_t)from > size) return -1;
+  const char *start = String_val(text) + from;
+  const char *found = memmem(start, size - from, String_val(pattern), caml_string_length(pattern));
+  return found == NULL ? -1 : found - String_val(text);
 }

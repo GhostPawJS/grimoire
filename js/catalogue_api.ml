@@ -23,7 +23,7 @@ let clusterOrphans db given =
 
 (* A JavaScript [Map] is what [Tbl] is made of. *)
 let routeNotes db descriptions given =
-  let pairs = List.map (fun path -> (path, Option.get (Tbl.find descriptions path))) (Tbl.keys descriptions) in
+  let pairs = Tbl.bindings descriptions in
   Catalogue.route db pairs ~threshold:(threshold Defaults.routing_threshold given)
 
 let computeChapterBalance spells notes =

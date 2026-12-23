@@ -136,3 +136,70 @@ let%test_unit "a day is a day" =
   with_library (fun library ->
       ignore (Grimoire.drop_note library ~now:(now -. day) ~source:"practice" "old");
       check "kept" (match Grimoire.pending_notes library with [ note ] -> note.created = now -. day | _ -> false))
+
+let%test_unit "several domains share a folder and a database [budget 30s: 24 commits]" =
+  with_folder (fun folder ->
+      let open_ run = Grimoire.with_open ~db:(folder ^ "/state/grimoire.db") (folder ^ "/spells") run in
+      let write writer =
+        open_ (fun library ->
+            for index = 1 to 6 do
+              let name = Printf.sprintf "spell-%d-%d" writer index in
+              ignore (Grimoire.inscribe library ~force:true ~name (skill name));
+              ignore (Grimoire.drop_note library ~source:"practice" name)
+            done)
+      in
+      List.iter Domain.join (List.init 4 (fun writer -> Domain.spawn (fun () -> write writer)));
+      open_ (fun library ->
+          let spells = Grimoire.list library in
+          check "every spell is sealed once" (List.length spells = 24 && List.for_all (fun (s : Grimoire.spell) -> s.rank = 1) spells);
+          check "every note is there" (List.length (Grimoire.pending_notes library) = 24);
+          check "nothing is left over"
+            (Array.for_all
+               (fun name -> not (String.starts_with ~prefix:"grimoire.lock" name || String.starts_with ~prefix:"grimoire-log." name))
+               (Sys.readdir (folder ^ "/spells/.grimoire-git")))))
+
+exception Timeout
+
+let%test_unit "a signal handler may raise at any time [budget 60s: hundreds of timeouts, some of them in Git]" =
+  with_library (fun library ->
+      ignore (Grimoire.inscribe library ~name:"one" (skill "one"));
+      let timer after = ignore (Unix.setitimer ITIMER_REAL { it_interval = 0.; it_value = after }) in
+      let is_armed = ref false and interrupted = ref 0 in
+      let before =
+        Sys.signal Sys.sigalrm (Signal_handle (fun _ -> if !is_armed then (is_armed := false; raise Timeout)))
+      in
+      let within limit work =
+        (try
+           is_armed := true;
+           timer (0.00001 +. Random.float limit);
+           work ();
+           is_armed := false
+         with Timeout | Grimoire.Error _ -> incr interrupted);
+        is_armed := false;
+        timer 0.
+      in
+      Fun.protect
+        ~finally:(fun () ->
+          timer 0.;
+          Sys.set_signal Sys.sigalrm before)
+        (fun () ->
+          for _ = 1 to 800 do
+            within 0.0003 (fun () ->
+                for _ = 1 to 20 do
+                  let note = Grimoire.drop_note library ~source:"practice" "x" in
+                  Grimoire.distill library note "general/one"
+                done)
+          done;
+          for index = 1 to 40 do
+            within 0.05 (fun () ->
+                let body = "# Release\n\n" ^ string_of_int index in
+                Grimoire.update library "general/one" (skill ~body "one");
+                ignore (Grimoire.seal library ~message:"again" []))
+          done);
+      check ("often enough: " ^ string_of_int !interrupted) (!interrupted > 100);
+      (* Whatever was interrupted, the next write finds everything as it should be. *)
+      let start = Unix.gettimeofday () in
+      Grimoire.update library "general/one" (skill ~body:"# Last" "one");
+      check "sealed" ((Grimoire.seal library ~message:"last" []).paths = [ "general/one" ]);
+      check "noted" (Grimoire.drop_note library ~source:"practice" "last" > 0);
+      check "without waiting" (Unix.gettimeofday () -. start < 5.))

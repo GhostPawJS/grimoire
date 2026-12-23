@@ -6,4 +6,5 @@ let () =
     flush stdout;
     if Sys.command "pkg-config --static --libs libcurl zlib" <> 0 then exit 1;
     print_string ")")
+  else if Sys.argv.(1) = "macosx" then print_string "(-lz)" (* see grimoire_http.c *)
   else print_string "(-lcurl -lz)"

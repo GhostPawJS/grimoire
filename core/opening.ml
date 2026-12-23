@@ -84,7 +84,7 @@ let closing db run =
   match run () with
   | value -> value
   | exception error ->
-      Db.close db;
+      (try Db.close db with _ -> ());
       Fault.rethrow error
 
 let open_database path =
@@ -94,7 +94,7 @@ let open_database path =
       if path = memory then Db.exec db ("PRAGMA busy_timeout=" ^ Patience.timeout)
       else (
         Db.be_patient db;
-        Patience.run (Db.exec db) "PRAGMA journal_mode=WAL");
+        Patience.run (Db.exec db) (fun () -> Db.exec db "PRAGMA journal_mode=WAL"));
       Schema.ensure db;
       db)
 

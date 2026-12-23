@@ -5,7 +5,7 @@ open Grimoire_engine
 let together count work =
   List.init count (fun index -> Domain.spawn (fun () -> work index)) |> List.map Domain.join
 
-let%test "domains compare descriptions alike from the start" =
+let%test "domains compare descriptions alike from the start [budget 2s: six of them start]" =
   let text index = String.concat " " (List.init 50 (fun word -> "Wörter " ^ string_of_int (word * index))) in
   let all () = List.init 20 (fun index -> Trigrams.(similarity (of_text (text index)) (of_text (text (index + 1))))) in
   match together 6 (fun _ -> all ()) with first :: rest -> List.for_all (( = ) first) rest | [] -> false

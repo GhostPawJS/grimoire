@@ -7,12 +7,14 @@ let get ?headers ?body stub path = Http.fetch { url = Stub.url stub ^ path; head
 
 let told = function Ok (response : Task.response) -> Printf.sprintf "%d %s" response.status (Blob.text response.body) | Error error -> Fault.message error
 
+let bytes = function Ok (response : Task.response) -> (response.body :> string) | Error error -> raise error
+
 let%test_unit "answers arrive as they were sent [budget 5s: a server]" =
   let every_byte = String.init 256 Char.chr in
   let stub = Stub.http () ~handler:(fun request -> if request.path = "/missing" then Stub.reply ~status:404 "no" else Stub.reply (every_byte ^ request.body)) in
-  Hunt.Unit.check_eq "bytes" ~show:String.escaped ~expected:("200 " ^ every_byte) ~got:(told (get stub "/"));
+  Hunt.Unit.check_eq "bytes" ~show:String.escaped ~expected:every_byte ~got:(bytes (get stub "/"));
   Hunt.Unit.check_eq "an error is an answer" ~show:Fun.id ~expected:"404 no" ~got:(told (get stub "/missing"));
-  Hunt.Unit.check_eq "a body" ~show:String.escaped ~expected:("200 " ^ every_byte ^ "q\"é") ~got:(told (get ~headers:[ ("X-Own", "a b") ] ~body:"q\"é" stub "/"));
+  Hunt.Unit.check_eq "a body" ~show:String.escaped ~expected:(every_byte ^ "q\"é") ~got:(bytes (get ~headers:[ ("X-Own", "a b") ] ~body:"q\"é" stub "/"));
   match Stub.received stub with
   | [ _; _; posted ] ->
       Hunt.Unit.check "method" (posted.meth = "POST");

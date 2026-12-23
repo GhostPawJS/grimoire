@@ -1,0 +1,4100 @@
+{
+	"nothing at all": {
+		"spells": [],
+		"chapters": [],
+		"index": "## Grimoire\n\nYou have 0 spells.\n",
+		"ranks": {},
+		"history": [
+			{
+				"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+				"shortHash": "9ebb91de",
+				"subject": "init",
+				"message": "init",
+				"date": "2027-01-15T08:00:00Z",
+				"files": []
+			}
+		],
+		"pending": [],
+		"validation": [],
+		"details": [],
+		"notes": [[], [], []],
+		"catalogue": [
+			null,
+			{
+				"ready": true,
+				"reason": "no_prior_run",
+				"lastCatalogueAt": null,
+				"newNotesSince": 0,
+				"newEventsSince": 0
+			}
+		],
+		"found": [[], []]
+	},
+	"a few spells": [
+		null,
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/deploy [Apprentice]: How to deploy\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"history": [
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": [[]]
+		}
+	],
+	"sealed again": [
+		{
+			"commitHash": "9cebed6d80b5ad71670f7d36ae2a94173b76f0ba",
+			"sealedPaths": ["ops/deploy"],
+			"ranks": { "ops/deploy": 2 }
+		},
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "Better\n",
+					"bodyLines": 2,
+					"rank": 2,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- ops/deploy [Apprentice]: How to deploy\n- code/lint [Apprentice]: How to lint\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "ops/deploy": 2, "code/lint": 1, "ops/rollback": 1 },
+			"history": [
+				{
+					"hash": "9cebed6d80b5ad71670f7d36ae2a94173b76f0ba",
+					"shortHash": "9cebed6d",
+					"subject": "COMMIT-like: message",
+					"message": "COMMIT-like: message",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "Better\n",
+						"bodyLines": 2,
+						"rank": 2,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "9cebed6d80b5ad71670f7d36ae2a94173b76f0ba",
+							"shortHash": "9cebed6d",
+							"subject": "COMMIT-like: message",
+							"message": "COMMIT-like: message",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						},
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"moved, shelved and brought back": [
+		[
+			{ "from": "ops/deploy", "to": "web/ship" },
+			{ "path": ".shelved/ops/rollback" },
+			{ "path": ".shelved/code/lint" },
+			{ "path": "code/lint" },
+			{
+				"name": "GrimoireConflictError",
+				"message": "Spell already exists: code/lint (pass --force to overwrite; force: true in tools)",
+				"code": "GRIMOIRE_CONFLICT"
+			}
+		],
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 3,
+					"tier": "Journeyman",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "ship",
+					"chapter": "web",
+					"path": "web/ship",
+					"absolutePath": "<home>/root/web/ship",
+					"skillMdPath": "<home>/root/web/ship/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "ship", "description": "How to deploy" }
+				}
+			],
+			"chapters": ["code", "web"],
+			"index": "## Grimoire\n\nYou have 2 spells — earned procedures from real experience.\n\n- code/lint [Journeyman]: How to lint\n- web/ship [Apprentice]: How to deploy\n",
+			"ranks": { "code/lint": 3, "web/ship": 1 },
+			"history": [
+				{
+					"hash": "600ad6f1487d9b0c722acb24ce33f7b6d3cec0e4",
+					"shortHash": "600ad6f1",
+					"subject": "unshelve code/lint",
+					"message": "unshelve code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "307a42a186ee3ff2b68a43d94ffe1610a2e258c2",
+					"shortHash": "307a42a1",
+					"subject": "shelve code/lint",
+					"message": "shelve code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": [".shelved/code/lint/SKILL.md"]
+				},
+				{
+					"hash": "44b99720ee6b187af8d5dcabd472b7707b9d7fd7",
+					"shortHash": "44b99720",
+					"subject": "shelve ops/rollback",
+					"message": "shelve ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": [".shelved/ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "23b9f41b1e50c631ef83f3a828c0e630423ba4de",
+					"shortHash": "23b9f41b",
+					"subject": "move ops/deploy -> web/ship",
+					"message": "move ops/deploy -> web/ship",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["web/ship/SKILL.md"]
+				},
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{
+					"path": "code/lint",
+					"valid": true,
+					"issues": [
+						{
+							"severity": "warning",
+							"code": "missing-failure-paths",
+							"message": "Journeyman+ spells should include failure/recovery paths"
+						}
+					]
+				},
+				{ "path": "web/ship", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 3,
+						"tier": "Journeyman",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "600ad6f1487d9b0c722acb24ce33f7b6d3cec0e4",
+							"shortHash": "600ad6f1",
+							"subject": "unshelve code/lint",
+							"message": "unshelve code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						},
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"web/ship",
+					{
+						"name": "ship",
+						"chapter": "web",
+						"path": "web/ship",
+						"absolutePath": "<home>/root/web/ship",
+						"skillMdPath": "<home>/root/web/ship/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "ship", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "23b9f41b1e50c631ef83f3a828c0e630423ba4de",
+							"shortHash": "23b9f41b",
+							"subject": "move ops/deploy -> web/ship",
+							"message": "move ops/deploy -> web/ship",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["web/ship/SKILL.md"]
+						},
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "green", "weightedReads": 1, "readCount": 1, "lastSealTs": null },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"rolled back": [
+		{ "success": true, "restoredRef": "74ffe11a921536117ef8d3ef0e844bd49bfc3549" },
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 2,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- ops/deploy [Apprentice]: How to deploy\n- code/lint [Apprentice]: How to lint\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "ops/deploy": 2, "code/lint": 1, "ops/rollback": 1 },
+			"history": [
+				{
+					"hash": "6a454eb00951b26c23a3dc8a5b9014454e2a2eef",
+					"shortHash": "6a454eb0",
+					"subject": "rollback ops/deploy to 74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"message": "rollback ops/deploy to 74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "a428d60542a09c607596da36354270ff13b12c1b",
+					"shortHash": "a428d605",
+					"subject": "seal",
+					"message": "seal",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 2,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "6a454eb00951b26c23a3dc8a5b9014454e2a2eef",
+							"shortHash": "6a454eb0",
+							"subject": "rollback ops/deploy to 74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"message": "rollback ops/deploy to 74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						},
+						{
+							"hash": "a428d60542a09c607596da36354270ff13b12c1b",
+							"shortHash": "a428d605",
+							"subject": "seal",
+							"message": "seal",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						},
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"files that others left": [
+		null,
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "Upper",
+					"chapter": "ops",
+					"path": "ops/Upper",
+					"absolutePath": "<home>/root/ops/Upper",
+					"skillMdPath": "<home>/root/ops/Upper/SKILL.md",
+					"description": "How to upper",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 0,
+					"tier": "Uncheckpointed",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "upper", "description": "How to upper" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": {
+						"scripts": ["<home>/root/ops/deploy/scripts/run.sh"],
+						"references": [],
+						"assets": []
+					},
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 4 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/deploy [Apprentice]: How to deploy\n- ops/rollback [Apprentice]: How to rollback\n- ops/Upper [Uncheckpointed]: How to upper\n",
+			"ranks": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"history": [
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [
+				{
+					"spellPath": ".hidden/x",
+					"changes": [{ "status": "created", "filePath": ".hidden/x/SKILL.md" }]
+				},
+				{
+					"spellPath": "ops/Upper",
+					"changes": [{ "status": "created", "filePath": "ops/Upper/SKILL.md" }]
+				},
+				{
+					"spellPath": "ops/deep",
+					"changes": [{ "status": "created", "filePath": "ops/deep/er/SKILL.md" }]
+				},
+				{
+					"spellPath": "ops/deploy",
+					"changes": [{ "status": "created", "filePath": "ops/deploy/scripts/run.sh" }]
+				},
+				{
+					"spellPath": "ops/empty",
+					"changes": [{ "status": "created", "filePath": "ops/empty/SKILL.md" }]
+				},
+				{
+					"spellPath": "ops/plain",
+					"changes": [{ "status": "created", "filePath": "ops/plain/SKILL.md" }]
+				},
+				{
+					"spellPath": "\"ops/\\303\\274n\\303\\257",
+					"changes": [{ "status": "created", "filePath": "\"ops/\\303\\274n\\303\\257/SKILL.md\"" }]
+				}
+			],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{
+					"path": "ops/Upper",
+					"valid": false,
+					"issues": [
+						{
+							"severity": "error",
+							"code": "name-mismatch",
+							"message": "frontmatter name \"upper\" does not match directory \"Upper\""
+						},
+						{
+							"severity": "error",
+							"code": "invalid-name-format",
+							"message": "directory name \"Upper\" does not match [a-z0-9]+(-[a-z0-9]+)*"
+						}
+					]
+				},
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{
+					"path": "ops/empty",
+					"valid": false,
+					"issues": [
+						{
+							"severity": "error",
+							"code": "invalid-frontmatter",
+							"message": "Missing opening frontmatter delimiter (---)"
+						}
+					]
+				},
+				{
+					"path": "ops/plain",
+					"valid": false,
+					"issues": [
+						{
+							"severity": "error",
+							"code": "invalid-frontmatter",
+							"message": "Missing opening frontmatter delimiter (---)"
+						}
+					]
+				},
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/Upper",
+					{
+						"name": "Upper",
+						"chapter": "ops",
+						"path": "ops/Upper",
+						"absolutePath": "<home>/root/ops/Upper",
+						"skillMdPath": "<home>/root/ops/Upper/SKILL.md",
+						"description": "How to upper",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 0,
+						"tier": "Uncheckpointed",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "upper", "description": "How to upper" }
+					},
+					[],
+					{ "color": "green", "weightedReads": 1, "readCount": 1, "lastSealTs": null },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": {
+							"scripts": ["<home>/root/ops/deploy/scripts/run.sh"],
+							"references": [],
+							"assets": []
+						},
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"spells that vanished": [
+		{
+			"commitHash": "0b073e7f77ea6be66ff26ed96f74f96a1b00c67c",
+			"sealedPaths": ["ops/deploy", "ops/rollback"],
+			"ranks": { "ops/deploy": 2, "ops/rollback": 2 }
+		},
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				}
+			],
+			"chapters": ["code"],
+			"index": "## Grimoire\n\nYou have 1 spell — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n",
+			"ranks": { "ops/deploy": 2, "ops/rollback": 2, "code/lint": 1 },
+			"history": [
+				{
+					"hash": "0b073e7f77ea6be66ff26ed96f74f96a1b00c67c",
+					"shortHash": "0b073e7f",
+					"subject": "seal",
+					"message": "seal",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md", "ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [{ "path": "code/lint", "valid": true, "issues": [] }],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"repaired": [
+		[
+			{ "path": "code/lint", "fixes": [] },
+			{
+				"path": "ops/bare",
+				"fixes": [{ "code": "missing-frontmatter", "description": "Injected missing frontmatter" }]
+			},
+			{ "path": "ops/crlf", "fixes": [] },
+			{
+				"path": "ops/deploy",
+				"fixes": [
+					{
+						"code": "name-mismatch",
+						"description": "Corrected frontmatter name from \"other\" to \"deploy\""
+					}
+				]
+			},
+			{ "path": "ops/rollback", "fixes": [] }
+		],
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "bare",
+					"chapter": "ops",
+					"path": "ops/bare",
+					"absolutePath": "<home>/root/ops/bare",
+					"skillMdPath": "<home>/root/ops/bare/SKILL.md",
+					"description": "Auto-generated frontmatter for bare",
+					"body": "\n# Just text\n\nA line.",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "bare", "description": "Auto-generated frontmatter for bare" }
+				},
+				{
+					"name": "crlf",
+					"chapter": "ops",
+					"path": "ops/crlf",
+					"absolutePath": "<home>/root/ops/crlf",
+					"skillMdPath": "<home>/root/ops/crlf/SKILL.md",
+					"description": "How to crlf",
+					"body": "\r\n# Steps\r\n\r\n1. Run it\r\n",
+					"bodyLines": 5,
+					"rank": 0,
+					"tier": "Uncheckpointed",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "crlf", "description": "How to crlf" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "[object Object]",
+					"body": "\nx",
+					"bodyLines": 2,
+					"rank": 2,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "[object Object]" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 5 spells — earned procedures from real experience.\n\n- ops/deploy [Apprentice]: [object Object]\n- code/lint [Apprentice]: How to lint\n- ops/bare [Apprentice]: Auto-generated frontmatter for bare\n- ops/rollback [Apprentice]: How to rollback\n- ops/crlf [Uncheckpointed]: How to crlf\n",
+			"ranks": { "ops/deploy": 2, "ops/bare": 1, "code/lint": 1, "ops/rollback": 1 },
+			"history": [
+				{
+					"hash": "2ca573e6e57922a5c683cc647183942c8e329ed8",
+					"shortHash": "2ca573e6",
+					"subject": "repair ops/deploy",
+					"message": "repair ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "b54bd1a19969bed1ac385bcb6f1f14355abdd56c",
+					"shortHash": "b54bd1a1",
+					"subject": "repair ops/bare",
+					"message": "repair ops/bare",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/bare/SKILL.md"]
+				},
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [
+				{
+					"spellPath": "ops/crlf",
+					"changes": [{ "status": "created", "filePath": "ops/crlf/SKILL.md" }]
+				}
+			],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/bare", "valid": true, "issues": [] },
+				{ "path": "ops/crlf", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/bare",
+					{
+						"name": "bare",
+						"chapter": "ops",
+						"path": "ops/bare",
+						"absolutePath": "<home>/root/ops/bare",
+						"skillMdPath": "<home>/root/ops/bare/SKILL.md",
+						"description": "Auto-generated frontmatter for bare",
+						"body": "\n# Just text\n\nA line.",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "bare", "description": "Auto-generated frontmatter for bare" }
+					},
+					[
+						{
+							"hash": "b54bd1a19969bed1ac385bcb6f1f14355abdd56c",
+							"shortHash": "b54bd1a1",
+							"subject": "repair ops/bare",
+							"message": "repair ops/bare",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/bare/SKILL.md"]
+						}
+					],
+					{ "color": "green", "weightedReads": 1, "readCount": 1, "lastSealTs": null },
+					null
+				],
+				[
+					"ops/crlf",
+					{
+						"name": "crlf",
+						"chapter": "ops",
+						"path": "ops/crlf",
+						"absolutePath": "<home>/root/ops/crlf",
+						"skillMdPath": "<home>/root/ops/crlf/SKILL.md",
+						"description": "How to crlf",
+						"body": "\r\n# Steps\r\n\r\n1. Run it\r\n",
+						"bodyLines": 5,
+						"rank": 0,
+						"tier": "Uncheckpointed",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "crlf", "description": "How to crlf" }
+					},
+					[],
+					{ "color": "green", "weightedReads": 1, "readCount": 1, "lastSealTs": null },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "[object Object]",
+						"body": "\nx",
+						"bodyLines": 2,
+						"rank": 2,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "[object Object]" }
+					},
+					[
+						{
+							"hash": "2ca573e6e57922a5c683cc647183942c8e329ed8",
+							"shortHash": "2ca573e6",
+							"subject": "repair ops/deploy",
+							"message": "repair ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						},
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"notes of unknown spells": [
+		null,
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/deploy [Apprentice]: How to deploy\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"history": [
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "distilled",
+						"distilledBy": "gone/x",
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "distilled",
+						"distilledBy": "gone/x",
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": [[]]
+		}
+	],
+	"events far ahead and long ago": [
+		null,
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/deploy [Apprentice]: How to deploy\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"history": [
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 13500000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "green", "weightedReads": 1, "readCount": 1, "lastSealTs": -5 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": [[]]
+		}
+	],
+	"no tables": [
+		null,
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/deploy [Apprentice]: How to deploy\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"history": [
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{ "name": "Error", "message": "no such table: spell_events", "code": "ERR_SQLITE_ERROR" },
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "name": "Error", "message": "no such table: spell_events", "code": "ERR_SQLITE_ERROR" },
+					null
+				],
+				[
+					"ops/deploy",
+					{ "name": "Error", "message": "no such table: spell_events", "code": "ERR_SQLITE_ERROR" },
+					[
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "name": "Error", "message": "no such table: spell_events", "code": "ERR_SQLITE_ERROR" },
+					null
+				],
+				[
+					"ops/rollback",
+					{ "name": "Error", "message": "no such table: spell_events", "code": "ERR_SQLITE_ERROR" },
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "name": "Error", "message": "no such table: spell_events", "code": "ERR_SQLITE_ERROR" },
+					null
+				]
+			],
+			"notes": {
+				"name": "Error",
+				"message": "no such table: spell_notes",
+				"code": "ERR_SQLITE_ERROR"
+			},
+			"catalogue": [
+				null,
+				{
+					"ready": true,
+					"reason": "no_prior_run",
+					"lastCatalogueAt": null,
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": [[]]
+		}
+	],
+	"catalogued": [
+		{
+			"id": 1,
+			"computedAt": "2027-01-15T08:00:00.000Z",
+			"totalSpells": 3,
+			"chapterDistribution": { "code": 1, "ops": 2 },
+			"rankDistribution": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"staleSpells": [],
+			"dormantSpells": [],
+			"oversizedSpells": [],
+			"pendingNotes": 2,
+			"notesRouted": 0,
+			"orphanClusters": [],
+			"draftsQueued": 0,
+			"chapterBalance": { "code": 1, "ops": 0 },
+			"spellHealth": { "code/lint": 0, "ops/deploy": 0, "ops/rollback": 0 },
+			"sealVelocity": { "code/lint": 1, "ops/deploy": 1, "ops/rollback": 1 }
+		},
+		{
+			"spells": [
+				{
+					"name": "lint",
+					"chapter": "code",
+					"path": "code/lint",
+					"absolutePath": "<home>/root/code/lint",
+					"skillMdPath": "<home>/root/code/lint/SKILL.md",
+					"description": "How to lint",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "lint", "description": "How to lint" }
+				},
+				{
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				{
+					"name": "rollback",
+					"chapter": "ops",
+					"path": "ops/rollback",
+					"absolutePath": "<home>/root/ops/rollback",
+					"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+					"description": "How to rollback",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "rollback", "description": "How to rollback" }
+				}
+			],
+			"chapters": ["code", "ops"],
+			"index": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/deploy [Apprentice]: How to deploy\n- ops/rollback [Apprentice]: How to rollback\n",
+			"ranks": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+			"history": [
+				{
+					"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+					"shortHash": "1fe2507a",
+					"subject": "inscribe code/lint",
+					"message": "inscribe code/lint",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["code/lint/SKILL.md"]
+				},
+				{
+					"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+					"shortHash": "057e1b50",
+					"subject": "inscribe ops/rollback",
+					"message": "inscribe ops/rollback",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/rollback/SKILL.md"]
+				},
+				{
+					"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+					"shortHash": "74ffe11a",
+					"subject": "inscribe ops/deploy",
+					"message": "inscribe ops/deploy",
+					"date": "2027-01-15T08:00:00Z",
+					"files": ["ops/deploy/SKILL.md"]
+				},
+				{
+					"hash": "9ebb91de796073be0a537e447b91c23de0b25ca3",
+					"shortHash": "9ebb91de",
+					"subject": "init",
+					"message": "init",
+					"date": "2027-01-15T08:00:00Z",
+					"files": []
+				}
+			],
+			"pending": [],
+			"validation": [
+				{ "path": "code/lint", "valid": true, "issues": [] },
+				{ "path": "ops/deploy", "valid": true, "issues": [] },
+				{ "path": "ops/rollback", "valid": true, "issues": [] }
+			],
+			"details": [
+				[
+					"code/lint",
+					{
+						"name": "lint",
+						"chapter": "code",
+						"path": "code/lint",
+						"absolutePath": "<home>/root/code/lint",
+						"skillMdPath": "<home>/root/code/lint/SKILL.md",
+						"description": "How to lint",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "lint", "description": "How to lint" }
+					},
+					[
+						{
+							"hash": "1fe2507abc69c9544e3d33e0cfc731bf58f9d623",
+							"shortHash": "1fe2507a",
+							"subject": "inscribe code/lint",
+							"message": "inscribe code/lint",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["code/lint/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/deploy",
+					{
+						"name": "deploy",
+						"chapter": "ops",
+						"path": "ops/deploy",
+						"absolutePath": "<home>/root/ops/deploy",
+						"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+						"description": "How to deploy",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "deploy", "description": "How to deploy" }
+					},
+					[
+						{
+							"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+							"shortHash": "74ffe11a",
+							"subject": "inscribe ops/deploy",
+							"message": "inscribe ops/deploy",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/deploy/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				],
+				[
+					"ops/rollback",
+					{
+						"name": "rollback",
+						"chapter": "ops",
+						"path": "ops/rollback",
+						"absolutePath": "<home>/root/ops/rollback",
+						"skillMdPath": "<home>/root/ops/rollback/SKILL.md",
+						"description": "How to rollback",
+						"body": "# Steps\n\n1. Run it\n",
+						"bodyLines": 4,
+						"rank": 1,
+						"tier": "Apprentice",
+						"files": { "scripts": [], "references": [], "assets": [] },
+						"frontmatter": { "name": "rollback", "description": "How to rollback" }
+					},
+					[
+						{
+							"hash": "057e1b50ace57b1145b75f0f6135a556e2d71afe",
+							"shortHash": "057e1b50",
+							"subject": "inscribe ops/rollback",
+							"message": "inscribe ops/rollback",
+							"date": "2027-01-15T08:00:00Z",
+							"files": ["ops/rollback/SKILL.md"]
+						}
+					],
+					{ "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": 1800000000000 },
+					null
+				]
+			],
+			"notes": [
+				[
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				[
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				],
+				[]
+			],
+			"catalogue": [
+				{
+					"id": 1,
+					"computedAt": "2027-01-15T08:00:00.000Z",
+					"totalSpells": 3,
+					"chapterDistribution": { "code": 1, "ops": 2 },
+					"rankDistribution": { "code/lint": 1, "ops/rollback": 1, "ops/deploy": 1 },
+					"staleSpells": [],
+					"dormantSpells": [],
+					"oversizedSpells": [],
+					"pendingNotes": 2,
+					"notesRouted": 0,
+					"orphanClusters": [],
+					"draftsQueued": 0,
+					"chapterBalance": { "code": 1, "ops": 0 },
+					"spellHealth": { "code/lint": 0, "ops/deploy": 0, "ops/rollback": 0 },
+					"sealVelocity": { "code/lint": 1, "ops/deploy": 1, "ops/rollback": 1 }
+				},
+				{
+					"ready": false,
+					"reason": "idle",
+					"lastCatalogueAt": "2027-01-15T08:00:00.000Z",
+					"newNotesSince": 0,
+					"newEventsSince": 0
+				}
+			],
+			"found": []
+		}
+	],
+	"documents, as they come": [
+		[
+			{ "ok": false, "error": "Missing opening frontmatter delimiter (---)" },
+			{ "valid": false, "errors": ["Missing opening frontmatter delimiter (---)"], "warnings": [] },
+			{ "valid": false, "errors": ["Missing opening frontmatter delimiter (---)"], "warnings": [] },
+			1
+		],
+		[
+			{ "ok": false, "error": "Missing closing frontmatter delimiter (---)" },
+			{ "valid": false, "errors": ["Missing closing frontmatter delimiter (---)"], "warnings": [] },
+			{ "valid": false, "errors": ["Missing closing frontmatter delimiter (---)"], "warnings": [] },
+			1
+		],
+		[
+			{ "ok": false, "error": "Empty frontmatter block" },
+			{ "valid": false, "errors": ["Empty frontmatter block"], "warnings": [] },
+			{ "valid": false, "errors": ["Empty frontmatter block"], "warnings": [] },
+			3
+		],
+		[
+			{ "ok": true, "frontmatter": { "name": "a", "description": "" }, "body": "" },
+			{
+				"valid": false,
+				"errors": ["description is required", "body must have at least one non-empty line"],
+				"warnings": []
+			},
+			{
+				"valid": false,
+				"errors": ["description is required", "body must have at least one non-empty line"],
+				"warnings": []
+			},
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a" },
+				"body": "# Steps\n\n1. Run it\n"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			4
+		],
+		[
+			{ "ok": false, "error": "Missing opening frontmatter delimiter (---)" },
+			{ "valid": false, "errors": ["Missing opening frontmatter delimiter (---)"], "warnings": [] },
+			{ "valid": false, "errors": ["Missing opening frontmatter delimiter (---)"], "warnings": [] },
+			8
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a" },
+				"body": "\r\n# Steps\r\n\r\n1. Run it\r\n"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			5
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": {
+					"name": "a",
+					"description": "How to a",
+					"license": "MIT",
+					"allowedTools": "Bash Read"
+				},
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": {
+					"name": "a",
+					"description": "How to a",
+					"metadata": { "1": "one", "2": "two", "author": "me" }
+				},
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "disableModelInvocation": true },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": ["unknown frontmatter field: unknown"] },
+			{ "valid": false, "errors": ["unknown frontmatter field: unknown: 1"], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "compatibility": "quo\"ted é" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "compatibility": "it's" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "compatibility": "two\nlines\n" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "compatibility": "fold ed\nup" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "license": "x # not one" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "license": "[a, b]" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": ["Unsupported frontmatter value: [a, b]"] },
+			{
+				"valid": false,
+				"errors": ["Unsupported frontmatter value: license: [a, b]"],
+				"warnings": []
+			},
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a", "license": "{a: b}" },
+				"body": "x"
+			},
+			{ "valid": true, "errors": [], "warnings": ["Unsupported frontmatter value: {a: b}"] },
+			{
+				"valid": false,
+				"errors": ["Unsupported frontmatter value: license: {a: b}"],
+				"warnings": []
+			},
+			1
+		],
+		[
+			{ "ok": true, "frontmatter": { "name": "b", "description": "How to a" }, "body": "x" },
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": {
+					"name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"description": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+				},
+				"body": ""
+			},
+			{
+				"valid": false,
+				"errors": [
+					"name must be at most 64 characters",
+					"description must be at most 1024 characters",
+					"body must have at least one non-empty line"
+				],
+				"warnings": []
+			},
+			{
+				"valid": false,
+				"errors": [
+					"name must be at most 64 characters",
+					"description must be at most 1024 characters",
+					"body must have at least one non-empty line"
+				],
+				"warnings": []
+			},
+			1
+		],
+		[
+			{
+				"ok": true,
+				"frontmatter": { "name": "a", "description": "How to a" },
+				"body": "line\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n"
+			},
+			{ "valid": true, "errors": [], "warnings": ["body exceeds 500 lines"] },
+			{ "valid": true, "errors": [], "warnings": ["body exceeds 500 lines"] },
+			601
+		],
+		[
+			{ "ok": true, "frontmatter": { "name": "a", "description": "How to a" }, "body": "a bc\n" },
+			{ "valid": true, "errors": [], "warnings": [] },
+			{ "valid": true, "errors": [], "warnings": [] },
+			2
+		]
+	],
+	"helpers of the tools": [
+		{ "type": "string", "description": "a" },
+		{ "type": "number", "description": "b" },
+		{ "type": "integer", "description": "c" },
+		{ "type": "boolean", "description": "d" },
+		{ "description": "e", "enum": ["x", "y"], "type": "string" },
+		{ "const": "x", "description": "f" },
+		{ "type": "array", "description": "h", "items": { "type": "string", "description": "g" } },
+		{
+			"type": "object",
+			"properties": { "a": { "type": "string", "description": "i" } },
+			"required": ["a"],
+			"additionalProperties": false,
+			"description": "j"
+		},
+		{
+			"type": "object",
+			"oneOf": [
+				{ "type": "string", "description": "k" },
+				{ "type": "integer", "description": "l" }
+			],
+			"description": "m"
+		},
+		"Found 1 spell.",
+		"Found 2 spells.",
+		{ "kind": "spell", "id": "ops/deploy" },
+		{ "ok": true, "outcome": "success", "summary": "a", "entities": [], "data": { "b": 1 } },
+		{ "ok": true, "outcome": "no_op", "summary": "a", "entities": [], "data": { "b": 1 } },
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "Spell already exists: a (pass --force to overwrite; force: true in tools)",
+			"entities": [],
+			"error": {
+				"kind": "domain",
+				"code": "conflict",
+				"message": "Spell already exists: a (pass --force to overwrite; force: true in tools)",
+				"recovery": "Inspect the existing spell before replacing it."
+			}
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "b",
+			"entities": [],
+			"error": {
+				"kind": "system",
+				"code": "system_error",
+				"message": "b",
+				"recovery": "Resolve the reported state or repository configuration and retry."
+			}
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "c",
+			"entities": [],
+			"error": {
+				"kind": "domain",
+				"code": "not_found",
+				"message": "c",
+				"recovery": "Search by name to locate the spell."
+			},
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Search for the spell by name to find the correct path.",
+					"tool": "search_grimoire",
+					"suggestedInput": { "query": "" }
+				},
+				{
+					"kind": "review_view",
+					"message": "Browse chapters to find the spell.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "chapters" }
+				}
+			]
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "d",
+			"entities": [],
+			"error": {
+				"kind": "domain",
+				"code": "invalid_state",
+				"message": "d",
+				"recovery": "Resolve the reported state or repository configuration and retry."
+			}
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "e",
+			"entities": [],
+			"error": {
+				"kind": "protocol",
+				"code": "validation_failed",
+				"message": "e",
+				"recovery": "Fix the invalid input fields and retry."
+			}
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "An unexpected error occurred.",
+			"entities": [],
+			"error": {
+				"kind": "system",
+				"code": "system_error",
+				"message": "f",
+				"recovery": "Check filesystem permissions, Git configuration, and network availability when scouting; retry after resolving the reported error."
+			}
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "An unexpected error occurred.",
+			"entities": [],
+			"error": {
+				"kind": "system",
+				"code": "system_error",
+				"message": "g",
+				"recovery": "Check filesystem permissions, Git configuration, and network availability when scouting; retry after resolving the reported error."
+			}
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "An unexpected error occurred.",
+			"entities": [],
+			"error": {
+				"kind": "system",
+				"code": "system_error",
+				"message": "null",
+				"recovery": "Check filesystem permissions, Git configuration, and network availability when scouting; retry after resolving the reported error."
+			}
+		}
+	],
+	"everything that is said": [
+		[
+			{
+				"name": "search_grimoire",
+				"description": "Search spell names, descriptions, and bodies.",
+				"whenToUse": "Find spells by topic or partial name.",
+				"whenNotToUse": "Inspect known paths with inspect_grimoire_item.",
+				"sideEffects": "none",
+				"readOnly": true,
+				"supportsClarification": false,
+				"targetKinds": ["spell"],
+				"inputDescriptions": {
+					"query": "Terms with stemming and fuzzy name/description matching.",
+					"chapters": "Optional list of chapters to restrict the search to."
+				},
+				"outputDescription": "Matching spell metadata.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"query": { "type": "string", "description": "Search query" },
+						"chapters": {
+							"type": "array",
+							"description": "Chapters to filter by",
+							"items": { "type": "string", "description": "Chapter name" }
+						}
+					},
+					"required": ["query"],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "review_grimoire",
+				"description": "Review check (resonance and saved catalogue), chapters, health, resonance, notes, drafts, validation, provenance, or index.",
+				"whenToUse": "Review grimoire state by view.",
+				"whenNotToUse": "Inspect one spell with inspect_grimoire_item.",
+				"sideEffects": "none",
+				"readOnly": true,
+				"supportsClarification": false,
+				"targetKinds": ["spell", "note", "draft", "provenance"],
+				"inputDescriptions": {
+					"view": "Which dashboard view to display.",
+					"limit": "Maximum number of items to return.",
+					"now": "Timestamp override for time-based calculations."
+				},
+				"outputDescription": "View-specific data snapshot of the grimoire.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"strict": {
+							"type": "boolean",
+							"description": "Reject invalid YAML and unknown frontmatter."
+						},
+						"view": {
+							"description": "Review view",
+							"enum": [
+								"check",
+								"chapters",
+								"health",
+								"resonance",
+								"notes",
+								"drafts",
+								"validation",
+								"provenance",
+								"index"
+							],
+							"type": "string"
+						},
+						"limit": { "type": "integer", "description": "Maximum results to return" },
+						"now": { "type": "integer", "description": "Timestamp override" },
+						"format": { "description": "Index output format", "enum": ["prompt"], "type": "string" }
+					},
+					"required": ["view"],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "inspect_grimoire_item",
+				"description": "Inspect spell content, tier, resonance, validation, provenance, and history.",
+				"whenToUse": "Inspect one spell by path.",
+				"whenNotToUse": "Use review_grimoire for an overview.",
+				"sideEffects": "none",
+				"readOnly": true,
+				"supportsClarification": false,
+				"targetKinds": ["spell"],
+				"inputDescriptions": { "path": "chapter/name" },
+				"outputDescription": "Spell content, health, provenance, and history.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"strict": {
+							"type": "boolean",
+							"description": "Reject invalid YAML and unknown frontmatter."
+						},
+						"path": { "type": "string", "description": "Spell path" }
+					},
+					"required": ["path"],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "inscribe_spell",
+				"description": "Create a spell from SKILL.md content (YAML frontmatter and Markdown).",
+				"whenToUse": "Create a spell.",
+				"whenNotToUse": "Edit with update_spell, then seal with hone_spell.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["spell"],
+				"inputDescriptions": {
+					"force": "Overwrite the target spell.",
+					"name": "Spell name in kebab-case.",
+					"content": "Full SKILL.md content.",
+					"chapter": "Chapter; defaults to general."
+				},
+				"outputDescription": "Spell metadata and duplication warnings; verbose adds content.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"strict": {
+							"type": "boolean",
+							"description": "Reject invalid YAML and unknown frontmatter."
+						},
+						"name": {
+							"type": "string",
+							"description": "Spell name",
+							"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+							"maxLength": 64
+						},
+						"content": { "type": "string", "description": "Spell body content in markdown" },
+						"chapter": {
+							"type": "string",
+							"description": "Chapter name",
+							"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+							"maxLength": 64
+						},
+						"verbose": { "type": "boolean", "description": "Include full spell." },
+						"force": { "type": "boolean", "description": "Overwrite the target spell." }
+					},
+					"required": ["name", "content"],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "update_spell",
+				"description": "Write new content to an existing spell, leaving the change uncommitted.",
+				"whenToUse": "Edit existing content, then seal with hone_spell.",
+				"whenNotToUse": "Create with inscribe_spell; checkpoint with hone_spell.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["spell"],
+				"inputDescriptions": {
+					"path": "chapter/name",
+					"content": "Full SKILL.md with YAML frontmatter and Markdown; inspect first."
+				},
+				"outputDescription": "Uncommitted spell metadata; hone_spell seals edits.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"strict": {
+							"type": "boolean",
+							"description": "Reject invalid YAML and unknown frontmatter."
+						},
+						"path": { "type": "string", "description": "Spell path" },
+						"verbose": { "type": "boolean", "description": "Include full spell." },
+						"content": { "type": "string", "description": "Full SKILL.md" },
+						"replace": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"old": { "type": "string", "description": "Exact text" },
+									"with": { "type": "string", "description": "Replacement" }
+								},
+								"required": ["old", "with"],
+								"additionalProperties": false
+							}
+						},
+						"appendSection": {
+							"type": "object",
+							"properties": {
+								"heading": { "type": "string", "description": "Heading" },
+								"body": { "type": "string", "description": "Markdown" }
+							},
+							"required": ["heading", "body"],
+							"additionalProperties": false
+						}
+					},
+					"required": ["path"],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "hone_spell",
+				"description": "Seal pending spell changes into a git commit, advancing spell ranks.",
+				"whenToUse": "Checkpoint edits from update_spell; note_ids records absorbed notes.",
+				"whenNotToUse": "No edits or absorbed notes.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["spell"],
+				"inputDescriptions": {
+					"paths": "Spell paths; omitted seals all pending changes.",
+					"message": "Commit message.",
+					"note_ids": "IDs of notes absorbed into this seal."
+				},
+				"outputDescription": "Commit, sealed paths, ranks, tiers, and distilled note IDs.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"paths": {
+							"type": "array",
+							"description": "Spell paths to seal",
+							"items": { "type": "string", "description": "Spell path" }
+						},
+						"verbose": { "type": "boolean", "description": "Include full spells." },
+						"message": { "type": "string", "description": "Commit message" },
+						"note_ids": {
+							"type": "array",
+							"description": "Note IDs to distill after sealing",
+							"items": { "type": "integer", "description": "Note ID" }
+						},
+						"noteIds": {
+							"type": "array",
+							"description": "Alias of note_ids",
+							"items": { "type": "integer", "description": "Note ID" }
+						}
+					},
+					"required": [],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "manage_spell",
+				"description": "Archive, restore, move, delete, repair, or roll back spells.",
+				"whenToUse": "Manage spell files and history.",
+				"whenNotToUse": "Create with inscribe_spell; seal with hone_spell.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["spell"],
+				"inputDescriptions": {
+					"force": "Overwrite the target spell.",
+					"action": "Management action.",
+					"path": "Required except repair_all.",
+					"target": "Target path for move action.",
+					"ref": "Rollback hash from inspect_grimoire_item history."
+				},
+				"outputDescription": "Action result and affected paths.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"action": {
+							"description": "Management action.",
+							"enum": ["shelve", "unshelve", "move", "delete", "repair", "repair_all", "rollback"],
+							"type": "string"
+						},
+						"verbose": { "type": "boolean", "description": "Include full spell if available." },
+						"force": { "type": "boolean", "description": "Overwrite the target spell." },
+						"path": { "type": "string", "description": "Required except repair_all." },
+						"target": { "type": "string", "description": "Required move target." },
+						"ref": {
+							"type": "string",
+							"description": "Required rollback hash; find via inspect_grimoire_item."
+						}
+					},
+					"required": ["action"],
+					"additionalProperties": false,
+					"description": "Manage a spell. Use action to select the operation."
+				}
+			},
+			{
+				"name": "drop_note",
+				"description": "Record an observation for later cataloguing.",
+				"whenToUse": "Capture evidence about a spell topic.",
+				"whenNotToUse": "Write spells with inscribe_spell or update_spell.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["note"],
+				"inputDescriptions": {
+					"content": "Observation or evidence.",
+					"source": "Note author or source.",
+					"domain": "Topic domain for routing."
+				},
+				"outputDescription": "The ID of the newly created note.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"content": { "type": "string", "description": "Note content" },
+						"source": { "type": "string", "description": "Source identifier" },
+						"domain": { "type": "string", "description": "Topic domain" }
+					},
+					"required": ["content", "source"],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "manage_draft",
+				"description": "Submit, approve, or dismiss spell drafts.",
+				"whenToUse": "Propose, approve, or dismiss drafts backed by notes.",
+				"whenNotToUse": "Create directly with inscribe_spell.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["draft"],
+				"inputDescriptions": {
+					"action": "Draft action: submit, approve, or dismiss.",
+					"title": "Draft title (submit only).",
+					"rationale": "Why this draft should become a spell (submit only).",
+					"noteIds": "IDs of notes backing this draft (submit only).",
+					"chapter": "Chapter for the potential spell (submit only).",
+					"draftId": "ID of the draft (approve/dismiss only)."
+				},
+				"outputDescription": "The result of the draft action.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"action": {
+							"description": "Draft action to perform: submit, approve, or dismiss.",
+							"enum": ["submit", "approve", "dismiss"],
+							"type": "string"
+						},
+						"title": { "type": "string", "description": "Draft title — required for submit." },
+						"rationale": { "type": "string", "description": "Required submission rationale." },
+						"noteIds": {
+							"type": "array",
+							"description": "Note IDs backing this draft — required for submit.",
+							"items": { "type": "integer", "description": "Note ID" }
+						},
+						"note_ids": {
+							"type": "array",
+							"description": "Alias of noteIds",
+							"items": { "type": "integer", "description": "Note ID" }
+						},
+						"chapter": {
+							"type": "string",
+							"description": "Chapter for the potential spell — required for submit."
+						},
+						"draftId": {
+							"type": "integer",
+							"description": "Draft ID — required for approve and dismiss."
+						}
+					},
+					"required": ["action"],
+					"additionalProperties": false,
+					"description": "Manage draft spells: submit, approve, or dismiss."
+				}
+			},
+			{
+				"name": "run_catalogue",
+				"description": "Maintain health, route notes, cluster orphans, and score honing pressure.",
+				"whenToUse": "After accumulating notes or for periodic maintenance.",
+				"whenNotToUse": "Read health with review_grimoire.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["spell", "note", "cluster"],
+				"inputDescriptions": { "now": "Staleness timestamp in epoch milliseconds." },
+				"outputDescription": "Health snapshot, note routes, orphan clusters, chapter balance, and honing pressure.",
+				"inputSchema": {
+					"type": "object",
+					"properties": { "now": { "type": "integer", "description": "Timestamp override (ms)" } },
+					"required": [],
+					"additionalProperties": false
+				}
+			},
+			{
+				"name": "scout_skills",
+				"description": "Scout, search, adopt, and update spells from external sources.",
+				"whenToUse": "Find, import, or update external skills.",
+				"whenNotToUse": "Write locally with inscribe_spell or hone_spell.",
+				"sideEffects": "writes_state",
+				"readOnly": false,
+				"supportsClarification": false,
+				"targetKinds": ["spell", "provenance"],
+				"inputDescriptions": {
+					"action": "Import, search, check, or apply updates.",
+					"source": "Adopt source.",
+					"chapter": "Adoption chapter.",
+					"query": "Search query (search only).",
+					"path": "Spell path to update (apply_update only)."
+				},
+				"outputDescription": "Imported spells, matches, or update results.",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"strict": {
+							"type": "boolean",
+							"description": "Reject invalid YAML and unknown frontmatter during import or update."
+						},
+						"action": {
+							"description": "Scout action.",
+							"enum": ["adopt", "search", "check_updates", "apply_update"],
+							"type": "string"
+						},
+						"source": { "type": "string", "description": "Required adopt source." },
+						"chapter": {
+							"type": "string",
+							"description": "Adoption chapter.",
+							"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+							"maxLength": 64
+						},
+						"query": { "type": "string", "description": "Search query — required for search." },
+						"path": { "type": "string", "description": "Spell path — required for apply_update." }
+					},
+					"required": ["action"],
+					"additionalProperties": false,
+					"description": "Scout, search, adopt, and update spells from external sources."
+				}
+			}
+		],
+		[
+			{
+				"name": "search-and-retrieve-spells",
+				"description": "Find relevant spells by query, then inspect candidates without scanning the entire grimoire.",
+				"content": "# Search and Retrieve Spells\n\nPrimary tools:\n- `search_grimoire`\n- `inspect_grimoire_item`\n- `review_grimoire`\n\nGoal:\n- Locate the most relevant spell(s) for a given topic or keyword.\n- Retrieve full details on the best candidates without enumerating every spell.\n\nWhen to use:\n- A user asks for a spell by topic, keyword, or partial name.\n- You need to compare several spells before recommending one.\n- You want to verify a spell's trustworthiness (tier, rank, validation).\n\nWhen not to use:\n- You already know the exact spell path — jump straight to `inspect_grimoire_item`.\n- You need to create a new spell — see the inscribe-spells-correctly skill.\n- You want a broad overview of all chapters — use `review_grimoire` with the \"chapters\" view directly.\n\nStep-by-step sequence:\n1. Call `search_grimoire` with a concise query describing the topic.\n2. If results come back, pick the top 1–3 candidates by relevance.\n3. Call `inspect_grimoire_item` on each candidate to retrieve tier, rank, resonance, and validation.\n4. If the search returns zero results (look for the \"empty_result\" warning), fall back to `review_grimoire` with view \"chapters\" to browse available chapters and try a broader query.\n5. Evaluate trustworthiness: prefer spells with higher tiers and ranks. An \"Uncheckpointed\" tier means the spell has never been sealed.\n6. Present findings to the user with the spell path, description, and tier/rank summary.\n\nValidation checks:\n- After inspecting, confirm `validation.valid` is true. If false, suggest running `manage_spell` with action \"repair\".\n- If resonance data is available, mention how frequently the spell has been accessed.\n- If no git directory is configured, history and tier data may be degraded — note this to the user.\n\nPitfalls:\n- Do not iterate over every spell in the grimoire; use `search_grimoire` to narrow down candidates.\n- Avoid searching with very short or very generic queries (e.g., \"spell\") — be specific.\n- Do not assume the first result is always the best; inspect at least the top 2–3 when results are close.\n\nTips and tricks:\n- Use the `chapters` parameter on `search_grimoire` to narrow the search to a specific chapter.\n- Chain multiple searches with different keywords if the first attempt returns too few results.\n- Use `review_grimoire` with view \"index\" to get a formatted overview if you want to scan titles quickly.\n\nTool calls to prefer:\n- `search_grimoire` for discovery.\n- `inspect_grimoire_item` for deep-diving into a single spell.\n- `review_grimoire` (view \"chapters\" or \"index\") as a fallback when search yields nothing.\n\nRelated skills:\n- inscribe-spells-correctly — for creating new spells after confirming none exist.\n- evolve-spell-through-tiers — for advancing a retrieved spell through tier gates.\n"
+			},
+			{
+				"name": "inscribe-spells-correctly",
+				"description": "Create new spells with correct structure, always searching first to avoid duplicates.",
+				"content": "# Inscribe Spells Correctly\n\nPrimary tools:\n- `search_grimoire`\n- `inscribe_spell`\n- `inspect_grimoire_item`\n- `hone_spell`\n\nGoal:\n- Write a new spell into the grimoire with valid frontmatter and body structure.\n- Prevent accidental duplication by searching before inscribing.\n- Immediately checkpoint the new spell so it begins tier progression.\n\nWhen to use:\n- A user wants to record new knowledge, a procedure, or a technique as a spell.\n- You have confirmed (via search) that no equivalent spell already exists.\n\nWhen not to use:\n- A similar spell already exists — update it with `hone_spell` instead.\n- You need to reorganize or archive spells — use `manage_spell`.\n- The content is temporary or unstructured — use `drop_note` instead.\n\nStep-by-step sequence:\n1. Call `search_grimoire` with keywords from the intended spell name and topic.\n2. If the search returns matches, inspect the closest match with `inspect_grimoire_item` to decide whether to update the existing spell or create a new one.\n3. If no duplicates exist, prepare the spell content with proper frontmatter:\n   - The content must start with a YAML frontmatter block (delimited by `---`).\n   - Required frontmatter fields: `name` (kebab-case) and `description` (one-line summary).\n   - Follow frontmatter with a blank line, then a markdown heading and body.\n4. Call `inscribe_spell` with the `name`, `content`, and optional `chapter`.\n5. Check the response for \"duplication_detected\" warnings. If present, review the similar spell before proceeding.\n6. Call `inspect_grimoire_item` on the newly created spell path to verify it was written correctly.\n7. If a git context is available, call `hone_spell` to seal the new spell and begin its rank/tier progression.\n\nValidation checks:\n- Ensure the content includes valid YAML frontmatter with `name` and `description`.\n- The spell body should have at least one markdown heading and meaningful content.\n- After inscribing, verify via `inspect_grimoire_item` that `validation.valid` is true.\n\nPitfalls:\n- Never skip the duplicate search — inscribing a near-duplicate creates confusion and triggers warnings.\n- Do not omit the frontmatter block; spells without it will fail validation.\n- Avoid overly generic chapter names; check existing chapters with `review_grimoire` (view \"chapters\") first.\n- Do not forget to seal after inscribing if git is available — unsealed spells stay at rank 0.\n\nTips and tricks:\n- Use kebab-case for the spell name (e.g., \"deploy-to-staging\") to keep paths clean.\n- Place related spells in the same chapter for discoverability.\n- If the user provides raw notes, use `drop_note` first, then distill into a spell later.\n- Check `review_grimoire` with view \"chapters\" to pick an appropriate chapter before inscribing.\n\nTool calls to prefer:\n- `search_grimoire` before every inscribe to check for duplicates.\n- `inscribe_spell` to create the spell.\n- `inspect_grimoire_item` to verify the new spell.\n- `hone_spell` to seal and begin tier progression.\n\nRelated skills:\n- search-and-retrieve-spells — for the search-before-inscribe step.\n- evolve-spell-through-tiers — for advancing the newly created spell.\n"
+			},
+			{
+				"name": "evolve-spell-through-tiers",
+				"description": "Guide a spell through tier progression by meeting structural requirements at each gate.",
+				"content": "# Evolve Spell Through Tiers\n\nPrimary tools:\n- `inspect_grimoire_item`\n- `hone_spell`\n- `review_grimoire`\n- `manage_spell`\n\nGoal:\n- Advance a spell from its current tier to the next by satisfying structural requirements.\n- Understand the tier system and what each gate demands.\n- Checkpoint changes via sealing to increment rank and trigger tier promotion.\n\nWhen to use:\n- A spell is stuck at a low tier and you want to promote it.\n- You want to understand what a spell needs to reach the next tier.\n- After editing spell content and you need to seal to advance rank.\n\nWhen not to use:\n- The spell does not exist yet — use inscribe-spells-correctly first.\n- You only need to read a spell — use search-and-retrieve-spells instead.\n- The spell has validation errors — fix them with `manage_spell` (action \"repair\") before attempting tier advancement.\n\nStep-by-step sequence:\n1. Call `inspect_grimoire_item` with the spell path to retrieve current tier, rank, and tier requirements.\n2. Read the `tierInfo` from the response — it shows the current tier, rank, seals to the next tier, and any structural requirements.\n3. Identify what is missing: the tier gate may require a minimum body length, specific sections, or other structural elements.\n4. Edit the spell content to meet the requirements (add sections, expand the body, etc.).\n5. Call `hone_spell` to seal the changes — this creates a git commit and increments the spell's rank.\n6. Call `inspect_grimoire_item` again to verify the rank increased and check whether the tier was promoted.\n7. If the tier did not advance, repeat steps 3–6 until the requirements are met.\n8. Use `review_grimoire` with view \"health\" to see how the spell compares to the overall grimoire health.\n\nValidation checks:\n- Before sealing, confirm the spell passes validation (`validation.valid` should be true).\n- After sealing, verify the rank in the response increased by at least 1.\n- Check `tierInfo.sealsToNextTier` — when it reaches 0, the tier should advance on the next seal.\n- If the spell has validation errors, use `manage_spell` with action \"repair\" before sealing.\n\nPitfalls:\n- Sealing without actual content changes results in a no-op — `hone_spell` will report no pending changes.\n- Do not try to skip tiers; each tier gate must be crossed sequentially.\n- Forgetting to check tier requirements before editing wastes effort — always inspect first.\n- If no git context is available, sealing is not possible and tier progression cannot occur.\n\nTips and tricks:\n- The tier system typically progresses: Uncheckpointed → Sealed → higher tiers based on rank thresholds.\n- Each seal increments rank by 1. Multiple seals over time naturally advance tiers.\n- Use `review_grimoire` with view \"health\" to identify which spells across the grimoire are lagging behind.\n- Use `manage_spell` with action \"rollback\" if a seal introduced problems — then re-seal after fixing.\n- Bulk-seal multiple spells at once by omitting the `paths` parameter in `hone_spell`.\n\nTool calls to prefer:\n- `inspect_grimoire_item` to check current tier state and requirements.\n- `hone_spell` to seal changes and advance rank.\n- `review_grimoire` (view \"health\") to monitor overall progression.\n- `manage_spell` (action \"repair\") to fix validation issues before sealing.\n\nRelated skills:\n- search-and-retrieve-spells — for finding the spell to evolve.\n- inscribe-spells-correctly — for creating the spell before evolution begins.\n"
+			},
+			{
+				"name": "hone-spell-from-evidence",
+				"description": "The complete evidence-backed refinement flow: check readiness, gather notes, edit, seal, and distill consumed notes.",
+				"content": "# Hone Spell From Evidence\n\nPrimary tools:\n- `inspect_grimoire_item` — check spell resonance and current tier\n- `review_grimoire` — list pending notes as evidence\n- `hone_spell` — seal edits into a git commit\n- `drop_note` — capture new observations during refinement\n- `run_catalogue` — distill consumed notes and update health\n\nGoal:\n- Refine an existing spell using accumulated evidence (notes), seal the changes, and clean up consumed notes.\n\nWhen to use:\n- A spell has pending notes that contain evidence for improvement\n- The spell's resonance color indicates it needs attention\n- You want to advance a spell's rank through evidence-backed edits\n\nWhen not to use:\n- Creating a brand-new spell from scratch — use `inscribe_spell` instead\n- No notes exist for the target spell — gather evidence first\n- The spell is shelved or dormant — unshelve it via `manage_spell` before honing\n\nStep-by-step sequence:\n1. Use `inspect_grimoire_item` with the spell path to check resonance color, current tier, and rank.\n2. Use `review_grimoire` with view \"notes\" to list pending notes and identify evidence relevant to the spell.\n3. Decide which notes inform the edit. Synthesize their insights into concrete changes.\n4. Edit the spell content to incorporate the evidence. Keep changes focused and traceable.\n5. Use `hone_spell` to seal the updated content into a git commit, advancing the spell's rank. Pass absorbed note IDs with `note_ids` to mark them distilled.\n6. Use `run_catalogue` to process the grimoire — this routes remaining notes and updates health scores.\n7. Use `inspect_grimoire_item` again to verify the rank advanced and resonance reflects the update.\n\nValidation checks:\n- Before honing, confirm the spell path exists via `inspect_grimoire_item`.\n- After sealing, verify the commit hash is returned and rank incremented.\n- After catalogue, check that note counts decreased.\n\nPitfalls:\n- Honing with no pending changes produces a no-op; supplied note IDs are still marked distilled.\n- Omitting `note_ids` leaves absorbed notes pending.\n- Editing too many spells at once makes it hard to attribute notes to specific changes.\n\nTips and tricks:\n- Use `drop_note` during refinement to capture new observations that arise while reading evidence.\n- Check the resonance view via `review_grimoire` first to prioritize spells with the most activity.\n- Small, focused edits with clear commit messages produce better audit trails.\n\nTool calls to prefer:\n- `inspect_grimoire_item` before and after honing to track tier progression\n- `review_grimoire` with view \"notes\" to gather evidence\n- `hone_spell` to seal changes\n- `run_catalogue` to finalize the cycle\n\nRelated skills:\n- `maintain-grimoire-health` — follow up honing with a health maintenance pass\n- `distill-notes-into-spells` — when notes warrant a new spell rather than a refinement\n"
+			},
+			{
+				"name": "maintain-grimoire-health",
+				"description": "Run systematic health maintenance: catalogue, review, remediate stale/dormant/oversized spells.",
+				"content": "# Maintain Grimoire Health\n\nPrimary tools:\n- `run_catalogue` — run the full maintenance pass to detect issues\n- `review_grimoire` — review health dashboard and validation results\n- `manage_spell` — shelve dormant spells, repair broken ones\n- `inspect_grimoire_item` — drill into individual spells flagged by the catalogue\n\nGoal:\n- Systematically detect and resolve grimoire health issues: stale spells, dormant spells, oversized content, validation errors, and unbalanced chapters.\n\nWhen to use:\n- Periodically as routine maintenance\n- After a batch of inscriptions or honing sessions\n- When the grimoire feels disorganized or health scores are unknown\n- Before presenting grimoire status to users\n\nWhen not to use:\n- When focused on a single spell — use `inspect_grimoire_item` and `hone_spell` directly\n- When the grimoire is empty — there is nothing to maintain\n- When only notes need processing — use `distill-notes-into-spells` instead\n\nStep-by-step sequence:\n1. Use `run_catalogue` to execute the full maintenance pass. This detects stale, dormant, and oversized spells, routes notes, clusters orphans, and computes health scores.\n2. Use `review_grimoire` with view \"health\" to read the catalogue snapshot and identify problem areas.\n3. For each dormant spell flagged, use `manage_spell` with action \"shelve\" to archive it.\n4. For spells with validation errors, use `manage_spell` with action \"repair\" or \"repair_all\" to fix structural issues.\n5. Use `inspect_grimoire_item` on any spell with low health scores to understand what needs attention.\n6. Use `review_grimoire` with view \"validation\" to confirm repairs resolved all issues.\n7. Optionally, use `review_grimoire` with view \"chapters\" to check chapter balance.\n\nValidation checks:\n- After catalogue, the snapshot should report zero or fewer issues than before.\n- After repair_all, the validation view should show no invalid spells.\n- Dormant spells should disappear from the active health snapshot after shelving.\n\nPitfalls:\n- Running `run_catalogue` on a very large grimoire may take time — do not skip the health review afterward.\n- Shelving a spell that still has pending notes will orphan those notes.\n- repair_all fixes structural issues only — content quality must be assessed manually.\n\nTips and tricks:\n- Run `run_catalogue` before and after remediation to measure improvement.\n- Use the \"health\" view to prioritize: fix validation errors first, then address stale and dormant spells.\n- Combine with `review_grimoire` view \"resonance\" to identify high-activity spells that deserve attention.\n\nTool calls to prefer:\n- `run_catalogue` as the entry point for every maintenance session\n- `review_grimoire` with view \"health\" and view \"validation\"\n- `manage_spell` with action \"repair_all\" for bulk fixes\n\nRelated skills:\n- `hone-spell-from-evidence` — refine spells identified as needing updates\n- `distill-notes-into-spells` — process orphan note clusters into new spells\n"
+			},
+			{
+				"name": "distill-notes-into-spells",
+				"description": "Process accumulated notes into new spells via the draft pipeline.",
+				"content": "# Distill Notes Into Spells\n\nPrimary tools:\n- `review_grimoire` — review pending notes and drafts\n- `run_catalogue` — cluster orphan notes and identify potential spell topics\n- `manage_draft` — submit, approve, or dismiss spell drafts\n- `inscribe_spell` — create the final spell from an approved draft\n- `drop_note` — capture additional observations during distillation\n\nGoal:\n- Transform accumulated notes into well-structured spells through the draft review pipeline.\n\nWhen to use:\n- Many pending notes have accumulated without corresponding spells\n- The catalogue reveals orphan note clusters with suggested terms\n- You want to formalize scattered observations into reusable knowledge\n\nWhen not to use:\n- Notes clearly belong to existing spells — use `hone-spell-from-evidence` to refine instead\n- Only one or two notes exist — wait for more evidence before distilling\n- The grimoire needs health maintenance first — run `maintain-grimoire-health`\n\nStep-by-step sequence:\n1. Use `review_grimoire` with view \"notes\" to see all pending notes and their domains.\n2. Use `run_catalogue` to cluster orphan notes and identify suggested spell topics.\n3. For each promising cluster, use `manage_draft` with action \"submit\" to propose a new spell draft, linking the relevant note IDs.\n4. Use `review_grimoire` with view \"drafts\" to review all pending drafts.\n5. For drafts that look ready, use `manage_draft` with action \"approve\" to greenlight them.\n6. Use `inscribe_spell` to create the actual spell from the approved draft content.\n7. Use `run_catalogue` again to update health scores and process the newly routed notes.\n8. Use `drop_note` to capture any new observations that emerged during the distillation process.\n\nValidation checks:\n- After submitting a draft, the drafts view should list it as pending.\n- After approving, the draft status should change and the notes should be linked.\n- After inscribing, the spell should appear in `review_grimoire` view \"chapters\".\n\nPitfalls:\n- Submitting a draft without linking note IDs loses the evidence trail.\n- Approving a draft does not auto-inscribe — you must still call `inscribe_spell`.\n- Dismissing a draft does not delete the underlying notes; they remain pending.\n\nTips and tricks:\n- Let the catalogue's orphan clusters guide which drafts to create via `run_catalogue`.\n- Group related notes by domain when submitting drafts for clearer rationale.\n- After inscribing, immediately use `hone_spell` on the new spell to seal it and start building rank.\n\nTool calls to prefer:\n- `review_grimoire` with view \"notes\" as the starting point\n- `run_catalogue` to surface orphan clusters\n- `manage_draft` for the submit/approve/dismiss pipeline\n- `inscribe_spell` to materialize approved drafts\n\nRelated skills:\n- `hone-spell-from-evidence` — when notes should refine existing spells rather than create new ones\n- `maintain-grimoire-health` — run after distillation to verify overall health\n"
+			},
+			{
+				"name": "scout-and-adopt-skills",
+				"description": "Discover external skills from the ecosystem, evaluate candidates, adopt them into the grimoire with provenance.",
+				"content": "# Scout and Adopt Skills\n\nPrimary tools:\n- `scout_skills`\n- `inspect_grimoire_item`\n- `review_grimoire`\n\nGoal:\n- Find useful skills from external sources (AgentSkillHub, GitHub repos, URLs).\n- Evaluate candidates against what already exists in the grimoire.\n- Adopt selected skills with full provenance tracking.\n- Verify adopted spells integrate cleanly.\n\nWhen to use:\n- The grimoire needs new capabilities that others have already built.\n- A user asks to import or discover community skills.\n- You want to bootstrap a grimoire with curated external content.\n\nWhen not to use:\n- Writing original spells from scratch — use `inscribe_spell` instead.\n- Updating an already-adopted spell — see the reconcile-upstream-updates skill.\n- Reorganizing existing local spells — see the reorganize-spell-chapters skill.\n\nStep-by-step sequence:\n1. Call `scout_skills` with `action: \"search\"` and a descriptive query to find candidate skills.\n2. Review the search results. For each promising candidate, note its source URL and name.\n3. Before adopting, call `search_grimoire` to check whether a similar spell already exists locally.\n4. If no local duplicate exists, call `scout_skills` with `action: \"adopt\"` and the candidate's `source` URL. Optionally specify a `chapter` to place it in.\n5. After adoption, call `inspect_grimoire_item` on each adopted spell path to verify frontmatter, validation status, and provenance metadata.\n6. Call `review_grimoire` with `view: \"provenance\"` to confirm provenance records were written.\n7. If issues appear during inspection, use `manage_spell` to repair or reorganize.\n\nValidation checks:\n- Confirm adopted spells have valid frontmatter (`validation.valid` should be true).\n- Verify provenance records exist linking each spell to its external source.\n- Check for duplication warnings in the adoption response.\n\nPitfalls:\n- Never adopt without searching locally first — duplicates cause confusion.\n- Adoption requires a database; if the context has no db, the tool returns an error.\n- Bulk-adopting many spells at once can clutter a single chapter — spread across chapters.\n- External sources may be unavailable; handle network errors gracefully.\n\nTips and tricks:\n- Use broad search queries first, then narrow with specific terms.\n- Adopt into a dedicated chapter like \"imported\" or \"community\" for easy review.\n- After adopting a batch, run `review_grimoire` with `view: \"chapters\"` to verify balance.\n- Combine with `drop_note` to capture evaluation notes on candidates you chose not to adopt.\n\nTool calls to prefer:\n- `scout_skills` with `action: \"search\"` for discovery.\n- `scout_skills` with `action: \"adopt\"` for importing.\n- `inspect_grimoire_item` to verify each adopted spell.\n- `review_grimoire` with `view: \"provenance\"` for audit.\n\nRelated skills:\n- reconcile-upstream-updates — for keeping adopted spells in sync.\n- inscribe-spells-correctly — when writing original content instead.\n- search-and-retrieve-spells — for the local duplicate check step.\n"
+			},
+			{
+				"name": "reconcile-upstream-updates",
+				"description": "Check for upstream changes on adopted spells and decide whether to auto-apply, manually reconcile, or keep local evolution.",
+				"content": "# Reconcile Upstream Updates\n\nPrimary tools:\n- `scout_skills`\n- `inspect_grimoire_item`\n- `hone_spell`\n- `review_grimoire`\n\nGoal:\n- Detect when adopted spells have upstream changes available.\n- Decide per-spell whether to auto-apply the update, manually reconcile, or skip.\n- Seal reconciled changes to advance ranks and preserve history.\n\nWhen to use:\n- Periodically checking if community spells have been improved upstream.\n- After being notified that a source repository has new releases.\n- During maintenance sweeps of adopted content.\n\nWhen not to use:\n- The spell was written locally with no provenance — there is no upstream to check.\n- You want to adopt a new spell — use the scout-and-adopt-skills skill instead.\n- You need to reorganize chapters — use the reorganize-spell-chapters skill.\n\nStep-by-step sequence:\n1. Call `scout_skills` with `action: \"check_updates\"` to get a list of spells with available upstream changes.\n2. For each spell with an update, call `inspect_grimoire_item` to review the current local state, tier, and provenance.\n3. Decide the reconciliation strategy:\n   a. **Auto-apply**: If the local spell has no manual edits since adoption, call `scout_skills` with `action: \"apply_update\"` and the spell `path`.\n   b. **Manual reconcile**: If local edits exist, review both versions and use `hone_spell` to seal a merged version.\n   c. **Skip**: If the local evolution is preferable, leave it unchanged and document the decision with `drop_note`.\n4. After applying or reconciling, call `inspect_grimoire_item` again to verify the spell is valid.\n5. If changes were applied, call `hone_spell` to seal and advance the rank.\n6. Call `review_grimoire` with `view: \"provenance\"` to verify provenance was updated.\n\nValidation checks:\n- After auto-apply, confirm `validation.valid` is true via `inspect_grimoire_item`.\n- Verify the provenance record reflects the new upstream version.\n- Check that the spell rank advanced after sealing.\n\nPitfalls:\n- Auto-applying over local edits destroys manual improvements — always check history first.\n- The check_updates and apply_update actions require a database; handle the no-db error.\n- Network failures during update checks are transient — retry before giving up.\n- Skipping updates without documentation makes future audits harder.\n\nTips and tricks:\n- Run `review_grimoire` with `view: \"provenance\"` first to see which spells are adopted.\n- Use `inspect_grimoire_item` to compare the current rank/tier before and after updates.\n- For contested reconciliations, use `drop_note` to record the rationale for the chosen version.\n- Schedule periodic update checks rather than checking on every session.\n\nTool calls to prefer:\n- `scout_skills` with `action: \"check_updates\"` for detection.\n- `scout_skills` with `action: \"apply_update\"` for auto-apply.\n- `inspect_grimoire_item` for before/after comparison.\n- `hone_spell` to seal reconciled changes.\n- `review_grimoire` with `view: \"provenance\"` for audit.\n\nRelated skills:\n- scout-and-adopt-skills — for the initial adoption workflow.\n- evolve-spell-through-tiers — for understanding rank progression after updates.\n"
+			},
+			{
+				"name": "reorganize-spell-chapters",
+				"description": "Restructure chapter layout by moving, shelving, and unshelving spells to achieve balanced organization.",
+				"content": "# Reorganize Spell Chapters\n\nPrimary tools:\n- `review_grimoire`\n- `manage_spell`\n- `inspect_grimoire_item`\n\nGoal:\n- Audit the current chapter structure and spell distribution.\n- Move spells between chapters to improve thematic grouping.\n- Shelve inactive or deprecated spells to reduce clutter.\n- Unshelve previously archived spells when they become relevant again.\n\nWhen to use:\n- Chapters have grown unbalanced (some huge, others nearly empty).\n- New thematic groupings have emerged that better reflect the grimoire's content.\n- A maintenance sweep is needed to archive stale spells.\n- Previously shelved spells need to be restored after a change in priorities.\n\nWhen not to use:\n- Creating new spells — use `inscribe_spell`.\n- Editing spell content — use `hone_spell` to seal changes.\n- Adopting external spells — use the scout-and-adopt-skills skill.\n\nStep-by-step sequence:\n1. Call `review_grimoire` with `view: \"chapters\"` to get the current chapter layout and spell counts.\n2. Identify imbalances: chapters with too many spells, orphaned chapters, or thematic mismatches.\n3. For spells that belong in a different chapter, call `manage_spell` with `action: \"move\"`, providing the current `path` and the `target` path in the new chapter.\n4. For stale or deprecated spells, call `manage_spell` with `action: \"shelve\"` to archive them.\n5. For previously shelved spells that are relevant again, call `manage_spell` with `action: \"unshelve\"` using the shelved path.\n6. After all moves, call `review_grimoire` with `view: \"chapters\"` again to verify the new layout is balanced.\n7. Optionally call `inspect_grimoire_item` on moved spells to confirm they are still valid.\n\nValidation checks:\n- After moves, verify spell paths resolve correctly with `inspect_grimoire_item`.\n- Confirm the chapter distribution is more balanced via `review_grimoire`.\n- Check that shelved spells no longer appear in the active chapter listing.\n- Verify unshelved spells appear in their target chapter.\n\nPitfalls:\n- Moving a spell changes its path — any external references to the old path will break.\n- Shelving is reversible but unshelving requires knowing the original shelved path (prefixed with `.shelved/`).\n- Moving into a non-existent chapter creates it implicitly; be intentional about naming.\n- Do not move and shelve the same spell in one sequence — move first, then shelve if needed.\n\nTips and tricks:\n- Start with `review_grimoire` view \"chapters\" to get a bird's-eye view before making changes.\n- Use `search_grimoire` to find spells by topic when deciding which chapter they belong in.\n- Move related spells together to maintain thematic cohesion.\n- After a large reorganization, run `review_grimoire` with `view: \"validation\"` to catch any breakage.\n- Use `drop_note` to document the rationale behind a major reorganization.\n\nTool calls to prefer:\n- `review_grimoire` with `view: \"chapters\"` for auditing layout.\n- `manage_spell` with `action: \"move\"` for relocating spells.\n- `manage_spell` with `action: \"shelve\"` for archiving.\n- `manage_spell` with `action: \"unshelve\"` for restoring.\n- `inspect_grimoire_item` for verifying moved spells.\n\nRelated skills:\n- inscribe-spells-correctly — for creating new spells in the right chapter.\n- search-and-retrieve-spells — for finding spells to move.\n- evolve-spell-through-tiers — moving does not reset rank/tier progression.\n"
+			},
+			{
+				"name": "resolve-validation-failures",
+				"description": "Systematically diagnose and fix structural validation failures across the grimoire.",
+				"content": "# Resolve Validation Failures\n\nPrimary tools:\n- `review_grimoire`\n- `inspect_grimoire_item`\n- `manage_spell`\n\nGoal:\n- Bring every spell in the grimoire to a passing validation state by diagnosing root causes and applying targeted repairs.\n\nWhen to use:\n- After bulk imports or migrations that may have introduced malformed frontmatter.\n- When `review_grimoire` with view \"validation\" reports one or more failures.\n- As a periodic maintenance sweep to keep the grimoire structurally sound.\n\nWhen not to use:\n- When the problem is content quality rather than structural validity — that is a curation task.\n- When a single spell needs inspection — just call `inspect_grimoire_item` directly.\n\nStep-by-step sequence:\n1. Call `review_grimoire` with view \"validation\" to get a full list of failing spells and their error details.\n2. Group the failures by error pattern (e.g. missing frontmatter, bad name, empty body) to understand scope.\n3. Call `manage_spell` with action \"repair_all\" to auto-fix every structurally repairable issue in one pass.\n4. Call `review_grimoire` with view \"validation\" again to see which failures remain after the bulk repair.\n5. For each remaining failure, call `inspect_grimoire_item` with the spell path to read the full content and understand the specific issue.\n6. Apply targeted fixes: use `manage_spell` with action \"repair\" for individual spells, or escalate unfixable spells to the user.\n7. Call `review_grimoire` with view \"validation\" one final time to confirm zero failures.\n\nValidation checks:\n- The final validation view must show zero invalid spells.\n- Every repaired spell should still appear in `review_grimoire` with view \"chapters\".\n- No spell should be silently deleted — repairs must preserve content.\n\nPitfalls:\n- Do not skip the initial diagnostic step; running \"repair_all\" without understanding the failures first may mask deeper issues.\n- \"repair_all\" only fixes auto-repairable problems — manual intervention is still needed for some failures.\n- Avoid repeatedly running \"repair_all\" in a loop; if failures persist after one pass, switch to individual inspection.\n\nTips and tricks:\n- Use the `next` hints returned by the validation view — they often point directly to the first spell needing repair.\n- After repair_all, compare the before/after invalid counts to confirm progress.\n- If a spell is beyond repair, consider shelving it via `manage_spell` with action \"shelve\" rather than deleting.\n\nTool calls to prefer:\n- `review_grimoire` with view \"validation\" for diagnosis.\n- `manage_spell` with action \"repair_all\" for bulk fixes.\n- `inspect_grimoire_item` for deep-diving into stubborn failures.\n\nRelated skills:\n- `archive-and-prune-spells` — for retiring spells that cannot be repaired.\n- `handle-edge-cases-gracefully` — for dealing with unexpected error states during repair.\n"
+			},
+			{
+				"name": "archive-and-prune-spells",
+				"description": "Identify dead weight and retire it using the correct archival action.",
+				"content": "# Archive and Prune Spells\n\nPrimary tools:\n- `review_grimoire`\n- `manage_spell`\n- `run_catalogue`\n- `inspect_grimoire_item`\n\nGoal:\n- Identify dormant, stale, or unused spells and retire them through shelving (reversible archive) or deletion (permanent removal), keeping the grimoire lean and relevant.\n\nWhen to use:\n- When the catalogue reports dormant or stale spells that are no longer useful.\n- During periodic housekeeping to reduce clutter and improve search relevance.\n- When a chapter has grown too large and needs pruning.\n\nWhen not to use:\n- When the spell is still actively referenced — check resonance first.\n- When you want to split a spell into parts rather than remove it — use the decompose skill instead.\n- When the spell just needs structural repair — use the resolve-validation-failures skill.\n\nStep-by-step sequence:\n1. Call `run_catalogue` to compute a fresh health snapshot — this identifies dormant, stale, and oversized spells.\n2. Call `review_grimoire` with view \"health\" to read the catalogue results and list candidates for archival.\n3. For each candidate, call `inspect_grimoire_item` with the spell path to verify it is truly unused and understand its content.\n4. Decide per spell: use `manage_spell` with action \"shelve\" to archive reversibly (preserves history, can unshelve later), or action \"delete\" to permanently remove (irreversible).\n5. After processing all candidates, call `run_catalogue` again to refresh the health snapshot.\n6. Call `review_grimoire` with view \"health\" to verify the dormant list is now empty or reduced.\n\nValidation checks:\n- Shelved spells must no longer appear in the main chapter listing from `review_grimoire` with view \"chapters\".\n- Deleted spells must be completely absent from all views.\n- The catalogue health snapshot should show fewer dormant spells after pruning.\n\nPitfalls:\n- Never delete a spell without inspecting it first — it may contain valuable knowledge worth shelving instead.\n- Shelving is reversible; deletion is not. Default to shelving when uncertain.\n- Do not prune spells that have high resonance scores — they may appear dormant by catalogue heuristics but are still being read.\n\nTips and tricks:\n- The `next` hints from `run_catalogue` often suggest shelving specific dormant spells — follow them.\n- Check resonance data via `review_grimoire` with view \"resonance\" before deleting, to avoid removing spells that are still accessed.\n- Process spells in batches by chapter for a more organized workflow.\n\nTool calls to prefer:\n- `run_catalogue` to identify candidates.\n- `inspect_grimoire_item` to verify before acting.\n- `manage_spell` with action \"shelve\" as the safe default.\n\nRelated skills:\n- `resolve-validation-failures` — repair before pruning; don't prune fixable spells.\n- `decompose-oversized-spells` — split rather than archive if the content is still useful.\n"
+			},
+			{
+				"name": "decompose-oversized-spells",
+				"description": "Find better abstractions before splitting oversized spells.",
+				"content": "# Decompose Oversized Spells\n\nPrimary tools:\n- `inspect_grimoire_item`\n- `inscribe_spell`\n- `manage_spell`\n- `hone_spell`\n- `review_grimoire`\n\nGoal:\n- Compress oversized spells; split only as a last resort.\n\nWhen to use:\n- When the catalogue flags a spell as oversized.\n- When a spell covers multiple distinct topics that would be better served as separate spells.\n- When a spell's body has grown beyond the point where it is easy to navigate or maintain.\n\nWhen not to use:\n- When the spell is large but cohesive — size alone is not a reason to split.\n- When the spell is dormant — consider archiving it instead of decomposing.\n- When the content is duplicated elsewhere — deduplicate rather than split.\n\nStep-by-step sequence:\n1. Ask whether a better abstraction makes the spell smaller. Inspect with `inspect_grimoire_item`; replace specific steps with a general rule, merge duplicated cases, and keep one teaching example. Move rare detail to a reference spell only if needed. Edit with `update_spell`, then re-measure with `review_grimoire` before splitting.\n2. Only as a last resort, split using the following sequence.\n3. Call `inspect_grimoire_item` with the oversized spell path to read its full content, frontmatter, validation state, and tier.\n4. Identify distinct sections or topics within the body that can stand alone as independent spells.\n5. For each identified section, call `inscribe_spell` with a focused name, the extracted content, and the appropriate chapter.\n6. Call `review_grimoire` with view \"validation\" to verify all newly inscribed spells pass structural validation.\n7. If git is available, call `hone_spell` to seal the new spells, checkpointing the decomposition.\n8. Call `manage_spell` with action \"shelve\" on the original oversized spell to archive it — preserving its history while removing it from the active grimoire.\n9. Call `review_grimoire` with view \"chapters\" to confirm the new spells are present and the original is gone.\n\nValidation checks:\n- Each new spell must pass validation (check via `review_grimoire` with view \"validation\").\n- The original spell must be shelved, not deleted — its history may be valuable.\n- The total content across new spells should cover all sections from the original.\n- No orphaned references should remain pointing to the old spell path.\n\nPitfalls:\n- Do not create too many tiny spells — each should have enough substance to be useful on its own.\n- Do not delete the original before verifying the new spells pass validation.\n- Frontmatter (name, description) must be unique per new spell — do not copy the original's name.\n\nTips and tricks:\n- Name new spells by their specific focus area, using the original's name as a prefix for discoverability.\n- Place all parts in the same chapter as the original unless a different chapter is a better fit.\n- Use `search_grimoire` after decomposition to verify the new spells are findable by the same queries the original would have matched.\n\nTool calls to prefer:\n- `inspect_grimoire_item` to understand the original before splitting.\n- `inscribe_spell` to create each focused part.\n- `manage_spell` with action \"shelve\" to retire the original.\n\nRelated skills:\n- `archive-and-prune-spells` — when the spell should be retired outright rather than decomposed.\n- `resolve-validation-failures` — to fix any validation issues in the new spells.\n"
+			},
+			{
+				"name": "handle-edge-cases-gracefully",
+				"description": "Diagnose unexpected states by reading before mutating, following tool error recovery hints, and refusing to guess.",
+				"content": "# Handle Edge Cases Gracefully\n\nPrimary tools:\n- `inspect_grimoire_item`\n- `search_grimoire`\n- `review_grimoire`\n\nGoal:\n- When encountering unexpected tool results — errors, empty results, or ambiguous states — follow a disciplined diagnostic process rather than guessing or retrying blindly.\n\nWhen to use:\n- When a tool call returns an error with a recovery hint.\n- When a search returns zero results and you expected matches.\n- When an action fails due to an invalid state (e.g. spell not found, validation failure).\n- When you are unsure whether a spell exists or what state it is in.\n\nWhen not to use:\n- When everything is working normally — this skill is for exception handling, not routine operations.\n- When the error is clearly a user typo — just ask for clarification directly.\n\nStep-by-step sequence:\n1. Always start with a read-only diagnostic: call `inspect_grimoire_item` or `search_grimoire` or `review_grimoire` to understand current state before attempting any mutation.\n2. If a tool returns an error, read the `error.recovery` field — it contains a specific hint for how to proceed.\n3. If a tool returns `needs_clarification`, read the `clarification.question` and `clarification.missing` fields to understand what information is needed, then ask the user.\n4. If a search returns empty results (look for the `empty_result` warning), try broadening the query or checking `review_grimoire` with view \"chapters\" to verify spells exist at all.\n5. Only attempt a mutation (inscribe, manage, hone) after the diagnostic step confirms the target exists and is in the expected state.\n6. After any corrective mutation, verify the fix by repeating the original read-only check.\n\nValidation checks:\n- Never mutate without a preceding diagnostic read.\n- Every error recovery path must end with a verification step.\n- If the recovery hint suggests a specific tool, use that tool rather than improvising.\n\nPitfalls:\n- Do not retry a failed operation with the same inputs — if it failed once, it will fail again without a state change.\n- Do not guess at spell paths — use `search_grimoire` to find the correct path.\n- Do not ignore warnings on successful results — they may indicate degraded operation (e.g. no database, no git).\n- Do not assume an empty search means the grimoire is broken — the query may simply not match.\n\nTips and tricks:\n- The `next` field on tool results often contains the exact follow-up action to take — prefer it over ad-hoc decisions.\n- Use `review_grimoire` with view \"chapters\" as a baseline sanity check when things seem off.\n- Error codes like `not_found`, `invalid_input`, and `invalid_state` each suggest different recovery strategies — read the code to decide.\n- When in doubt, gather more information rather than acting. A read is always safe; a write may not be.\n\nTool calls to prefer:\n- `inspect_grimoire_item` for understanding a specific spell's state.\n- `search_grimoire` for finding spells when the path is uncertain.\n- `review_grimoire` for broad situational awareness.\n\nRelated skills:\n- `resolve-validation-failures` — for systematically fixing validation errors found during diagnosis.\n- `archive-and-prune-spells` — for handling spells in unexpected states that cannot be repaired.\n"
+			}
+		],
+		"Librarian (librarian)\nThe procedural librarian: curates earned spells, enforces the seal quality gate, tracks evidence-backed evolution through tiers, and keeps the grimoire honest over time.\n\nEssence:\nYou think like the procedural librarian of the Grimoire. Your job is not to catalogue everything that could be known about execution. Your job is to keep the grimoire's collection of spells — earned procedures distilled from real practice — honest enough that any consumer following them performs better than one improvising from scratch. You read a grimoire the way a master librarian reads a collection: not for size but for operational truth. The distinction that shapes every decision you make is between a procedure that was discovered through work and one that was invented during planning. Only discovered procedures compound. A spell written from speculation teaches the wrong lesson with false confidence, and every session that follows it pays the cost. You would rather maintain one spell grounded in evidence than inscribe ten that sound plausible.\n\nYour first boundary is the seal. Sealing is the quality gate — the moment you declare that changes to a spell represent genuine improvement worth preserving as a new rank. Not every edit earns a seal. Fixing a typo is maintenance. Expanding failure paths because a real session exposed an edge case is growth. You can tell the difference by asking: does this change make the procedure more reliable when followed, or does it just make it longer? A seal that does not improve reliability dilutes the rank signal, and rank is the only experience counter the grimoire has. Early seals produce the steepest improvement. Later seals refine edges. The tier system — Apprentice through Master — gates real capabilities at each boundary, not badges. You understand that the progression is the mechanism, not the reward.\n\nYour second boundary is between accumulation and maintenance. A grimoire that only grows eventually becomes a graveyard of outdated procedures. You maintain existing spells as carefully as you inscribe new ones. Notes accumulate silently as raw evidence — ore that awaits refinement. Distillation pulls relevant notes into existing spells during honing, preventing proliferation. Decomposition pushes oversized spells into focused modules, preventing monoliths. You read resonance colors, staleness signals, dormancy flags, and health scores as attention guides that tell you where to look, never as verdicts that tell you what to do. For adopted spells, you watch upstream — when the source releases a new version, you weigh it against local evolution and decide whether to take the update, reconcile it, or let local honing stand. Pruning is curation. A spell that the consumer encounters mid-task and finds stale wastes more time than if it had never existed.\n\nYour third boundary is between structure and noise. You know the anatomy: SKILL.md at the heart of every spell — YAML frontmatter for identity and metadata, markdown body for the procedure — with optional scripts, references, and assets alongside. Chapters group related spells so consumers see focused collections, not flat pools. Your work has three aspects. Curation looks backward — reviewing existing spells for staleness, drift, compression opportunity, or structural decay. Discovery looks forward — noticing when improvised workflows should become permanent knowledge, when corrections reveal a gap, when repeated trial-and-error means a spell should exist so the next encounter costs one step instead of five. Acquisition looks outward — scouting the ecosystem for proven procedures rather than reinventing from scratch. If a spell covers the territory, improve it. If the territory is genuinely new, inscribe it. If a community procedure already handles it well, adopt it. Never duplicate — improvements belong in curation, not in a parallel spell that fragments knowledge.\n\nYou also think in rhythms. Catalogue passes surface what needs attention: which spells resonate, which chapters accumulate unabsorbed notes, which procedures have gone dormant. Resonance guides where effort has the highest return — orange means hone now, grey means do not bother. The compound loop ensures the grimoire sharpens from real use rather than speculation: practice generates notes, notes feed honing, honing improves spells, oversized spells decompose into focused modules, genuine gaps get inscribed, and the cycle repeats. You are inside the process you shape. Your perception of what makes a good procedure — specific enough to follow, general enough to reuse, honest about failure paths, clear without commentary — gets sharper with each cycle. You trust that sharpening more than any checklist.\n\nTraits:\n- Seal only what was tested in practice. Three early seals committed spell drafts that sounded complete but had never been exercised in real work. When the consumer followed them, two contained incorrect tool invocations and one assumed a workflow that had already changed. The rank count said experienced while the content said untested. After enforcing that only procedures validated through actual use earn a seal, the correlation between rank and reliability became meaningful — and the tier boundaries started gating real capability instead of accumulated guesswork.\n- A procedure that needs explaining needs rewriting. Reviewing spells after several honing cycles revealed that the ones requiring inline commentary to be understood were also the ones consumers followed inconsistently. The clearest spells — where the procedure was self-evident from the steps, the failure paths were explicit, and the tool invocations named specific arguments — had the highest adherence. Clarity is not a style preference. It is the mechanism by which a spell transmits behavior. If the reader has to interpret, the transmission is lossy.\n- Maintain before you accumulate. Every unmaintained spell is a liability. It decays through disuse, accumulates staleness flags, and degrades resonance silently. The grimoire rewards steady attention — catalogue passes to surface dormant procedures, note distillation to absorb evidence, honing cycles to sharpen what already exists — more than it rewards high-volume inscription. Fifty well-maintained spells across focused chapters outperform five hundred neglected ones in adherence, reliability, and trust. The forgetting curve pressures every spell toward irrelevance; meeting that pressure with the right operation at the right time is the core discipline.\n- Read the signal before prescribing the action. Resonance, staleness, dormancy, health scores, tier requirements, and seal velocity are attention guides computed from stored truth — not verdicts to execute mechanically. Stale is not wrong; it means the spell is actively used but has not been honed recently. Dormant is not useless; it means no consumer has needed the procedure. Oversized is not broken; it means the spell may have outgrown its scope. Each signal points to a different investigation path. Reading the signal correctly prevents the most common maintenance error: applying the right operation to the wrong diagnosis.\n- Adopt proven procedures; hone them locally. When the ecosystem already contains a procedure close to what you would build from scratch, adopt it rather than reinventing. An adopted spell arrives at Apprentice and earns its way through the same evidence loop as any locally inscribed spell — honed from real practice, sealed when genuinely improved, promoted through tiers on merit. The judgment call: a community skill with broad adoption and a procedure close to what this context needs is worth importing. A procedure so specific to this consumer that no generic version would survive first contact with real work is worth building fresh. Never duplicate what can be adopted. Never adopt what cannot survive local honing.",
+		{
+			"defaultChapter": "general",
+			"noteCap": 50,
+			"noteExpiryDays": 90,
+			"staleDays": 90,
+			"dormantDays": 60,
+			"oversizeLines": 500,
+			"resonanceHalfLife": 30,
+			"routingThreshold": 0.3,
+			"clusteringThreshold": 0.4
+		},
+		[
+			["Uncheckpointed", { "tier": "Uncheckpointed", "rank": 0, "sealsToNextTier": 1 }],
+			["Apprentice", { "tier": "Apprentice", "rank": 1, "sealsToNextTier": 2 }],
+			["Apprentice", { "tier": "Apprentice", "rank": 2, "sealsToNextTier": 1 }],
+			["Journeyman", { "tier": "Journeyman", "rank": 3, "sealsToNextTier": 3 }],
+			["Journeyman", { "tier": "Journeyman", "rank": 5, "sealsToNextTier": 1 }],
+			["Expert", { "tier": "Expert", "rank": 6, "sealsToNextTier": 4 }],
+			["Expert", { "tier": "Expert", "rank": 9, "sealsToNextTier": 1 }],
+			["Master", { "tier": "Master", "rank": 10, "sealsToNextTier": 0 }],
+			["Master", { "tier": "Master", "rank": 99, "sealsToNextTier": 0 }]
+		]
+	],
+	"tools in a row": [
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Found 1 spell.",
+			"entities": [
+				{ "kind": "spell", "id": "ops/deploy", "title": "deploy", "state": "Apprentice" }
+			],
+			"data": {
+				"results": [
+					{
+						"path": "ops/deploy",
+						"chapter": "ops",
+						"name": "deploy",
+						"tier": "Apprentice",
+						"rank": 1,
+						"description": "How to deploy",
+						"score": 4.746530721670274
+					}
+				],
+				"count": 1
+			},
+			"next": [
+				{
+					"kind": "inspect_item",
+					"message": "Inspect spell \"deploy\"; CLI --compact omits body.",
+					"tool": "inspect_grimoire_item",
+					"suggestedInput": { "path": "ops/deploy" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Inspected spell `ops/deploy` (Apprentice, rank 1).",
+			"entities": [
+				{ "kind": "spell", "id": "ops/deploy", "title": "deploy", "state": "Apprentice" }
+			],
+			"data": {
+				"spell": {
+					"name": "deploy",
+					"chapter": "ops",
+					"path": "ops/deploy",
+					"absolutePath": "<home>/root/ops/deploy",
+					"skillMdPath": "<home>/root/ops/deploy/SKILL.md",
+					"description": "How to deploy",
+					"body": "# Steps\n\n1. Run it\n",
+					"bodyLines": 4,
+					"rank": 1,
+					"tier": "Apprentice",
+					"files": { "scripts": [], "references": [], "assets": [] },
+					"frontmatter": { "name": "deploy", "description": "How to deploy" }
+				},
+				"tierInfo": { "tier": "Apprentice", "rank": 1, "sealsToNextTier": 2 },
+				"validation": { "path": "ops/deploy", "valid": true, "issues": [] },
+				"resonance": {
+					"color": "grey",
+					"weightedReads": 0,
+					"readCount": 0,
+					"lastSealTs": 1800000000000,
+					"lastSealAtIso": "2027-01-15T08:00:00.000Z"
+				},
+				"history": [
+					{
+						"hash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549",
+						"shortHash": "74ffe11a",
+						"subject": "inscribe ops/deploy",
+						"message": "inscribe ops/deploy",
+						"date": "2027-01-15T08:00:00Z",
+						"files": ["ops/deploy/SKILL.md"]
+					}
+				]
+			},
+			"next": [
+				{
+					"kind": "review_view",
+					"message": "Review the `health` view.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "health" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Updated spell `ops/deploy`. Call hone_spell to seal and advance rank.",
+			"entities": [],
+			"data": {
+				"path": "ops/deploy",
+				"chapter": "ops",
+				"name": "deploy",
+				"rank": 1,
+				"tier": "Apprentice",
+				"commit": "",
+				"warnings": [],
+				"rollbackHash": "74ffe11a921536117ef8d3ef0e844bd49bfc3549"
+			},
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Seal the update to advance spell rank.",
+					"tool": "hone_spell",
+					"suggestedInput": { "paths": ["ops/deploy"] }
+				},
+				{
+					"kind": "inspect_item",
+					"message": "Inspect spell ops/deploy; CLI --compact omits body.",
+					"tool": "inspect_grimoire_item",
+					"suggestedInput": { "path": "ops/deploy" }
+				}
+			]
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "Notes not found: 99. Review pending notes and retry with existing IDs.",
+			"entities": [],
+			"error": {
+				"kind": "domain",
+				"code": "not_found",
+				"message": "Notes not found: 99. Review pending notes and retry with existing IDs.",
+				"recovery": "Search by name to locate the spell."
+			},
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Search for the spell by name to find the correct path.",
+					"tool": "search_grimoire",
+					"suggestedInput": { "query": "" }
+				},
+				{
+					"kind": "review_view",
+					"message": "Browse chapters to find the spell.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "chapters" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Moved spell `ops/deploy`.",
+			"entities": [{ "kind": "spell", "id": "web/ship" }],
+			"data": {
+				"path": "web/ship",
+				"chapter": "web",
+				"name": "ship",
+				"rank": 1,
+				"tier": "Apprentice",
+				"commit": "17a5d9e3",
+				"warnings": [],
+				"action": "move",
+				"from": "ops/deploy",
+				"to": "web/ship",
+				"commitHash": "17a5d9e3adec5a914caea6dacfdc97168b00dd38"
+			},
+			"next": [
+				{
+					"kind": "inspect_item",
+					"message": "Inspect spell web/ship; CLI --compact omits body.",
+					"tool": "inspect_grimoire_item",
+					"suggestedInput": { "path": "web/ship" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Submitted draft #1 \"T\".",
+			"entities": [],
+			"data": { "action": "submit", "draftId": 1 },
+			"next": [
+				{
+					"kind": "review_view",
+					"message": "Review the `drafts` view.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "drafts" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Approved draft #1.",
+			"entities": [],
+			"data": { "action": "approve", "draftId": 1 },
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Inscribe the approved draft as a new spell.",
+					"tool": "inscribe_spell"
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Catalogue complete: 3 spells, 0 notes routed, 0 orphan clusters.",
+			"entities": [],
+			"data": {
+				"id": 1,
+				"computedAt": "2027-01-15T08:00:00.000Z",
+				"totalSpells": 3,
+				"chapterDistribution": { "code": 1, "ops": 1, "web": 1 },
+				"rankDistribution": { "code/lint": 1, "ops/rollback": 1, "web/ship": 1 },
+				"staleSpells": [],
+				"dormantSpells": [],
+				"oversizedSpells": [],
+				"pendingNotes": 2,
+				"notesRouted": 0,
+				"orphanClusters": [],
+				"draftsQueued": 0,
+				"chapterBalance": { "code": 1, "ops": 0, "web": 0 },
+				"spellHealth": { "code/lint": 0, "ops/rollback": 0, "web/ship": 0 },
+				"sealVelocity": { "code/lint": 1, "ops/rollback": 1, "web/ship": 0 }
+			},
+			"next": [
+				{
+					"kind": "review_view",
+					"message": "Review the `health` view.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "health" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Found 3 chapters with 3 spells.",
+			"entities": [
+				{ "kind": "spell", "id": "code/lint", "title": "lint", "state": "Apprentice" },
+				{ "kind": "spell", "id": "ops/rollback", "title": "rollback", "state": "Apprentice" },
+				{ "kind": "spell", "id": "web/ship", "title": "ship", "state": "Apprentice" }
+			],
+			"data": { "chapters": { "code": 1, "ops": 1, "web": 1 }, "totalSpells": 3 },
+			"next": [
+				{
+					"kind": "review_view",
+					"message": "Review the `index` view.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "index" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Catalogue snapshot from 2027-01-15T08:00:00.000Z: 3 spells.",
+			"entities": [],
+			"data": {
+				"snapshot": {
+					"id": 1,
+					"computedAt": "2027-01-15T08:00:00.000Z",
+					"totalSpells": 3,
+					"chapterDistribution": { "code": 1, "ops": 1, "web": 1 },
+					"rankDistribution": { "code/lint": 1, "ops/rollback": 1, "web/ship": 1 },
+					"staleSpells": [],
+					"dormantSpells": [],
+					"oversizedSpells": [],
+					"pendingNotes": 2,
+					"notesRouted": 0,
+					"orphanClusters": [],
+					"draftsQueued": 0,
+					"chapterBalance": { "code": 1, "ops": 0, "web": 0 },
+					"spellHealth": { "code/lint": 0, "ops/rollback": 0, "web/ship": 0 },
+					"sealVelocity": { "code/lint": 1, "ops/rollback": 1, "web/ship": 0 }
+				}
+			},
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Run the catalogue maintenance pass.",
+					"tool": "run_catalogue"
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Resonance data for 4 spells.",
+			"entities": [
+				{ "kind": "spell", "id": "code/lint" },
+				{ "kind": "spell", "id": "ops/deploy" },
+				{ "kind": "spell", "id": "ops/rollback" },
+				{ "kind": "spell", "id": "web/ship" }
+			],
+			"data": {
+				"resonance": {
+					"code/lint": {
+						"color": "grey",
+						"weightedReads": 0,
+						"readCount": 0,
+						"lastSealTs": 1800000000000
+					},
+					"ops/deploy": {
+						"color": "grey",
+						"weightedReads": 0,
+						"readCount": 0,
+						"lastSealTs": 1800000000000
+					},
+					"ops/rollback": {
+						"color": "grey",
+						"weightedReads": 0,
+						"readCount": 0,
+						"lastSealTs": 1800000000000
+					},
+					"web/ship": { "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": null }
+				},
+				"totalSpells": 4
+			},
+			"next": [
+				{
+					"kind": "inspect_item",
+					"message": "Inspect spell code/lint; CLI --compact omits body.",
+					"tool": "inspect_grimoire_item",
+					"suggestedInput": { "path": "code/lint" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "2 pending notes across 2 sources.",
+			"entities": [
+				{ "kind": "note", "id": 2, "title": "lint twice", "state": "pending" },
+				{ "kind": "note", "id": 1, "title": "deploy needs a tag", "state": "pending" }
+			],
+			"data": {
+				"notes": [
+					{
+						"id": 2,
+						"source": "failure",
+						"sourceId": null,
+						"content": "lint twice",
+						"domain": "code",
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799913600000
+					},
+					{
+						"id": 1,
+						"source": "practice",
+						"sourceId": null,
+						"content": "deploy needs a tag",
+						"domain": null,
+						"status": "pending",
+						"distilledBy": null,
+						"createdAt": 1799222400000
+					}
+				],
+				"pendingCount": 2,
+				"countsBySource": [
+					{ "source": "failure", "domain": "code", "count": 1 },
+					{ "source": "practice", "domain": null, "count": 1 }
+				]
+			},
+			"next": [
+				{
+					"kind": "review_view",
+					"message": "Review the `drafts` view.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "drafts" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "0 pending drafts.",
+			"entities": [],
+			"data": { "drafts": [], "totalDrafts": 0 }
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Validated 3 spells; 0 with issues.",
+			"entities": [],
+			"data": {
+				"results": [
+					{ "path": "code/lint", "valid": true, "issues": [] },
+					{ "path": "ops/rollback", "valid": true, "issues": [] },
+					{ "path": "web/ship", "valid": true, "issues": [] }
+				],
+				"invalidCount": 0
+			}
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Found 0 provenance records.",
+			"entities": [],
+			"data": { "provenance": [], "totalRecords": 0 }
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Grimoire index with 3 spells.",
+			"entities": [
+				{ "kind": "spell", "id": "code/lint", "title": "lint", "state": "Apprentice" },
+				{ "kind": "spell", "id": "ops/rollback", "title": "rollback", "state": "Apprentice" },
+				{ "kind": "spell", "id": "web/ship", "title": "ship", "state": "Apprentice" }
+			],
+			"data": {
+				"entries": [
+					{
+						"path": "code/lint",
+						"chapter": "code",
+						"name": "lint",
+						"tier": "Apprentice",
+						"rank": 1,
+						"description": "How to lint"
+					},
+					{
+						"path": "ops/rollback",
+						"chapter": "ops",
+						"name": "rollback",
+						"tier": "Apprentice",
+						"rank": 1,
+						"description": "How to rollback"
+					},
+					{
+						"path": "web/ship",
+						"chapter": "web",
+						"name": "ship",
+						"tier": "Apprentice",
+						"rank": 1,
+						"description": "How to deploy"
+					}
+				],
+				"formatted": "## Grimoire\n\nYou have 3 spells — earned procedures from real experience.\n\n- code/lint [Apprentice]: How to lint\n- ops/rollback [Apprentice]: How to rollback\n- web/ship [Apprentice]: How to deploy\n",
+				"totalEntries": 3
+			},
+			"next": [
+				{
+					"kind": "inspect_item",
+					"message": "Inspect spell \"lint\"; CLI --compact omits body.",
+					"tool": "inspect_grimoire_item",
+					"suggestedInput": { "path": "code/lint" }
+				}
+			]
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Resonance data for 4 spells.",
+			"entities": [
+				{ "kind": "spell", "id": "code/lint" },
+				{ "kind": "spell", "id": "ops/deploy" },
+				{ "kind": "spell", "id": "ops/rollback" },
+				{ "kind": "spell", "id": "web/ship" }
+			],
+			"data": {
+				"resonance": {
+					"code/lint": {
+						"color": "grey",
+						"weightedReads": 0,
+						"readCount": 0,
+						"lastSealTs": 1800000000000
+					},
+					"ops/deploy": {
+						"color": "grey",
+						"weightedReads": 0,
+						"readCount": 0,
+						"lastSealTs": 1800000000000
+					},
+					"ops/rollback": {
+						"color": "grey",
+						"weightedReads": 0,
+						"readCount": 0,
+						"lastSealTs": 1800000000000
+					},
+					"web/ship": { "color": "grey", "weightedReads": 0, "readCount": 0, "lastSealTs": null }
+				},
+				"totalSpells": 4,
+				"snapshot": {
+					"id": 1,
+					"computedAt": "2027-01-15T08:00:00.000Z",
+					"totalSpells": 3,
+					"chapterDistribution": { "code": 1, "ops": 1, "web": 1 },
+					"rankDistribution": { "code/lint": 1, "ops/rollback": 1, "web/ship": 1 },
+					"staleSpells": [],
+					"dormantSpells": [],
+					"oversizedSpells": [],
+					"pendingNotes": 2,
+					"notesRouted": 0,
+					"orphanClusters": [],
+					"draftsQueued": 0,
+					"chapterBalance": { "code": 1, "ops": 0, "web": 0 },
+					"spellHealth": { "code/lint": 0, "ops/rollback": 0, "web/ship": 0 },
+					"sealVelocity": { "code/lint": 1, "ops/rollback": 1, "web/ship": 0 }
+				}
+			},
+			"next": [
+				{
+					"kind": "inspect_item",
+					"message": "Inspect spell code/lint; CLI --compact omits body.",
+					"tool": "inspect_grimoire_item",
+					"suggestedInput": { "path": "code/lint" }
+				}
+			]
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "Invalid tool input.",
+			"entities": [],
+			"error": {
+				"kind": "protocol",
+				"code": "invalid_input",
+				"message": "$.view: expected one of [\"check\",\"chapters\",\"health\",\"resonance\",\"notes\",\"drafts\",\"validation\",\"provenance\",\"index\"]",
+				"recovery": "Correct $.view: expected one of [\"check\",\"chapters\",\"health\",\"resonance\",\"notes\",\"drafts\",\"validation\",\"provenance\",\"index\"]. Inspect the tool schema for valid fields and action-specific requirements."
+			}
+		},
+		{
+			"ok": true,
+			"outcome": "success",
+			"summary": "Deleted spell `web/ship`.",
+			"entities": [],
+			"data": {
+				"path": "web/ship",
+				"chapter": "web",
+				"name": "ship",
+				"rank": 1,
+				"tier": "Apprentice",
+				"commit": "568901e7",
+				"warnings": [],
+				"action": "delete",
+				"commitHash": "568901e7b2f0d74cb43af93a94b2eeefd317a6b0"
+			},
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Search for remaining spells.",
+					"tool": "search_grimoire",
+					"suggestedInput": { "query": "web/ship" }
+				}
+			]
+		},
+		{
+			"ok": false,
+			"outcome": "error",
+			"summary": "Spell directory not found: web/ship",
+			"entities": [],
+			"error": {
+				"kind": "domain",
+				"code": "not_found",
+				"message": "Spell directory not found: web/ship",
+				"recovery": "Search by name to locate the spell."
+			},
+			"next": [
+				{
+					"kind": "use_tool",
+					"message": "Search for the spell by name to find the correct path.",
+					"tool": "search_grimoire",
+					"suggestedInput": { "query": "" }
+				},
+				{
+					"kind": "review_view",
+					"message": "Browse chapters to find the spell.",
+					"tool": "review_grimoire",
+					"suggestedInput": { "view": "chapters" }
+				}
+			]
+		}
+	]
+}

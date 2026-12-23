@@ -36,8 +36,14 @@ let concat separator list =
 let sub text start length = slice text start (start + length)
 let first count text = slice text 0 count
 let capitalize text = uppercase (first 1 text) ^ slice text 1 (length text)
-let replace_all text pattern replacement = replace_literal text pattern (fun () -> replacement)
+let replace_all text pattern replacement =
+  if index_of text pattern = -1 then text else replace_literal text pattern (fun () -> replacement)
 let is_blank text = trim text = ""
+external find_from : string -> string -> int -> int = "indexOf" [@@mel.send]
+
+(** Where the pattern begins at or after an index. *)
+let index_from text from pattern = match find_from text pattern from with -1 -> None | at -> Some at
+
 let index text pattern = match index_of text pattern with -1 -> None | at -> Some at
 let digits : pattern = [%mel.raw "/^\\d+$/"]
 let is_digits text = matches digits text

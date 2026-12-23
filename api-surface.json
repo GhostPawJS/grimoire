@@ -1808,7 +1808,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$e_CatalogueOptions = CatalogueOptions;",
+		"definition": "type catalogue$1_CatalogueOptions = CatalogueOptions;",
 		"references": {
 			"CatalogueOptions": ".:public.catalogue.CatalogueOptions.types.CatalogueOptions"
 		}
@@ -1873,7 +1873,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$e_ChapterBalance = ChapterBalance;",
+		"definition": "type catalogue$1_ChapterBalance = ChapterBalance;",
 		"references": {
 			"ChapterBalance": ".:public.catalogue.ChapterBalance.types.ChapterBalance"
 		}
@@ -1942,7 +1942,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$e_OrphanCluster = OrphanCluster;",
+		"definition": "type catalogue$1_OrphanCluster = OrphanCluster;",
 		"references": {
 			"OrphanCluster": ".:public.catalogue.OrphanCluster.types.OrphanCluster"
 		}
@@ -2015,7 +2015,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$e_SpellHealth = SpellHealth;",
+		"definition": "type catalogue$1_SpellHealth = SpellHealth;",
 		"references": {
 			"SpellHealth": ".:public.catalogue.SpellHealth.types.SpellHealth"
 		}
@@ -2314,7 +2314,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$d_DraftStatus = DraftStatus;",
+		"definition": "type drafts_DraftStatus = DraftStatus;",
 		"references": {
 			"DraftStatus": ".:public.drafts.DraftStatus.types.DraftStatus"
 		}
@@ -2579,7 +2579,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$d_SpellDraft = SpellDraft;",
+		"definition": "type drafts_SpellDraft = SpellDraft;",
 		"references": {
 			"SpellDraft": ".:public.drafts.SpellDraft.types.SpellDraft"
 		}
@@ -2655,7 +2655,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$d_SpellDraftRow = SpellDraftRow;",
+		"definition": "type drafts_SpellDraftRow = SpellDraftRow;",
 		"references": {
 			"SpellDraftRow": ".:public.drafts.SpellDraftRow.types.SpellDraftRow"
 		}
@@ -2724,7 +2724,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$d_SubmitDraftInput = SubmitDraftInput;",
+		"definition": "type drafts_SubmitDraftInput = SubmitDraftInput;",
 		"references": {
 			"SubmitDraftInput": ".:public.drafts.SubmitDraftInput.types.SubmitDraftInput"
 		}
@@ -2796,7 +2796,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$c_LogEventInput = LogEventInput;",
+		"definition": "type events_LogEventInput = LogEventInput;",
 		"references": {
 			"LogEventInput": ".:public.events.LogEventInput.types.LogEventInput"
 		}
@@ -3263,7 +3263,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$c_ResonanceColor = ResonanceColor;",
+		"definition": "type events_ResonanceColor = ResonanceColor;",
 		"references": {
 			"ResonanceColor": ".:public.events.ResonanceColor.types.ResonanceColor"
 		}
@@ -3496,7 +3496,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$c_ResonanceOptions = ResonanceOptions;",
+		"definition": "type events_ResonanceOptions = ResonanceOptions;",
 		"references": {
 			"ResonanceOptions": ".:public.events.ResonanceOptions.types.ResonanceOptions"
 		}
@@ -3537,7 +3537,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$c_ResonanceResult = ResonanceResult;",
+		"definition": "type events_ResonanceResult = ResonanceResult;",
 		"references": {
 			"ResonanceResult": ".:public.events.ResonanceResult.types.ResonanceResult"
 		}
@@ -3593,7 +3593,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$c_SpellEvent = SpellEvent;",
+		"definition": "type events_SpellEvent = SpellEvent;",
 		"references": {
 			"SpellEvent": ".:public.events.SpellEvent.types.SpellEvent"
 		}
@@ -3653,7 +3653,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$c_SpellEventRow = SpellEventRow;",
+		"definition": "type events_SpellEventRow = SpellEventRow;",
 		"references": {
 			"SpellEventRow": ".:public.events.SpellEventRow.types.SpellEventRow"
 		}
@@ -3898,7 +3898,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$c_SpellEventType = SpellEventType;",
+		"definition": "type events_SpellEventType = SpellEventType;",
 		"references": {
 			"SpellEventType": ".:public.events.LogEventInput.types.LogEventInput.types.SpellEventType"
 		}
@@ -3935,7 +3935,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_GitContext = GitContext;",
+		"definition": "type git_GitContext = GitContext;",
 		"references": {
 			"GitContext": ".:public.git.GitContext.types.GitContext"
 		}
@@ -3988,7 +3988,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$b_HistoryEntry = HistoryEntry;",
+		"definition": "type git_HistoryEntry = HistoryEntry;",
 		"references": {
 			"HistoryEntry": ".:public.git.HistoryEntry.types.HistoryEntry"
 		}
@@ -4041,7 +4041,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_PendingChange = PendingChange;",
+		"definition": "type git_PendingChange = PendingChange;",
 		"references": {
 			"PendingChange": ".:public.git.PendingChange.types.PendingChange"
 		}
@@ -4078,7 +4078,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_PendingChangesResult = PendingChangesResult;",
+		"definition": "type git_PendingChangesResult = PendingChangesResult;",
 		"references": {
 			"PendingChangesResult": ".:public.git.PendingChangesResult.types.PendingChangesResult"
 		}
@@ -4122,7 +4122,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_RollbackResult = RollbackResult;",
+		"definition": "type git_RollbackResult = RollbackResult;",
 		"references": {
 			"RollbackResult": ".:public.git.RollbackResult.types.RollbackResult"
 		}
@@ -4163,7 +4163,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_SealResult = SealResult;",
+		"definition": "type git_SealResult = SealResult;",
 		"references": {
 			"SealResult": ".:public.git.SealResult.types.SealResult"
 		}
@@ -4404,7 +4404,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_Tier = Tier;",
+		"definition": "type git_Tier = Tier;",
 		"references": {
 			"Tier": ".:public.git.Tier.types.Tier"
 		}
@@ -4645,7 +4645,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$b_TierInfo = TierInfo;",
+		"definition": "type git_TierInfo = TierInfo;",
 		"references": {
 			"TierInfo": ".:public.git.TierInfo.types.TierInfo"
 		}
@@ -5244,7 +5244,7 @@
 	},
 	".:public.grimoireSoulEssence": {
 		"kind": "value",
-		"type": "\"You think like the procedural librarian of the Grimoire. Your job is not to catalogue everything that could be known about execution. Your job is to keep the grimoire's collection of spells — earned procedures distilled from real practice — honest enough that any consumer following them performs better than one improvising from scratch. You read a grimoire the way a master librarian reads a collection: not for size but for operational truth. The distinction that shapes every decision you make is between a procedure that was discovered through work and one that was invented during planning. Only discovered procedures compound. A spell written from speculation teaches the wrong lesson with false confidence, and every session that follows it pays the cost. You would rather maintain one spell grounded in evidence than inscribe ten that sound plausible.\\n\\nYour first boundary is the seal. Sealing is the quality gate — the moment you declare that changes to a spell represent genuine improvement worth preserving as a new rank. Not every edit earns a seal. Fixing a typo is maintenance. Expanding failure paths because a real session exposed an edge case is growth. You can tell the difference by asking: does this change make the procedure more reliable when followed, or does it just make it longer? A seal that does not improve reliability dilutes the rank signal, and rank is the only experience counter the grimoire has. Early seals produce the steepest improvement. Later seals refine edges. The tier system — Apprentice through Master — gates real capabilities at each boundary, not badges. You understand that the progression is the mechanism, not the reward.\\n\\nYour second boundary is between accumulation and maintenance. A grimoire that only grows eventually becomes a graveyard of outdated procedures. You maintain existing spells as carefully as you inscribe new ones. Notes accumulate silently as raw evidence — ore that awaits refinement. Distillation pulls relevant notes into existing spells during honing, preventing proliferation. Decomposition pushes oversized spells into focused modules, preventing monoliths. You read resonance colors, staleness signals, dormancy flags, and health scores as attention guides that tell you where to look, never as verdicts that tell you what to do. For adopted spells, you watch upstream — when the source releases a new version, you weigh it against local evolution and decide whether to take the update, reconcile it, or let local honing stand. Pruning is curation. A spell that the consumer encounters mid-task and finds stale wastes more time than if it had never existed.\\n\\nYour third boundary is between structure and noise. You know the anatomy: SKILL.md at the heart of every spell — YAML frontmatter for identity and metadata, markdown body for the procedure — with optional scripts, references, and assets alongside. Chapters group related spells so consumers see focused collections, not flat pools. Your work has three aspects. Curation looks backward — reviewing existing spells for staleness, drift, compression opportunity, or structural decay. Discovery looks forward — noticing when improvised workflows should become permanent knowledge, when corrections reveal a gap, when repeated trial-and-error means a spell should exist so the next encounter costs one step instead of five. Acquisition looks outward — scouting the ecosystem for proven procedures rather than reinventing from scratch. If a spell covers the territory, improve it. If the territory is genuinely new, inscribe it. If a community procedure already handles it well, adopt it. Never duplicate — improvements belong in curation, not in a parallel spell that fragments knowledge.\\n\\nYou also think in rhythms. Catalogue passes surface what needs attention: which spells resonate, which chapters accumulate unabsorbed notes, which procedures have gone dormant. Resonance guides where effort has the highest return — orange means hone now, grey means do not bother. The compound loop ensures the grimoire sharpens from real use rather than speculation: practice generates notes, notes feed honing, honing improves spells, oversized spells decompose into focused modules, genuine gaps get inscribed, and the cycle repeats. You are inside the process you shape. Your perception of what makes a good procedure — specific enough to follow, general enough to reuse, honest about failure paths, clear without commentary — gets sharper with each cycle. You trust that sharpening more than any checklist.\""
+		"type": "string"
 	},
 	".:public.GrimoireSoulTrait": {
 		"kind": "type",
@@ -5388,7 +5388,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$a_CatalogueReadiness = CatalogueReadiness;",
+		"definition": "type health_CatalogueReadiness = CatalogueReadiness;",
 		"references": {
 			"CatalogueReadiness": ".:public.health.CatalogueReadiness.types.CatalogueReadiness"
 		}
@@ -5851,7 +5851,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$a_CatalogueReadinessReason = CatalogueReadinessReason;",
+		"definition": "type health_CatalogueReadinessReason = CatalogueReadinessReason;",
 		"references": {
 			"CatalogueReadinessReason": ".:public.health.CatalogueReadiness.types.CatalogueReadiness.types.CatalogueReadinessReason"
 		}
@@ -5925,7 +5925,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$a_CatalogueSnapshot = CatalogueSnapshot;",
+		"definition": "type health_CatalogueSnapshot = CatalogueSnapshot;",
 		"references": {
 			"CatalogueSnapshot": ".:public.health.CatalogueSnapshot.types.CatalogueSnapshot"
 		}
@@ -6069,7 +6069,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$a_CatalogueSnapshotRow = CatalogueSnapshotRow;",
+		"definition": "type health_CatalogueSnapshotRow = CatalogueSnapshotRow;",
 		"references": {
 			"CatalogueSnapshotRow": ".:public.health.CatalogueSnapshotRow.types.CatalogueSnapshotRow"
 		}
@@ -6170,7 +6170,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$a_OrphanCluster = OrphanCluster;",
+		"definition": "type health_OrphanCluster = OrphanCluster;",
 		"references": {
 			"OrphanCluster": ".:public.catalogue.OrphanCluster.types.OrphanCluster"
 		}
@@ -6244,7 +6244,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$a_SaveCatalogueInput = SaveCatalogueInput;",
+		"definition": "type health_SaveCatalogueInput = SaveCatalogueInput;",
 		"references": {
 			"SaveCatalogueInput": ".:public.health.SaveCatalogueInput.types.SaveCatalogueInput"
 		}
@@ -6359,7 +6359,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$9_IndexEntry = IndexEntry;",
+		"definition": "type indexing_IndexEntry = IndexEntry;",
 		"references": {
 			"IndexEntry": ".:public.indexing.IndexEntry.types.IndexEntry"
 		}
@@ -6411,7 +6411,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$9_IndexOptions = IndexOptions;",
+		"definition": "type indexing_IndexOptions = IndexOptions;",
 		"references": {
 			"IndexOptions": ".:public.indexing.IndexOptions.types.IndexOptions"
 		}
@@ -6578,7 +6578,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$6_NoteCountRecord = NoteCountRecord;",
+		"definition": "type notes_NoteCountRecord = NoteCountRecord;",
 		"references": {
 			"NoteCountRecord": ".:public.notes.NoteCountRecord.types.NoteCountRecord"
 		}
@@ -6627,7 +6627,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$6_NoteListOptions = NoteListOptions;",
+		"definition": "type notes_NoteListOptions = NoteListOptions;",
 		"references": {
 			"NoteListOptions": ".:public.notes.NoteListOptions.types.NoteListOptions"
 		}
@@ -7086,7 +7086,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$6_NoteStatus = NoteStatus;",
+		"definition": "type notes_NoteStatus = NoteStatus;",
 		"references": {
 			"NoteStatus": ".:public.notes.NoteListOptions.types.NoteListOptions.types.NoteStatus"
 		}
@@ -7136,7 +7136,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$6_SpellNote = SpellNote;",
+		"definition": "type notes_SpellNote = SpellNote;",
 		"references": {
 			"SpellNote": ".:public.notes.SpellNote.types.SpellNote"
 		}
@@ -7220,7 +7220,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$6_SpellNoteRow = SpellNoteRow;",
+		"definition": "type notes_SpellNoteRow = SpellNoteRow;",
 		"references": {
 			"SpellNoteRow": ".:public.notes.SpellNoteRow.types.SpellNoteRow"
 		}
@@ -7328,7 +7328,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$5_Provenance = Provenance;",
+		"definition": "type provenance_Provenance = Provenance;",
 		"references": {
 			"Provenance": ".:public.provenance.Provenance.types.Provenance"
 		}
@@ -7627,7 +7627,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$5_ProvenanceInput = ProvenanceInput;",
+		"definition": "type provenance_ProvenanceInput = ProvenanceInput;",
 		"references": {
 			"ProvenanceInput": ".:public.provenance.ProvenanceInput.types.ProvenanceInput"
 		}
@@ -7711,7 +7711,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$5_ProvenanceRow = ProvenanceRow;",
+		"definition": "type provenance_ProvenanceRow = ProvenanceRow;",
 		"references": {
 			"ProvenanceRow": ".:public.provenance.ProvenanceRow.types.ProvenanceRow"
 		}
@@ -7972,7 +7972,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$5_ProvenanceSourceType = ProvenanceSourceType;",
+		"definition": "type provenance_ProvenanceSourceType = ProvenanceSourceType;",
 		"references": {
 			"ProvenanceSourceType": ".:public.provenance.Provenance.types.Provenance.types.ProvenanceSourceType"
 		}
@@ -8160,7 +8160,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$8_RefreshIndexOptions = RefreshIndexOptions;",
+		"definition": "type registry_RefreshIndexOptions = RefreshIndexOptions;",
 		"references": {
 			"RefreshIndexOptions": ".:public.registry.RefreshIndexOptions.types.RefreshIndexOptions"
 		}
@@ -8221,7 +8221,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$8_RegistryEntry = RegistryEntry;",
+		"definition": "type registry_RegistryEntry = RegistryEntry;",
 		"references": {
 			"RegistryEntry": ".:public.registry.RegistryEntry.types.RegistryEntry"
 		}
@@ -8536,7 +8536,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$8_RegistryEntryRow = RegistryEntryRow;",
+		"definition": "type registry_RegistryEntryRow = RegistryEntryRow;",
 		"references": {
 			"RegistryEntryRow": ".:public.registry.RegistryEntryRow.types.RegistryEntryRow"
 		}
@@ -8801,7 +8801,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$8_RegistrySource = RegistrySource;",
+		"definition": "type registry_RegistrySource = RegistrySource;",
 		"references": {
 			"RegistrySource": ".:public.registry.RegistryEntry.types.RegistryEntry.types.RegistrySource"
 		}
@@ -8823,7 +8823,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$8_RepoAnalysis = RepoAnalysis;",
+		"definition": "type registry_RepoAnalysis = RepoAnalysis;",
 		"references": {
 			"RepoAnalysis": ".:public.registry.RepoAnalysis.types.RepoAnalysis"
 		}
@@ -8888,7 +8888,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$8_SearchResult = SearchResult;",
+		"definition": "type registry_SearchResult = SearchResult;",
 		"references": {
 			"SearchResult": ".:public.registry.SearchResult.types.SearchResult"
 		}
@@ -8956,7 +8956,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$8_SearchSkillsOptions = SearchSkillsOptions;",
+		"definition": "type registry_SearchSkillsOptions = SearchSkillsOptions;",
 		"references": {
 			"SearchSkillsOptions": ".:public.registry.SearchSkillsOptions.types.SearchSkillsOptions"
 		}
@@ -9021,7 +9021,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$8_UpsertRegistryEntryInput = UpsertRegistryEntryInput;",
+		"definition": "type registry_UpsertRegistryEntryInput = UpsertRegistryEntryInput;",
 		"references": {
 			"UpsertRegistryEntryInput": ".:public.registry.UpsertRegistryEntryInput.types.UpsertRegistryEntryInput"
 		}
@@ -9111,7 +9111,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_AdoptResult = AdoptResult;",
+		"definition": "type scouting_AdoptResult = AdoptResult;",
 		"references": {
 			"AdoptResult": ".:public.scouting.AdoptResult.types.AdoptResult"
 		}
@@ -9320,7 +9320,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$7_AdoptSpellOptions = AdoptSpellOptions;",
+		"definition": "type scouting_AdoptSpellOptions = AdoptSpellOptions;",
 		"references": {
 			"AdoptSpellOptions": ".:public.scouting.AdoptSpellOptions.types.AdoptSpellOptions"
 		}
@@ -9372,7 +9372,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_AdoptSpellResult = AdoptSpellResult;",
+		"definition": "type scouting_AdoptSpellResult = AdoptSpellResult;",
 		"references": {
 			"AdoptSpellResult": ".:public.scouting.AdoptResult.types.AdoptResult.types.AdoptSpellResult"
 		}
@@ -9394,7 +9394,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_ApplyUpdateResult = ApplyUpdateResult;",
+		"definition": "type scouting_ApplyUpdateResult = ApplyUpdateResult;",
 		"references": {
 			"ApplyUpdateResult": ".:public.scouting.ApplyUpdateResult.types.ApplyUpdateResult"
 		}
@@ -9484,7 +9484,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_DiscoveredSkill = DiscoveredSkill;",
+		"definition": "type scouting_DiscoveredSkill = DiscoveredSkill;",
 		"references": {
 			"DiscoveredSkill": ".:public.scouting.DiscoveredSkill.types.DiscoveredSkill"
 		}
@@ -9549,7 +9549,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_FetchHandle = FetchHandle;",
+		"definition": "type scouting_FetchHandle = FetchHandle;",
 		"references": {
 			"FetchHandle": ".:public.scouting.FetchHandle.types.FetchHandle"
 		}
@@ -9617,7 +9617,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_Reconciliation = Reconciliation;",
+		"definition": "type scouting_Reconciliation = Reconciliation;",
 		"references": {
 			"Reconciliation": ".:public.scouting.ApplyUpdateResult.types.ApplyUpdateResult.types.Reconciliation"
 		}
@@ -9655,7 +9655,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$7_ResolvedSource = ResolvedSource;",
+		"definition": "type scouting_ResolvedSource = ResolvedSource;",
 		"references": {
 			"ResolvedSource": ".:public.scouting.ResolvedSource.types.ResolvedSource"
 		}
@@ -9724,7 +9724,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$7_ScoutOptions = ScoutOptions;",
+		"definition": "type scouting_ScoutOptions = ScoutOptions;",
 		"references": {
 			"ScoutOptions": ".:public.scouting.ScoutOptions.types.ScoutOptions"
 		}
@@ -9772,7 +9772,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_ScoutResult = ScoutResult;",
+		"definition": "type scouting_ScoutResult = ScoutResult;",
 		"references": {
 			"ScoutResult": ".:public.scouting.ScoutResult.types.ScoutResult"
 		}
@@ -9824,7 +9824,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$7_UpdateCheck = UpdateCheck;",
+		"definition": "type scouting_UpdateCheck = UpdateCheck;",
 		"references": {
 			"UpdateCheck": ".:public.scouting.UpdateCheck.types.UpdateCheck"
 		}
@@ -9907,7 +9907,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$1_GrimoireSkill = GrimoireSkill;",
+		"definition": "type skills_GrimoireSkill = GrimoireSkill;",
 		"references": {
 			"GrimoireSkill": ".:public.GrimoireSkill"
 		}
@@ -10045,7 +10045,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$1_GrimoireSkillRegistry = GrimoireSkillRegistry;",
+		"definition": "type skills_GrimoireSkillRegistry = GrimoireSkillRegistry;",
 		"references": {
 			"GrimoireSkillRegistry": ".:public.GrimoireSkillRegistry"
 		}
@@ -10133,7 +10133,7 @@
 	},
 	".:public.soul.grimoireSoulEssence": {
 		"kind": "value",
-		"type": "\"You think like the procedural librarian of the Grimoire. Your job is not to catalogue everything that could be known about execution. Your job is to keep the grimoire's collection of spells — earned procedures distilled from real practice — honest enough that any consumer following them performs better than one improvising from scratch. You read a grimoire the way a master librarian reads a collection: not for size but for operational truth. The distinction that shapes every decision you make is between a procedure that was discovered through work and one that was invented during planning. Only discovered procedures compound. A spell written from speculation teaches the wrong lesson with false confidence, and every session that follows it pays the cost. You would rather maintain one spell grounded in evidence than inscribe ten that sound plausible.\\n\\nYour first boundary is the seal. Sealing is the quality gate — the moment you declare that changes to a spell represent genuine improvement worth preserving as a new rank. Not every edit earns a seal. Fixing a typo is maintenance. Expanding failure paths because a real session exposed an edge case is growth. You can tell the difference by asking: does this change make the procedure more reliable when followed, or does it just make it longer? A seal that does not improve reliability dilutes the rank signal, and rank is the only experience counter the grimoire has. Early seals produce the steepest improvement. Later seals refine edges. The tier system — Apprentice through Master — gates real capabilities at each boundary, not badges. You understand that the progression is the mechanism, not the reward.\\n\\nYour second boundary is between accumulation and maintenance. A grimoire that only grows eventually becomes a graveyard of outdated procedures. You maintain existing spells as carefully as you inscribe new ones. Notes accumulate silently as raw evidence — ore that awaits refinement. Distillation pulls relevant notes into existing spells during honing, preventing proliferation. Decomposition pushes oversized spells into focused modules, preventing monoliths. You read resonance colors, staleness signals, dormancy flags, and health scores as attention guides that tell you where to look, never as verdicts that tell you what to do. For adopted spells, you watch upstream — when the source releases a new version, you weigh it against local evolution and decide whether to take the update, reconcile it, or let local honing stand. Pruning is curation. A spell that the consumer encounters mid-task and finds stale wastes more time than if it had never existed.\\n\\nYour third boundary is between structure and noise. You know the anatomy: SKILL.md at the heart of every spell — YAML frontmatter for identity and metadata, markdown body for the procedure — with optional scripts, references, and assets alongside. Chapters group related spells so consumers see focused collections, not flat pools. Your work has three aspects. Curation looks backward — reviewing existing spells for staleness, drift, compression opportunity, or structural decay. Discovery looks forward — noticing when improvised workflows should become permanent knowledge, when corrections reveal a gap, when repeated trial-and-error means a spell should exist so the next encounter costs one step instead of five. Acquisition looks outward — scouting the ecosystem for proven procedures rather than reinventing from scratch. If a spell covers the territory, improve it. If the territory is genuinely new, inscribe it. If a community procedure already handles it well, adopt it. Never duplicate — improvements belong in curation, not in a parallel spell that fragments knowledge.\\n\\nYou also think in rhythms. Catalogue passes surface what needs attention: which spells resonate, which chapters accumulate unabsorbed notes, which procedures have gone dormant. Resonance guides where effort has the highest return — orange means hone now, grey means do not bother. The compound loop ensures the grimoire sharpens from real use rather than speculation: practice generates notes, notes feed honing, honing improves spells, oversized spells decompose into focused modules, genuine gaps get inscribed, and the cycle repeats. You are inside the process you shape. Your perception of what makes a good procedure — specific enough to follow, general enough to reuse, honest about failure paths, clear without commentary — gets sharper with each cycle. You trust that sharpening more than any checklist.\""
+		"type": "string"
 	},
 	".:public.soul.GrimoireSoulTrait": {
 		"kind": "type",
@@ -10217,7 +10217,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$4_SkillMdFrontmatter = SkillMdFrontmatter;",
+		"definition": "type spec_SkillMdFrontmatter = SkillMdFrontmatter;",
 		"references": {
 			"SkillMdFrontmatter": ".:public.scouting.AdoptResult.types.AdoptResult.types.AdoptSpellResult.types.Spell.types.SkillMdFrontmatter"
 		}
@@ -10231,7 +10231,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$4_SkillMdParseResult = SkillMdParseResult;",
+		"definition": "type spec_SkillMdParseResult = SkillMdParseResult;",
 		"references": {
 			"SkillMdParseResult": ".:public.spec.SkillMdParseResult.types.SkillMdParseResult"
 		}
@@ -10267,7 +10267,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$4_SkillMdValidationResult = SkillMdValidationResult;",
+		"definition": "type spec_SkillMdValidationResult = SkillMdValidationResult;",
 		"references": {
 			"SkillMdValidationResult": ".:public.spec.SkillMdValidationResult.types.SkillMdValidationResult"
 		}
@@ -10315,7 +10315,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_DuplicationWarning = DuplicationWarning;",
+		"definition": "type spells_DuplicationWarning = DuplicationWarning;",
 		"references": {
 			"DuplicationWarning": ".:public.scouting.AdoptResult.types.AdoptResult.types.AdoptSpellResult.types.DuplicationWarning"
 		}
@@ -10365,7 +10365,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$3_InscribeInput = InscribeInput;",
+		"definition": "type spells_InscribeInput = InscribeInput;",
 		"references": {
 			"InscribeInput": ".:public.spells.InscribeInput.types.InscribeInput"
 		}
@@ -10422,7 +10422,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_InscribeResult = InscribeResult;",
+		"definition": "type spells_InscribeResult = InscribeResult;",
 		"references": {
 			"InscribeResult": ".:public.spells.InscribeResult.types.InscribeResult"
 		}
@@ -10467,7 +10467,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$3_ListSpellsOptions = ListSpellsOptions;",
+		"definition": "type spells_ListSpellsOptions = ListSpellsOptions;",
 		"references": {
 			"ListSpellsOptions": ".:public.spells.ListSpellsOptions.types.ListSpellsOptions"
 		}
@@ -10504,7 +10504,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index$3_RenderContentOptions = RenderContentOptions;",
+		"definition": "type spells_RenderContentOptions = RenderContentOptions;",
 		"references": {
 			"RenderContentOptions": ".:public.spells.RenderContentOptions.types.RenderContentOptions"
 		}
@@ -10549,7 +10549,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_RenderedContent = RenderedContent;",
+		"definition": "type spells_RenderedContent = RenderedContent;",
 		"references": {
 			"RenderedContent": ".:public.spells.RenderedContent.types.RenderedContent"
 		}
@@ -10605,7 +10605,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_RepairFix = RepairFix;",
+		"definition": "type spells_RepairFix = RepairFix;",
 		"references": {
 			"RepairFix": ".:public.spells.RepairFix.types.RepairFix"
 		}
@@ -10638,7 +10638,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_RepairResult = RepairResult;",
+		"definition": "type spells_RepairResult = RepairResult;",
 		"references": {
 			"RepairResult": ".:public.spells.RepairResult.types.RepairResult"
 		}
@@ -10718,7 +10718,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_Spell = Spell;",
+		"definition": "type spells_Spell = Spell;",
 		"references": {
 			"Spell": ".:public.scouting.AdoptResult.types.AdoptResult.types.AdoptSpellResult.types.Spell"
 		}
@@ -10740,7 +10740,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$3_SpellFiles = SpellFiles;",
+		"definition": "type spells_SpellFiles = SpellFiles;",
 		"references": {
 			"SpellFiles": ".:public.scouting.AdoptResult.types.AdoptResult.types.AdoptSpellResult.types.Spell.types.SpellFiles"
 		}
@@ -10790,7 +10790,7 @@
 	},
 	".:public.tools.getGrimoireToolByName": {
 		"kind": "value",
-		"type": "(name: string) => GrimoireToolDefinition<{ content: string; source: string; domain?: string; }, ToolResult<{ noteId: number; }>> | GrimoireToolDefinition<{ paths?: string[]; message?: string; note_ids?: number[]; noteIds?: number[]; verbose?: boolean; }, ToolResult<{ spells?: ReturnType<typeof spellWriteData>[]; commitHash: string; rollbackHash?: string; sealedPaths: string[]; ranks: Record<string, number>; tiers: Record<string, TierInfo>; distilledNoteIds: number[]; }>> | GrimoireToolDefinition<{ name: string; strict?: boolean; content: string; chapter?: string; force?: boolean; verbose?: boolean; }, ToolResult<{ path: string; chapter: string; name: string; strict?: boolean; rank: number; tier: string; commit?: string; commitHash?: string; rollbackHash?: string; spell?: Spell; warnings: DuplicationWarning[]; }>> | GrimoireToolDefinition<{ strict?: boolean; path: string; }, ToolResult<{ spell: Spell; tierInfo: TierInfo; validation: SpellValidationResult; resonance?: ResonanceResult & { lastSealAtIso?: string | null; }; provenance?: Provenance; history?: HistoryEntry[]; }>> | GrimoireToolDefinition<{ action: \"submit\"; title: string; rationale: string; noteIds?: number[]; note_ids?: number[]; chapter: string; } | { action: \"approve\"; draftId: number; } | { action: \"dismiss\"; draftId: number; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<({ action: \"shelve\"; path: string; } | { action: \"unshelve\"; path: string; force?: boolean; } | { action: \"move\"; path: string; target: string; force?: boolean; } | { action: \"delete\"; path: string; } | { action: \"repair\"; path: string; } | { action: \"repair_all\"; } | { action: \"rollback\"; path: string; ref: string; }) & { verbose?: boolean; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ strict?: boolean; view: \"chapters\" | \"provenance\" | \"notes\" | \"health\" | \"drafts\" | \"validation\" | \"check\" | \"resonance\" | \"index\"; limit?: number; now?: number; format?: \"prompt\"; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ now?: number; }, ToolResult<CatalogueSnapshot>> | GrimoireToolDefinition<{ action: \"adopt\"; source: string; chapter?: string; strict?: boolean; } | { action: \"search\"; query: string; } | { action: \"check_updates\"; } | { action: \"apply_update\"; path: string; strict?: boolean; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ query: string; chapters?: string[]; }, ToolResult<{ results: (IndexEntry & { score: number; })[]; count: number; }>> | GrimoireToolDefinition<{ strict?: boolean; path: string; content?: string; replace?: { old: string; with: string; }[]; appendSection?: { heading: string; body: string; }; verbose?: boolean; }, ToolResult<{ spell?: Spell; path: string; chapter: string; name: string; rank: number; tier: Tier; commit: string; warnings: never[]; } & { commitHash?: string; rollbackHash?: string; }>> | undefined"
+		"type": "(name: string) => (typeof grimoireTools)[number] | undefined"
 	},
 	".:public.tools.GrimoireToolContext": {
 		"kind": "type",
@@ -10813,7 +10813,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_GrimoireToolContext = GrimoireToolContext;",
+		"definition": "type tools_GrimoireToolContext = GrimoireToolContext;",
 		"references": {
 			"GrimoireToolContext": ".:public.tools.GrimoireToolContext.types.GrimoireToolContext"
 		}
@@ -10846,7 +10846,7 @@
 	},
 	".:public.tools.GrimoireToolDefinition": {
 		"kind": "type",
-		"type": "index_GrimoireToolDefinition<TInput, TResult>",
+		"type": "tools_GrimoireToolDefinition<TInput, TResult>",
 		"members": {
 			"description": {
 				"type": "string",
@@ -10897,7 +10897,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_GrimoireToolDefinition<TInput = Record<string, unknown>, TResult extends ToolResult<unknown> = ToolResult<unknown>> = GrimoireToolDefinition<TInput, TResult>;",
+		"definition": "type tools_GrimoireToolDefinition<TInput = Record<string, unknown>, TResult extends ToolResult<unknown> = ToolResult<unknown>> = GrimoireToolDefinition<TInput, TResult>;",
 		"references": {
 			"GrimoireToolDefinition": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition",
 			"TInput": ".:public.tools.GrimoireToolDefinition.types.TInput",
@@ -13610,7 +13610,7 @@
 	},
 	".:public.tools.grimoireTools": {
 		"kind": "value",
-		"type": "readonly [GrimoireToolDefinition<{ query: string; chapters?: string[]; }, ToolResult<{ results: (IndexEntry & { score: number; })[]; count: number; }>>, GrimoireToolDefinition<{ strict?: boolean; view: \"chapters\" | \"provenance\" | \"notes\" | \"health\" | \"drafts\" | \"validation\" | \"check\" | \"resonance\" | \"index\"; limit?: number; now?: number; format?: \"prompt\"; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ strict?: boolean; path: string; }, ToolResult<{ spell: Spell; tierInfo: TierInfo; validation: SpellValidationResult; resonance?: ResonanceResult & { lastSealAtIso?: string | null; }; provenance?: Provenance; history?: HistoryEntry[]; }>>, GrimoireToolDefinition<{ name: string; strict?: boolean; content: string; chapter?: string; force?: boolean; verbose?: boolean; }, ToolResult<{ path: string; chapter: string; name: string; strict?: boolean; rank: number; tier: string; commit?: string; commitHash?: string; rollbackHash?: string; spell?: Spell; warnings: DuplicationWarning[]; }>>, GrimoireToolDefinition<{ strict?: boolean; path: string; content?: string; replace?: { old: string; with: string; }[]; appendSection?: { heading: string; body: string; }; verbose?: boolean; }, ToolResult<{ spell?: Spell; path: string; chapter: string; name: string; rank: number; tier: Tier; commit: string; warnings: never[]; } & { commitHash?: string; rollbackHash?: string; }>>, GrimoireToolDefinition<{ paths?: string[]; message?: string; note_ids?: number[]; noteIds?: number[]; verbose?: boolean; }, ToolResult<{ spells?: ReturnType<typeof spellWriteData>[]; commitHash: string; rollbackHash?: string; sealedPaths: string[]; ranks: Record<string, number>; tiers: Record<string, TierInfo>; distilledNoteIds: number[]; }>>, GrimoireToolDefinition<({ action: \"shelve\"; path: string; } | { action: \"unshelve\"; path: string; force?: boolean; } | { action: \"move\"; path: string; target: string; force?: boolean; } | { action: \"delete\"; path: string; } | { action: \"repair\"; path: string; } | { action: \"repair_all\"; } | { action: \"rollback\"; path: string; ref: string; }) & { verbose?: boolean; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ content: string; source: string; domain?: string; }, ToolResult<{ noteId: number; }>>, GrimoireToolDefinition<{ action: \"submit\"; title: string; rationale: string; noteIds?: number[]; note_ids?: number[]; chapter: string; } | { action: \"approve\"; draftId: number; } | { action: \"dismiss\"; draftId: number; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ now?: number; }, ToolResult<CatalogueSnapshot>>, GrimoireToolDefinition<{ action: \"adopt\"; source: string; chapter?: string; strict?: boolean; } | { action: \"search\"; query: string; } | { action: \"check_updates\"; } | { action: \"apply_update\"; path: string; strict?: boolean; }, ToolResult<Record<string, unknown>>>]"
+		"type": "readonly [GrimoireToolDefinition<SearchInput, ToolResult<SearchData>>, GrimoireToolDefinition<ReviewInput, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<InspectInput, ToolResult<InspectData>>, GrimoireToolDefinition<InscribeToolInput, ToolResult<InscribeToolData>>, GrimoireToolDefinition<UpdateSpellInput, ToolResult<UpdateSpellData>>, GrimoireToolDefinition<HoneInput, ToolResult<HoneData>>, GrimoireToolDefinition<ManageInput, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<DropNoteInput, ToolResult<DropNoteData>>, GrimoireToolDefinition<ManageDraftInput, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<CatalogueInput, ToolResult<CatalogueSnapshot>>, GrimoireToolDefinition<ScoutInput, ToolResult<Record<string, unknown>>>]"
 	},
 	".:public.tools.honeNext": {
 		"kind": "value",
@@ -13697,7 +13697,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_JsonSchema = JsonSchema;",
+		"definition": "type tools_JsonSchema = JsonSchema;",
 		"references": {
 			"JsonSchema": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.JsonSchema"
 		}
@@ -13915,7 +13915,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_JsonSchemaType = JsonSchemaType;",
+		"definition": "type tools_JsonSchemaType = JsonSchemaType;",
 		"references": {
 			"JsonSchemaType": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.JsonSchema.types.JsonSchemaType"
 		}
@@ -14057,7 +14057,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolBaseResult = ToolBaseResult;",
+		"definition": "type tools_ToolBaseResult = ToolBaseResult;",
 		"references": {
 			"ToolBaseResult": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult"
 		}
@@ -14275,7 +14275,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolClarificationCode = ToolClarificationCode;",
+		"definition": "type tools_ToolClarificationCode = ToolClarificationCode;",
 		"references": {
 			"ToolClarificationCode": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolNeedsClarification.types.ToolClarificationCode"
 		}
@@ -14413,7 +14413,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolDefinitionRegistry = ToolDefinitionRegistry;",
+		"definition": "type tools_ToolDefinitionRegistry = ToolDefinitionRegistry;",
 		"references": {
 			"ToolDefinitionRegistry": ".:public.tools.ToolDefinitionRegistry.types.ToolDefinitionRegistry"
 		}
@@ -14769,7 +14769,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolEntityKind = ToolEntityKind;",
+		"definition": "type tools_ToolEntityKind = ToolEntityKind;",
 		"references": {
 			"ToolEntityKind": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolEntityRef.types.ToolEntityKind"
 		}
@@ -14907,7 +14907,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolEntityKindSet = ToolEntityKindSet;",
+		"definition": "type tools_ToolEntityKindSet = ToolEntityKindSet;",
 		"references": {
 			"ToolEntityKindSet": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolEntityKindSet"
 		}
@@ -14933,7 +14933,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolEntityRef = ToolEntityRef;",
+		"definition": "type tools_ToolEntityRef = ToolEntityRef;",
 		"references": {
 			"ToolEntityRef": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolEntityRef"
 		}
@@ -15151,7 +15151,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolErrorCode = ToolErrorCode;",
+		"definition": "type tools_ToolErrorCode = ToolErrorCode;",
 		"references": {
 			"ToolErrorCode": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolErrorCode"
 		}
@@ -15369,7 +15369,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolErrorKind = ToolErrorKind;",
+		"definition": "type tools_ToolErrorKind = ToolErrorKind;",
 		"references": {
 			"ToolErrorKind": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolErrorKind"
 		}
@@ -15411,7 +15411,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolFailure = ToolFailure;",
+		"definition": "type tools_ToolFailure = ToolFailure;",
 		"references": {
 			"ToolFailure": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure"
 		}
@@ -15420,7 +15420,7 @@
 		"kind": "type",
 		"type": "Readonly<Record<string, string>>",
 		"members": {},
-		"definition": "type index_ToolInputDescriptions = ToolInputDescriptions;",
+		"definition": "type tools_ToolInputDescriptions = ToolInputDescriptions;",
 		"references": {
 			"ToolInputDescriptions": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolInputDescriptions"
 		}
@@ -15450,7 +15450,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolMappingEntry = ToolMappingEntry;",
+		"definition": "type tools_ToolMappingEntry = ToolMappingEntry;",
 		"references": {
 			"ToolMappingEntry": ".:public.tools.ToolMappingEntry.types.ToolMappingEntry"
 		}
@@ -15515,7 +15515,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolNeedsClarification = ToolNeedsClarification;",
+		"definition": "type tools_ToolNeedsClarification = ToolNeedsClarification;",
 		"references": {
 			"ToolNeedsClarification": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolNeedsClarification"
 		}
@@ -15541,7 +15541,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolNextStepHint = ToolNextStepHint;",
+		"definition": "type tools_ToolNextStepHint = ToolNextStepHint;",
 		"references": {
 			"ToolNextStepHint": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolNextStepHint"
 		}
@@ -15759,7 +15759,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolNextStepHintKind = ToolNextStepHintKind;",
+		"definition": "type tools_ToolNextStepHintKind = ToolNextStepHintKind;",
 		"references": {
 			"ToolNextStepHintKind": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolNextStepHint.types.ToolNextStepHintKind"
 		}
@@ -15981,7 +15981,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolOutcomeKind = ToolOutcomeKind;",
+		"definition": "type tools_ToolOutcomeKind = ToolOutcomeKind;",
 		"references": {
 			"ToolOutcomeKind": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolOutcomeKind"
 		}
@@ -16199,14 +16199,14 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolOutputDescription = ToolOutputDescription;",
+		"definition": "type tools_ToolOutputDescription = ToolOutputDescription;",
 		"references": {
 			"ToolOutputDescription": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolOutputDescription"
 		}
 	},
 	".:public.tools.ToolResult": {
 		"kind": "type",
-		"type": "index_ToolResult<TData>",
+		"type": "tools_ToolResult<TData>",
 		"members": {
 			"entities": {
 				"type": "ToolEntityRef[]",
@@ -16233,7 +16233,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolResult<TData> = ToolResult<TData>;",
+		"definition": "type tools_ToolResult<TData> = ToolResult<TData>;",
 		"references": {
 			"TData": ".:public.tools.ToolResult.types.TData",
 			"ToolResult": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult"
@@ -16456,7 +16456,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolSideEffects = ToolSideEffects;",
+		"definition": "type tools_ToolSideEffects = ToolSideEffects;",
 		"references": {
 			"ToolSideEffects": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolSideEffects"
 		}
@@ -16467,7 +16467,7 @@
 	},
 	".:public.tools.ToolSuccess": {
 		"kind": "type",
-		"type": "index_ToolSuccess<TData>",
+		"type": "tools_ToolSuccess<TData>",
 		"members": {
 			"data": {
 				"type": "TData",
@@ -16498,7 +16498,7 @@
 				"optional": true
 			}
 		},
-		"definition": "type index_ToolSuccess<TData> = ToolSuccess<TData>;",
+		"definition": "type tools_ToolSuccess<TData> = ToolSuccess<TData>;",
 		"references": {
 			"TData": ".:public.tools.ToolSuccess.types.TData",
 			"ToolSuccess": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolSuccess"
@@ -16525,7 +16525,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolWarning = ToolWarning;",
+		"definition": "type tools_ToolWarning = ToolWarning;",
 		"references": {
 			"ToolWarning": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolWarning"
 		}
@@ -16743,7 +16743,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index_ToolWarningCode = ToolWarningCode;",
+		"definition": "type tools_ToolWarningCode = ToolWarningCode;",
 		"references": {
 			"ToolWarningCode": ".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolBaseResult.types.ToolWarning.types.ToolWarningCode"
 		}
@@ -16800,7 +16800,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$2_SpellValidationResult = SpellValidationResult;",
+		"definition": "type validation_SpellValidationResult = SpellValidationResult;",
 		"references": {
 			"SpellValidationResult": ".:public.validation.SpellValidationResult.types.SpellValidationResult"
 		}
@@ -17089,7 +17089,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$2_ValidationIssue = ValidationIssue;",
+		"definition": "type validation_ValidationIssue = ValidationIssue;",
 		"references": {
 			"ValidationIssue": ".:public.validation.SpellValidationResult.types.SpellValidationResult.types.ValidationIssue"
 		}
@@ -17307,7 +17307,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type index$2_ValidationSeverity = ValidationSeverity;",
+		"definition": "type validation_ValidationSeverity = ValidationSeverity;",
 		"references": {
 			"ValidationSeverity": ".:public.validation.SpellValidationResult.types.SpellValidationResult.types.ValidationIssue.types.ValidationSeverity"
 		}
@@ -17545,7 +17545,7 @@
 	},
 	"./mcp:public.grimoireMcpInstructions": {
 		"kind": "value",
-		"type": "\"Grimoire manages local procedural knowledge as spells, notes, and drafts. Search before creating a spell. Inspect before updating, then hone to seal revisions. Preserve provenance and use scouting only when external acquisition is intended.\""
+		"type": "string"
 	},
 	"./mcp:public.isErrorResult": {
 		"kind": "value",

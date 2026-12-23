@@ -1,8 +1,9 @@
-(** The process environment of the command line and the MCP server, on Node.js. *)
+(** The process environment, on Node.js. A browser has none: nothing here may ask for [process] while
+    loading, nor [env] at all. *)
 
 type build = { variant : string; target : string }
 
-let build : build =
+let build () : build =
   let binary : bool =
     [%mel.raw
       {|(() => { try { return process.getBuiltinModule('node:sea').isSea(); } catch { return false; } })()|}]
@@ -12,7 +13,7 @@ let build : build =
   in
   { variant = (if binary then "binary" else "npm"); target = platform }
 
-let env : string -> string option = [%mel.raw "name => process.env[name]"]
+let env : string -> string option = [%mel.raw "name => globalThis.process?.env[name]"]
 let arguments : unit -> string array = [%mel.raw "() => process.argv.slice(2)"]
 let argv () = Array.to_list (arguments ())
 
@@ -58,6 +59,9 @@ let read_file : string -> string option =
 }|}]
 
 let process_id : unit -> int = [%mel.raw "() => process.pid"]
+
+(** Tells the worker threads of this process apart. *)
+let thread : unit -> int = [%mel.raw "() => process.getBuiltinModule('node:worker_threads').threadId"]
 
 (** Whether a process with this number runs, as far as this user may know. *)
 let is_running : int -> bool =

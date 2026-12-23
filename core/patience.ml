@@ -8,17 +8,23 @@ let timeout = "5000"
 let tries = 350
 let set exec milliseconds = exec ("PRAGMA busy_timeout=" ^ milliseconds)
 
-(** Executes [sql], again and again while another connection is in the way. *)
-let run exec sql =
+(** Does [work], one statement on the connection of [exec], again and again while another connection
+    is in the way. *)
+let run exec work =
   let rec attempt left =
-    match exec sql with
-    | () -> set exec timeout
+    match work () with
+    | result -> result
     | exception error when left > 0 && Fault.is_busy error ->
         Clock.pause ();
         attempt (left - 1)
-    | exception error ->
-        set exec timeout;
-        Fault.rethrow error
   in
-  set exec "15";
-  attempt tries
+  match
+    set exec "15";
+    attempt tries
+  with
+  | result ->
+      set exec timeout;
+      result
+  | exception error ->
+      set exec timeout;
+      Fault.rethrow error

@@ -9,6 +9,7 @@ type param = Null | Integer of int | Real of float | Text of string
 external sqlite_open : string -> int -> handle = "grimoire_db_open"
 external sqlite_close : handle -> unit = "grimoire_db_close"
 external sqlite_exec : handle -> string -> unit = "grimoire_db_exec"
+external number : int -> statement = "%identity"
 external sqlite_prepare : handle -> string -> statement = "grimoire_db_prepare"
 external finalize : statement -> unit = "grimoire_db_finalize" [@@noalloc]
 external bind : statement -> param list -> unit = "grimoire_db_bind"
@@ -22,14 +23,13 @@ external real : row -> (col[@untagged]) -> (float[@unboxed]) = "grimoire_no_byte
 external text : row -> col -> string = "grimoire_col_text"
 external is_null : row -> col -> bool = "grimoire_col_null" [@@noalloc]
 
-type cached = { statement : statement; mutable busy : bool }
+type cached = { mutable statement : statement; mutable busy : bool }
 
 type t = {
   handle : handle;
   statements : (string, cached) Hashtbl.t;
   mutable depth : int;
   mutable patient : bool;
-  mutable running : int;  (** statements being stepped through right now *)
   mutable is_open : bool;
 }
 
@@ -39,7 +39,7 @@ type mode = Write | Read
 
 let connect path mode =
   let handle = sqlite_open path (match mode with Write -> 0 | Read -> 1) in
-  { handle; statements = Hashtbl.create 32; depth = 0; patient = false; running = 0; is_open = true }
+  { handle; statements = Hashtbl.create 32; depth = 0; patient = false; is_open = true }
 
 let open_write path = connect path Write
 let open_read path = connect path Read
@@ -48,7 +48,8 @@ let demand_open db = if not db.is_open then Fault.other "database is not open"
 
 let close db =
   demand_open db;
-  if db.running > 0 then Fault.other "database is in use";
+  if Hashtbl.fold (fun _ cached busy -> busy || cached.busy) db.statements false then
+    Fault.other "database is in use";
   db.is_open <- false;
   Hashtbl.iter (fun _ cached -> finalize cached.statement) db.statements;
   Hashtbl.reset db.statements;
@@ -83,37 +84,49 @@ let text_opt row col = if is_null row col then None else Some (text row col)
 
 (* {1 Statements} *)
 
-(** Runs [use] on the cached statement; a nested use of the same SQL gets its own. *)
+let not_yet = number 0
+
+(** Runs [use] on the cached statement; a nested use of the same SQL gets its own.
+
+    A signal handler may raise an exception wherever memory is allocated. Hence what must not be
+    forgotten, a new statement or that one is in use, is noted without allocating in between. *)
 let with_statement db sql params use =
   demand_open db;
-  let cached, nested =
+  let cached =
     match Hashtbl.find_opt db.statements sql with
-    | Some ({ busy = false; _ } as cached) -> (cached, false)
-    | Some _ -> ({ statement = prepare db sql; busy = false }, true)
+    | Some cached -> cached
     | None ->
-        let cached = { statement = prepare db sql; busy = false } in
+        let cached = { statement = not_yet; busy = false } in
         Hashtbl.add db.statements sql cached;
-        (cached, false)
+        cached
   in
-  cached.busy <- true;
-  db.running <- db.running + 1;
-  let release () =
-    db.running <- db.running - 1;
-    if nested then finalize cached.statement
-    else (
-      reset cached.statement;
-      cached.busy <- false)
-  in
-  match
-    bind cached.statement params;
-    use cached.statement
-  with
-  | result ->
-      release ();
-      result
-  | exception error ->
-      release ();
-      raise error
+  if cached.busy then (
+    let statement = prepare db sql in
+    match
+      bind statement params;
+      use statement
+    with
+    | result ->
+        finalize statement;
+        result
+    | exception error ->
+        finalize statement;
+        raise error)
+  else (
+    if cached.statement = not_yet then cached.statement <- prepare db sql;
+    match
+      cached.busy <- true;
+      bind cached.statement params;
+      use cached.statement
+    with
+    | result ->
+        reset cached.statement;
+        cached.busy <- false;
+        result
+    | exception error ->
+        reset cached.statement;
+        cached.busy <- false;
+        raise error)
 
 let one db sql params read =
   with_statement db sql params (fun row -> if step row then Some (read row) else None)
@@ -134,7 +147,12 @@ let iter db sql params visit =
         visit row
       done)
 
-let run db sql params = with_statement db sql params (fun row -> ignore (step row))
+(** Has writes wait for other processes; for connections that grimoire opened itself. *)
+let be_patient db = db.patient <- true
+
+let run db sql params =
+  let work () = with_statement db sql params (fun row -> ignore (step row)) in
+  if db.patient && db.depth = 0 then Patience.run (exec db) work else work ()
 
 let insert db sql params =
   run db sql params;
@@ -146,42 +164,9 @@ let change db sql params =
 
 (* {1 Transactions} *)
 
-(** Has write transactions wait for other processes; for connections that grimoire opened itself. *)
-let be_patient db = db.patient <- true
-
-(** Commits when [body] answers [true], else rolls back, as any exception does; nested calls use
-    savepoints. *)
 let attempt db body =
-  let depth = db.depth in
-  let savepoint = "grimoire_" ^ string_of_int depth in
-  let undo () =
-    if depth = 0 then exec db "ROLLBACK"
-    else (
-      exec db ("ROLLBACK TO SAVEPOINT " ^ savepoint);
-      exec db ("RELEASE SAVEPOINT " ^ savepoint))
-  in
-  if depth > 0 then exec db ("SAVEPOINT " ^ savepoint)
-  else if db.patient then Patience.run (exec db) "BEGIN IMMEDIATE"
-  else exec db "BEGIN IMMEDIATE";
-  db.depth <- depth + 1;
-  match
-    let keep = body () in
-    if keep then exec db (if depth = 0 then "COMMIT" else "RELEASE SAVEPOINT " ^ savepoint)
-    else undo ();
-    keep
-  with
-  | keep ->
-      db.depth <- depth;
-      keep
-  | exception error ->
-      (try undo () with _ -> ());
-      db.depth <- depth;
-      Fault.rethrow error
+  Nesting.attempt ~exec:(exec db) ~is_idle:(fun () -> is_idle db) ~is_patient:db.patient ~depth:db.depth
+    ~set_depth:(fun depth -> db.depth <- depth)
+    body
 
-let transaction db body =
-  let result = ref None in
-  ignore
-    (attempt db (fun () ->
-         result := Some (body ());
-         true));
-  Option.get !result
+let transaction db body = Nesting.transaction (attempt db) body

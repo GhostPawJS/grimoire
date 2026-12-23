@@ -77,6 +77,36 @@ let%prop "tools answer everything and stay in their root [budget 3m: 40 roots, 8
                   && List.map fst (Files.entries folder) = [ "kept"; "root" ])
                 requests)))
 
+let call ?db ?(has_own_git_dir = false) repository name input =
+  let result = Http.run (Tools.run (Option.get (Tools.find name)) { repository; db; has_own_git_dir } (Json.parse input)) in
+  let codes = List.map (fun (warning : Tool.warning) -> warning.code) result.warnings in
+  (Json.to_text (Json.get (Tool.to_json result) "outcome") ^ ": " ^ result.summary, codes)
+
+let%test_unit "tools tell what is missing and what is wrong [budget 20s: commits]" =
+  let is label expected got = Hunt.Unit.check_eq label ~show:(fun (text, codes) -> String.concat " " (text :: codes)) ~expected ~got in
+  Sample.with_root (fun context ->
+      let review ?db view = call ?db context "review_grimoire" (Printf.sprintf {|{"view":"%s"}|} view) in
+      is "no notes" ("error: Cannot drop notes without a database.", []) (call context "drop_note" {|{"source":"a","content":"b"}|});
+      is "no drafts" ("error: Cannot manage drafts without a database.", []) (call context "manage_draft" {|{"action":"dismiss","id":1}|});
+      is "no catalogue" ("error: Cannot run catalogue without a database.", []) (call context "run_catalogue" "{}");
+      is "no health" ("error: The \"health\" view requires a database.", [ "degraded_no_db" ]) (review "health");
+      is "nothing sealed" ("no_op: nothing to seal", [ "degraded_no_db" ]) (call { context with root = context.root ^ "/far/empty" } "hone_spell" {|{"noteIds":[1]}|});
+      Sample.with_db (fun db ->
+          ignore (Sample.inscribe ~db context "one" (Sample.skill "one"));
+          let broken = context.root ^ "/general/broken" in
+          Files.make_directories broken;
+          Files.write_text (broken ^ "/SKILL.md") "nothing";
+          is "invalid" ("success: Validated 2 spells; 1 with issues.", []) (review ~db "validation");
+          Files.remove broken;
+          Provenance.record db "general/one" { Provenance.local with url = Some "/here" };
+          is "provenance" ("success: Found 1 provenance record.", []) (review ~db "provenance");
+          List.iter
+            (fun (source, content) -> ignore (Notes.drop db ~now:(Clock.now ()) ~source content))
+            [ ("a", "Rotate the signing keys every month"); ("b", "Rotate the signing keys each month"); ("a", "Rotate the signing keys every month now") ];
+          is "projected"
+            ("success: Catalogue complete: 1 spell, 0 notes routed, 1 orphan cluster.", [ "projected" ])
+            (call ~db context "run_catalogue" (Printf.sprintf {|{"now":%.0f}|} (Clock.now () +. (30. *. Sample.day))))))
+
 (* {1 MCP} *)
 
 let gen_message =

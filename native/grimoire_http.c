@@ -1,4 +1,5 @@
 /* One HTTP request at a time, through libcurl. */
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,6 +13,41 @@
 #include <caml/signals.h>
 
 #include "grimoire_system.h"
+
+#ifdef __APPLE__
+/* The system's libcurl brings a dozen frameworks along, which would slow every start down by
+   milliseconds, so it is loaded with the first request. */
+#include <dlfcn.h>
+
+#undef curl_easy_setopt
+#undef curl_easy_getinfo
+#define FUNCTIONS(each)                                                                    \
+  each(curl_global_init) each(curl_easy_init) each(curl_easy_setopt) each(curl_easy_perform) \
+  each(curl_easy_getinfo) each(curl_easy_cleanup) each(curl_slist_append) each(curl_slist_free_all)
+#define DECLARE(name) __typeof__(name) *name;
+#define FIND(name) && (loaded.name = (__typeof__(name) *)dlsym(library, #name)) != NULL
+
+static struct { FUNCTIONS(DECLARE) } loaded;
+
+static int load(void) {
+  void *library = dlopen("/usr/lib/libcurl.4.dylib", RTLD_LAZY | RTLD_LOCAL);
+  return library != NULL FUNCTIONS(FIND);
+}
+
+#define curl_global_init loaded.curl_global_init
+#define curl_easy_init loaded.curl_easy_init
+#define curl_easy_setopt loaded.curl_easy_setopt
+#define curl_easy_perform loaded.curl_easy_perform
+#define curl_easy_getinfo loaded.curl_easy_getinfo
+#define curl_easy_cleanup loaded.curl_easy_cleanup
+#define curl_slist_append loaded.curl_slist_append
+#define curl_slist_free_all loaded.curl_slist_free_all
+#else
+static int load(void) { return 1; }
+#endif
+
+static int is_ready = 0;
+static void prepare(void) { is_ready = load() && curl_global_init(CURL_GLOBAL_DEFAULT) == CURLE_OK; }
 
 /* Far more than any skill repository; it only guards the memory. */
 enum { MOST = 1 << 30 };
@@ -34,10 +70,15 @@ static size_t collect(char *part, size_t one, size_t length, void *state) {
   return length;
 }
 
-/* Keeps the reason phrase of the last status line: "HTTP/1.1 404 Not Found". */
+typedef struct { char reason[256]; int is_complete; } head;
+
+/* Keeps the reason phrase of the last status line, "HTTP/1.1 404 Not Found", and whether the empty
+   line at the end has arrived: libcurl is content without it. */
 static size_t read_header(char *line, size_t one, size_t length, void *state) {
-  char *reason = state;
+  head *head = state;
+  char *reason = head->reason;
   (void)one;
+  head->is_complete = length > 0 && (line[0] == '\r' || line[0] == '\n');
   if (length > 5 && memcmp(line, "HTTP/", 5) == 0) {
     const char *space = memchr(line, ' ', length), *end = line + length;
     size_t kept = 0;
@@ -77,16 +118,14 @@ static const char *certificates(void) {
 value grimoire_http(value url, value headers, value body) {
   CAMLparam3(url, headers, body);
   CAMLlocal1(result);
-  static int ready = 0;
+  static pthread_once_t once = PTHREAD_ONCE_INIT;
   struct curl_slist *list = NULL;
   buffer content = {NULL, 0, 0};
-  char reason[256] = "";
+  head head = {"", 0};
   long status = 0;
   const char *authorities = certificates();
-  if (!ready) {
-    curl_global_init(CURL_GLOBAL_DEFAULT);
-    ready = 1;
-  }
+  pthread_once(&once, prepare);
+  if (!is_ready) grimoire_raise("ECONNFAILED", "fetch failed");
   CURL *curl = curl_easy_init();
   if (curl == NULL) caml_raise_out_of_memory();
   for (mlsize_t i = 0; i < Wosize_val(headers); i++) list = curl_slist_append(list, String_val(Field(headers, i)));
@@ -114,20 +153,20 @@ value grimoire_http(value url, value headers, value body) {
   curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, collect);
   curl_easy_setopt(curl, CURLOPT_WRITEDATA, &content);
   curl_easy_setopt(curl, CURLOPT_HEADERFUNCTION, read_header);
-  curl_easy_setopt(curl, CURLOPT_HEADERDATA, reason);
-  caml_enter_blocking_section();
+  curl_easy_setopt(curl, CURLOPT_HEADERDATA, &head);
+  caml_enter_blocking_section_no_pending();
   CURLcode outcome = curl_easy_perform(curl);
   curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
   curl_slist_free_all(list);
   curl_easy_cleanup(curl);
   caml_leave_blocking_section();
-  if (outcome != CURLE_OK) {
+  if (outcome != CURLE_OK || !head.is_complete) {
     free(content.data);
     grimoire_raise("ECONNFAILED", "fetch failed");
   }
   result = caml_alloc_tuple(3);
   Store_field(result, 0, Val_long(status));
-  Store_field(result, 1, caml_copy_string(reason));
+  Store_field(result, 1, caml_copy_string(head.reason));
   Store_field(result, 2, caml_alloc_initialized_string(content.size, content.size ? content.data : ""));
   free(content.data);
   CAMLreturn(result);

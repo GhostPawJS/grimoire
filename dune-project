@@ -12,5 +12,7 @@
  (description "Skills as SKILL.md files with Git history, evidence and health in SQLite, as a library, a CLI and an MCP server.")
  (depends
   (ocaml (>= 5.4))
+  conf-libcurl
+  conf-zlib
   (melange :with-dev-setup)
   (hunt :with-test)))

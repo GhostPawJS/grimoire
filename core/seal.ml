@@ -41,7 +41,7 @@ let group pairs =
     (fun (spell, value) ->
       Tbl.set groups spell (value :: Option.value (Tbl.find groups spell) ~default:[]))
     pairs;
-  List.map (fun spell -> (spell, List.rev (Option.get (Tbl.find groups spell)))) (Tbl.keys groups)
+  List.map (fun (spell, items) -> (spell, List.rev items)) (Tbl.bindings groups)
 
 (** What changed since the last commit: status and file for each spell. *)
 let changes (context : Git.context) ?path () =

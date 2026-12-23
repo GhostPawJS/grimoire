@@ -6,8 +6,8 @@ let path_record path = Json.record [ ("path", Json.text path) ]
 (* {1 SKILL.md} *)
 
 let countBodyLines content = Skill_md.body_lines content (Skill_md.parse content)
-let normalizeFrontmatter raw = Codec.frontmatter (Skill_md.normalize raw)
-let parseFrontmatterYaml block = Frontmatter.parse block
+let normalizeFrontmatter raw = Codec.frontmatter (Skill_md.normalize (Json.fields raw))
+let parseFrontmatterYaml block = Json.dictionary (Frontmatter.parse block)
 
 let parseSkillMd content =
   Json.record

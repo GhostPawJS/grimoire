@@ -43,7 +43,7 @@ let link_groups size is_linked =
     Tbl.set groups root (at :: Option.value (Tbl.find groups root) ~default:[])
   done;
   (* The group of the first position comes first. *)
-  List.map (fun root -> Option.get (Tbl.find groups root)) (Tbl.keys groups)
+  List.map snd (Tbl.bindings groups)
   |> List.sort (fun a b -> compare (List.hd a : int) (List.hd b))
 
 let read_note =

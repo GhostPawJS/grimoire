@@ -3,7 +3,7 @@
 This folder is the operator and implementer manual for Grimoire.
 
 The source of truth for the actual schema and implementation lives in code
-under `src/`. These docs describe what each concept is for, why it exists,
+under `core/`. These docs describe what each concept is for, why it exists,
 how it should be used, and which public APIs belong to it.
 
 ## Manuals

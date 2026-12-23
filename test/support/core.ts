@@ -210,7 +210,7 @@ export const resolveGrimoireRoot = (options: Options = {}): string =>
 export const describeState = (options: Options = {}): string => cli.state(placesOf(options));
 /** Executes a statement as often as another process is in the way. */
 export const runPatiently = (exec: (sql: string) => void, sql: string): void =>
-	patience.run(exec, sql);
+	patience.run(exec, () => exec(sql));
 
 // Command line
 export interface CliArgument {

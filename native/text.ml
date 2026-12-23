@@ -22,14 +22,11 @@ let pad_number number = if number < 10 then "0" ^ string_of_int number else stri
 let is_digits text = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
 
 (** Byte offset of [pattern] at or after [from]. *)
-let find_from text from pattern =
-  let size = String.length pattern in
-  let last = String.length text - size in
-  let rec matches at k = k = size || (String.unsafe_get text (at + k) = String.unsafe_get pattern k && matches at (k + 1)) in
-  let rec search at =
-    if at > last then -1 else if matches at 0 then at else search (at + 1)
-  in
-  search from
+external find_from : string -> (int[@untagged]) -> string -> (int[@untagged]) = "grimoire_no_bytecode" "grimoire_find"
+[@@noalloc]
+
+(** Where the pattern begins at or after an index. *)
+let index_from text from pattern = match find_from text from pattern with -1 -> None | at -> Some at
 
 let index text pattern = match find_from text 0 pattern with -1 -> None | at -> Some at
 let contains text pattern = find_from text 0 pattern >= 0

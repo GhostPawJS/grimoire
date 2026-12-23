@@ -12,34 +12,41 @@ type frontmatter = {
 
 type t = { frontmatter : frontmatter; body : string }
 
-(** The known fields of raw front matter, under either spelling of their names. *)
-let normalize raw =
-  let field name = Json.get raw name in
-  (* Of both spellings, the later one counts. *)
-  let either name hyphenated =
-    List.fold_left
-      (fun found (key, value) -> if key = name || key = hyphenated then value else found)
-      Json.undefined (Json.fields raw)
-  in
-  let text value = if Json.is_undefined value then None else Some (Json.display value) in
-  let required value = if Json.is_nullish value then "" else Json.display value in
-  let disabled = either "disableModelInvocation" "disable-model-invocation" in
-  let metadata = field "metadata" in
+let nothing =
   {
-    name = required (field "name");
-    description = required (field "description");
-    license = text (field "license");
-    compatibility = text (field "compatibility");
-    allowed_tools = text (either "allowedTools" "allowed-tools");
-    disable_model_invocation = (if Json.is_undefined disabled then None else Some (Json.is_truthy disabled));
-    metadata =
-      (if Json.is_container metadata then
-         Some (List.filter (fun (_, value) -> Json.is_text value) (Json.fields metadata))
-       else None);
+    name = "";
+    description = "";
+    license = None;
+    compatibility = None;
+    allowed_tools = None;
+    disable_model_invocation = None;
+    metadata = None;
   }
 
+(** The known fields of raw front matter. Some have two spellings, of which the later one counts. *)
+let normalize fields =
+  let required value = if Json.is_nullish value then "" else Json.display value in
+  let optional convert value = if Json.is_undefined value then None else Some (convert value) in
+  let texts value =
+    if Json.is_container value then Some (List.filter (fun (_, value) -> Json.is_text value) (Json.fields value))
+    else None
+  in
+  let add found (key, value) =
+    match key with
+    | "name" -> { found with name = required value }
+    | "description" -> { found with description = required value }
+    | "license" -> { found with license = optional Json.display value }
+    | "compatibility" -> { found with compatibility = optional Json.display value }
+    | "allowedTools" | "allowed-tools" -> { found with allowed_tools = optional Json.display value }
+    | "disableModelInvocation" | "disable-model-invocation" ->
+        { found with disable_model_invocation = optional Json.is_truthy value }
+    | "metadata" -> { found with metadata = texts value }
+    | _ -> found
+  in
+  List.fold_left add nothing fields
+
 (* Where the closing delimiter starts, with the line break before it. *)
-let closing content = Text.index (Text.from content 3) "\n---"
+let closing content = Text.index_from content 3 "\n---"
 
 let parse content =
   if not (content = "---" || Text.starts_with content "---\n" || Text.starts_with content "---\r\n") then
@@ -47,8 +54,8 @@ let parse content =
   else
     match closing content with
     | None -> Error "Missing closing frontmatter delimiter (---)"
-    | Some size ->
-        let block = Text.sub content 3 size in
+    | Some stop ->
+        let block = Text.sub content 3 (stop - 3) in
         let block =
           if Text.starts_with block "\r\n" then Text.from block 2
           else if Text.starts_with block "\n" then Text.from block 1
@@ -56,8 +63,9 @@ let parse content =
         in
         if Text.is_blank block then Error "Empty frontmatter block"
         else
-          let rest = Text.from content (3 + size + 4) in
-          let body = if Text.starts_with rest "\n" then Text.from rest 1 else rest in
+          let start = stop + 4 in
+          let has_break = start < Text.length content && Text.code content start = 10 in
+          let body = Text.from content (if has_break then start + 1 else start) in
           Ok { frontmatter = normalize (Frontmatter.parse block); body }
 
 let count_lines text = List.length (Text.split text "\n")
@@ -144,7 +152,7 @@ let validate ~strict content =
               "compatibility must be at most 500 characters";
           ]
       in
-      let block = Text.sub content 3 (Option.get (closing content)) in
+      let block = Text.sub content 3 (Option.get (closing content) - 3) in
       let odd =
         Frontmatter.warnings ~details:strict (without_blank_start block) @ unknown_fields ~strict block
       in

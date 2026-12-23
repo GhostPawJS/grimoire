@@ -171,7 +171,7 @@ let cluster_to_json (cluster : Health.cluster) =
     ]
 
 let table_to_json table encode =
-  Json.dictionary (List.map (fun key -> (key, encode (Option.get (Tbl.find table key)))) (Tbl.keys table))
+  Json.dictionary (List.map (fun (key, value) -> (key, encode value)) (Tbl.bindings table))
 
 (* Overdue notes expire first, then those above the cap. *)
 let expire_notes db now =

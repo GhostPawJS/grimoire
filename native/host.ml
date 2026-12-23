@@ -7,6 +7,9 @@ external user_home : unit -> string = "grimoire_user_home"
 
 external process_id : unit -> int = "grimoire_pid" [@@noalloc]
 
+(** Tells the threads and domains of this process apart. *)
+external thread : unit -> int = "grimoire_thread" [@@noalloc]
+
 (** Whether a process with this number runs, as far as this user may know. *)
 external is_running : int -> bool = "grimoire_is_running" [@@noalloc]
 
@@ -19,7 +22,7 @@ external read : int -> bytes -> int = "grimoire_read"
 (* The stubs raise errors that this module registers. *)
 let _ : exn -> string = Fault.message
 
-let build = { variant = "binary"; target = Target.name }
+let build () = { variant = "binary"; target = Target.name }
 let env name = Option.map Unicode.of_bytes (Sys.getenv_opt name)
 let argv () = List.map Unicode.of_bytes (List.tl (Array.to_list Sys.argv))
 

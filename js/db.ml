@@ -101,18 +101,11 @@ let one db sql params read =
 let all db sql params read =
   let rows = with_statement db sql params rows in
   let rec collect index list =
-    if index = Array.length rows then list
-    else collect (index + 1) (read (Array.unsafe_get rows index) :: list)
+    if index < 0 then list else collect (index - 1) (read (Array.unsafe_get rows index) :: list)
   in
-  List.rev (collect 0 [])
+  collect (Array.length rows - 1) []
 
 let iter db sql params visit = Array.iter visit (with_statement db sql params rows)
-let run db sql params = ignore (with_statement db sql params execute)
-let insert db sql params = to_number (last_rowid (with_statement db sql params execute))
-let change db sql params = to_number (changes (with_statement db sql params execute))
-
-(* {1 Transactions} *)
-
 type depths
 
 let depths : depths = [%mel.raw "new WeakMap()"]
@@ -127,47 +120,27 @@ let patients : patients = [%mel.raw "new WeakSet()"]
 external is_among : patients -> t -> bool = "has" [@@mel.send]
 external add_to : patients -> t -> unit = "add" [@@mel.send]
 
-(** Has write transactions wait for other processes; for connections that grimoire opened itself. *)
+(** Has writes wait for other processes; for connections that grimoire opened itself. *)
 let be_patient db = add_to patients db
 
 let is_patient db = is_among patients db
 
-(** Commits when [body] answers [true], else rolls back, as any exception does; nested calls use
-    savepoints. *)
+let write db sql params =
+  let work () = with_statement db sql params execute in
+  if is_patient db && Option.value (depth_of depths db) ~default:0 = 0 then Patience.run (exec db) work else work ()
+
+let run db sql params = ignore (write db sql params)
+let insert db sql params = to_number (last_rowid (write db sql params))
+let change db sql params = to_number (changes (write db sql params))
+
+(* {1 Transactions} *)
+
 let attempt db body =
   let depth = Option.value (depth_of depths db) ~default:0 in
-  let savepoint = "grimoire_" ^ string_of_int depth in
-  let undo () =
-    if depth = 0 then exec db "ROLLBACK"
-    else (
-      exec db ("ROLLBACK TO SAVEPOINT " ^ savepoint);
-      exec db ("RELEASE SAVEPOINT " ^ savepoint))
-  in
-  if depth > 0 then exec db ("SAVEPOINT " ^ savepoint)
-  else if is_patient db then Patience.run (exec db) "BEGIN IMMEDIATE"
-  else exec db "BEGIN IMMEDIATE";
-  set_depth depths db (depth + 1);
-  match
-    let keep = body () in
-    if keep then exec db (if depth = 0 then "COMMIT" else "RELEASE SAVEPOINT " ^ savepoint)
-    else undo ();
-    keep
-  with
-  | keep ->
-      set_depth depths db depth;
-      keep
-  | exception error ->
-      (try undo () with _ -> ());
-      set_depth depths db depth;
-      Fault.rethrow error
+  Nesting.attempt ~exec:(exec db) ~is_idle:(fun () -> is_idle db) ~is_patient:(is_patient db) ~depth
+    ~set_depth:(set_depth depths db) body
 
-let transaction db body =
-  let result = ref None in
-  ignore
-    (attempt db (fun () ->
-         result := Some (body ());
-         true));
-  Option.get !result
+let transaction db body = Nesting.transaction (attempt db) body
 
 (* {1 Opening} — command line and MCP server only. *)
 

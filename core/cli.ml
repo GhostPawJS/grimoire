@@ -28,7 +28,7 @@ let complain ~json code message =
 
 let version argv =
   let has flag = List.mem flag argv in
-  let { Host.variant; target } = Host.build in
+  let { Host.variant; target } = Host.build () in
   (if has "--short" then Version.current
    else if has "--json" then
      let field (name, value) = (name, Json.text value) in

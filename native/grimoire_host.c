@@ -2,9 +2,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <pthread.h>
 #include <pwd.h>
 #include <signal.h>
 #include <spawn.h>
+#include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
@@ -43,7 +45,7 @@ value grimoire_isatty(value fd) { return Val_bool(isatty(Int_val(fd))); }
 
 value grimoire_pause(value unit) {
   struct timespec millisecond = {0, 1000000};
-  caml_enter_blocking_section();
+  caml_enter_blocking_section_no_pending();
   nanosleep(&millisecond, NULL);
   caml_leave_blocking_section();
   return unit;
@@ -67,7 +69,7 @@ value grimoire_write(value fd, value text) {
     size_t length = size - done < sizeof part ? size - done : sizeof part;
     ssize_t written;
     memcpy(part, String_val(text) + done, length);
-    caml_enter_blocking_section();
+    caml_enter_blocking_section_no_pending();
     do written = write(Int_val(fd), part, length);
     while (written < 0 && wait_for(Int_val(fd), POLLOUT));
     caml_leave_blocking_section();
@@ -82,7 +84,7 @@ value grimoire_read(value fd, value buffer) {
   char part[65536];
   size_t size = caml_string_length(buffer) < sizeof part ? caml_string_length(buffer) : sizeof part;
   ssize_t length;
-  caml_enter_blocking_section();
+  caml_enter_blocking_section_no_pending();
   do length = read(Int_val(fd), part, size);
   while (length < 0 && wait_for(Int_val(fd), POLLIN));
   caml_leave_blocking_section();
@@ -101,6 +103,15 @@ value grimoire_user_home(value unit) {
 value grimoire_pid(value unit) {
   (void)unit;
   return Val_long(getpid());
+}
+
+/* A number of its own for every thread, and so for every domain. */
+value grimoire_thread(value unit) {
+  static atomic_long threads = 0;
+  static _Thread_local long number = 0;
+  (void)unit;
+  if (number == 0) number = ++threads;
+  return Val_long(number);
 }
 
 value grimoire_is_running(value pid) {
@@ -148,6 +159,10 @@ static void close_all(int *ends, int count) {
     if (ends[i] >= 0) close(ends[i]);
 }
 
+/* Programs start one after another, or one that another thread starts meanwhile inherits an end of a
+   pipe and keeps it open. */
+static pthread_mutex_t starting = PTHREAD_MUTEX_INITIALIZER;
+
 /* Starts a program with pipes for its standard streams; answers an error number. */
 static int start(char **arguments, char **environment, pid_t *child, int parent[3]) {
   int ends[6] = {-1, -1, -1, -1, -1, -1}, failure = 0;
@@ -187,6 +202,28 @@ static int start(char **arguments, char **environment, pid_t *child, int parent[
   return failure;
 }
 
+/* Writes to a program that may have ended, which must not end this one: SIGPIPE stays blocked for the
+   moment and is taken back. */
+static ssize_t feed(int fd, const char *input, size_t size) {
+#ifdef F_SETNOSIGPIPE
+  fcntl(fd, F_SETNOSIGPIPE, 1);
+  return write(fd, input, size);
+#else
+  static const struct timespec now = {0, 0};
+  sigset_t pipe, before, pending;
+  sigemptyset(&pipe);
+  sigaddset(&pipe, SIGPIPE);
+  sigpending(&pending);
+  pthread_sigmask(SIG_BLOCK, &pipe, &before);
+  ssize_t length = write(fd, input, size);
+  int error = errno;
+  if (length < 0 && error == EPIPE && !sigismember(&pending, SIGPIPE)) sigtimedwait(&pipe, NULL, &now);
+  pthread_sigmask(SIG_SETMASK, &before, NULL);
+  errno = error;
+  return length;
+#endif
+}
+
 /* Feeds the program and collects what it prints; whether it had to be stopped. */
 static int converse(pid_t child, int ends[3], const char *input, size_t size, double timeout, text out[2]) {
   double deadline = milliseconds() + timeout;
@@ -207,7 +244,7 @@ static int converse(pid_t child, int ends[3], const char *input, size_t size, do
     }
     if (poll(ready, 3, (int)left + 1) < 0) continue;
     if (ready[0].revents) {
-      ssize_t length = write(ends[0], input, size);
+      ssize_t length = feed(ends[0], input, size);
       if (length > 0) {
         input += length;
         size -= (size_t)length;
@@ -247,8 +284,10 @@ value grimoire_run(value arguments, value extra, value input, value timeout) {
   char **environment = copy_strings(extra, environ, variables);
   char *given = caml_stat_alloc(size + 1);
   memcpy(given, String_val(input), size);
-  caml_enter_blocking_section();
+  caml_enter_blocking_section_no_pending();
+  pthread_mutex_lock(&starting);
   failure = start(program, environment, &child, ends);
+  pthread_mutex_unlock(&starting);
   if (!failure) {
     stopped = converse(child, ends, given, size, Double_val(timeout), out);
     while (waitpid(child, &status, 0) < 0 && errno == EINTR);

@@ -8,10 +8,17 @@ external mem : ('k, 'v) t -> 'k -> bool = "has" [@@mel.send]
 external set : ('k, 'v) t -> 'k -> 'v -> unit = "set" [@@mel.send]
 external delete : ('k, 'v) t -> 'k -> bool = "delete" [@@mel.send]
 external size : ('k, 'v) t -> int = "size" [@@mel.get]
-external key_iterator : ('k, 'v) t -> 'k Js.Iterator.t = "keys" [@@mel.send]
-external to_array : 'k Js.Iterator.t -> 'k array = "from" [@@mel.scope "Array"]
+external iter : ('k, 'v) t -> (('v -> 'k -> unit)[@mel.uncurry]) -> unit = "forEach" [@@mel.send]
+external push : 'a array -> 'a -> unit = "push" [@@mel.send]
 
-let keys table = Array.to_list (to_array (key_iterator table))
+(* For the few entries that most tables have, this is much faster than [Array.from]. *)
+let collect table make =
+  let found = [||] in
+  iter table (fun value key -> push found (make key value));
+  Array.to_list found
+
+let keys table = collect table (fun key _ -> key)
+let bindings table = collect table (fun key value -> (key, value))
 
 (** Forgets a key. *)
 let remove table key = ignore (delete table key)
