@@ -29,7 +29,9 @@ export function emulateWindows() {
 			(calls[name] as Call)(outward(String(from)), outward(String(to)), ...rest);
 	};
 	const files: Record<string, unknown> = {
-		realpathSync: (at: string) => inward(fs.realpathSync(outward(at))),
+		realpathSync: Object.assign((at: string) => inward(fs.realpathSync(outward(at))), {
+			native: (at: string) => inward(fs.realpathSync.native(outward(at))),
+		}),
 		mkdtempSync: (at: string) => inward(fs.mkdtempSync(outward(at))),
 		readlinkSync: (at: string) => inward(fs.readlinkSync(outward(at))),
 	};

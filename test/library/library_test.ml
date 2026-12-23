@@ -264,3 +264,18 @@ let%test_unit "nothing mistakes a caller's timeout for an answer [budget 60s: hu
           (fun () -> List.filter_map swallowed calls)
       in
       check (String.concat ", " swallowed) (swallowed = []))
+
+let%test_unit "failures of Git are told while the program ignores its children [budget 10s: a dozen of Git's processes]" =
+  let before = Sys.signal Sys.sigchld Signal_ignore in
+  Fun.protect
+    ~finally:(fun () -> Sys.set_signal Sys.sigchld before)
+    (fun () ->
+      with_library (fun library ->
+          ignore (Grimoire.inscribe library ~name:"one" (skill "one"));
+          check "nothing to seal" ((Grimoire.seal library []).paths = []);
+          Grimoire.update library "general/one" (skill ~body:"# Changed" "one");
+          check "sealed" ((Grimoire.seal library []).paths = [ "general/one" ]);
+          check "ranked" ((Grimoire.get library "general/one").rank = 2);
+          check "a commit that is not there" (not (Grimoire.rollback library "general/one" "deadbeef")));
+      let now = Sys.signal Sys.sigchld Signal_ignore in
+      check "still ignored" (now = Signal_ignore))

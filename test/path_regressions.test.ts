@@ -299,3 +299,22 @@ test('spell command help exposes force', async () => {
 		assert.match(out, /--force/);
 	}
 });
+
+test('a move onto itself in another case keeps the spell where case does not count', async (t) => {
+	const dir = mkdtempSync(join(tmpdir(), 'grimoire-case-'));
+	try {
+		const root = join(dir, 'spells');
+		const file = join(root, 'General', 'aa', 'SKILL.md');
+		mkdirSync(join(root, 'General', 'aa'), { recursive: true });
+		writeFileSync(file, '---\nname: aa\ndescription: d\n---\nBody\n');
+		if (!existsSync(join(root, 'general'))) return t.skip('case counts here');
+		const { code } = await runCli([
+			...['spell', 'move', 'General/aa', 'general/aa', '--force'],
+			...['--root', root, '--db', join(dir, 'g.db')],
+		]);
+		assert.equal(code, 4);
+		assert.match(readFileSync(file, 'utf8'), /Body/);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

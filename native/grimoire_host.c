@@ -171,6 +171,30 @@ static void close_all(int *ends, int count) {
    pipe and keeps it open. */
 static pthread_mutex_t starting = PTHREAD_MUTEX_INITIALIZER;
 
+/* While SIGCHLD is ignored, the system forgets how a program ended, and a failed one would count as
+   done. So it is not ignored as long as one runs here. Both functions need the mutex. */
+static int running = 0;
+static struct sigaction ignored;
+
+static void watch_children(void) {
+  struct sigaction usual;
+  if (running++ > 0) return;
+  if (sigaction(SIGCHLD, NULL, &ignored) != 0) memset(&ignored, 0, sizeof ignored);
+  if (ignored.sa_handler != SIG_IGN && !(ignored.sa_flags & SA_NOCLDWAIT)) return;
+  memset(&usual, 0, sizeof usual);
+  sigemptyset(&usual.sa_mask);
+  usual.sa_handler = SIG_DFL;
+  sigaction(SIGCHLD, &usual, NULL);
+}
+
+static void leave_children(void) {
+  struct sigaction now;
+  if (--running > 0) return;
+  if (ignored.sa_handler != SIG_IGN && !(ignored.sa_flags & SA_NOCLDWAIT)) return;
+  /* Unless the program has decided otherwise since. */
+  if (sigaction(SIGCHLD, NULL, &now) == 0 && now.sa_handler == SIG_DFL) sigaction(SIGCHLD, &ignored, NULL);
+}
+
 /* Starts a program with pipes for its standard streams; answers an error number. */
 static int start(char **arguments, char **environment, pid_t *child, int parent[3]) {
   int ends[6] = {-1, -1, -1, -1, -1, -1}, failure = 0;
@@ -195,6 +219,7 @@ static int start(char **arguments, char **environment, pid_t *child, int parent[
   sigemptyset(&signals);
   sigaddset(&signals, SIGPIPE);
   sigaddset(&signals, SIGXFSZ);
+  sigaddset(&signals, SIGCHLD);
   posix_spawnattr_setsigdefault(&attributes, &signals);
   posix_spawnattr_setflags(&attributes, POSIX_SPAWN_SETSIGDEF);
   failure = posix_spawnp(child, arguments[0], &actions, &attributes, arguments, environment);
@@ -294,12 +319,22 @@ value grimoire_run(value arguments, value extra, value input, value timeout) {
   memcpy(given, String_val(input), size);
   caml_enter_blocking_section_no_pending();
   pthread_mutex_lock(&starting);
+  watch_children();
   failure = start(program, environment, &child, ends);
   pthread_mutex_unlock(&starting);
   if (!failure) {
     stopped = converse(child, ends, given, size, Double_val(timeout), out);
-    while (waitpid(child, &status, 0) < 0 && errno == EINTR);
+    /* Somebody else may have waited for it already: nobody knows then how it ended. */
+    while (waitpid(child, &status, 0) < 0)
+      if (errno != EINTR) {
+        failure = errno;
+        out[1].size = 0;
+        break;
+      }
   }
+  pthread_mutex_lock(&starting);
+  leave_children();
+  pthread_mutex_unlock(&starting);
   caml_leave_blocking_section();
   free_strings(program, 0);
   free_strings(environment, variables);

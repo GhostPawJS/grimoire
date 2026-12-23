@@ -7,6 +7,10 @@ let _ : exn -> string = Fault.message
 
 external status : string -> follow:bool -> int = "grimoire_file_status"
 external real_path : string -> string = "grimoire_realpath"
+
+(** Whether two paths lead to the same place, also where the case of letters does not count. *)
+let is_same path other = String.equal (real_path path) (real_path other)
+
 external scan : string -> (string * int) array = "grimoire_scan"
 external read : string -> string = "grimoire_read_file"
 external write_with : string -> string -> int -> unit = "grimoire_write_file"

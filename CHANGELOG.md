@@ -13,7 +13,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 - The engine is written in OCaml. The npm package is transpiled from it and keeps its API, types, `node:sqlite` storage and zero runtime dependencies. Commands, output, MCP replies, history and stored data are unchanged.
 - The Linux and macOS binaries are native executables of 5 to 11 MB with SQLite built in. Linux binaries are static and also run on Alpine and other musl systems. The Windows binary still embeds Node.js.
 - Most operations need fewer Git processes: reads usually none, sealing two or three. The log of a repository is kept in `grimoire-log` inside the Git directory and only extended. Commands take 40 to 95% less CPU time, and libraries with long histories gain most.
-- Archives are unpacked by the package itself instead of the program `tar`. Links, special files and paths that lead out of the archive are refused, as are damaged and incomplete archives.
+- Archives are unpacked by the package itself instead of the program `tar`. Special files and entries that lead out of the archive, also through a link, are refused, as are damaged and incomplete archives. Links are never followed.
 - Building from source needs opam with OCaml 5.4, dune and Melange.
 
 ### Fixed

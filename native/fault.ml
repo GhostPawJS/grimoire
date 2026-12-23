@@ -46,7 +46,7 @@ let class_name = function
   | Validation -> "GrimoireValidationError"
 
 let message = function
-  | Grimoire (_, message) | Other message | System (_, message) | Storage (_, message) | Sys_error message -> message
+  | Grimoire (_, message) | Other message | System (_, message) | Storage (_, message) | Sys_error message | Failure message -> message
   | Stack_overflow -> "Maximum call stack size exceeded"
   | error -> Printexc.to_string error
 

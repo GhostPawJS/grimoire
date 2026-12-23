@@ -38,20 +38,33 @@ let content () =
 
 (* The lock appears with its content, so that one whose writer is killed can always be told from one
    that is still being written. *)
-let create path ~is_ours =
+let create path ~ours =
   let draft = draft path in
-  if not (Files.exists path) then (
-    Files.write_text draft (content ());
+  (not (Files.exists path))
+  && (
+    ours := content ();
+    Files.write_text draft !ours;
     match Files.give_name draft path with
     | () ->
-        is_ours := true;
-        Files.remove draft
+        Files.remove draft;
+        true
     | exception error ->
         Files.remove draft;
-        (* Some file systems give no second names. *)
         if not (Fault.is_own error) then Fault.rethrow error;
-        if Fault.system error <> "EEXIST" then is_ours := Files.create_new path (content ()));
-  !is_ours
+        (* Some file systems give no second names. *)
+        Fault.system error <> "EEXIST" && Files.create_new path !ours)
+
+(* By now the file may be another writer's: when a signal handler has interrupted this before. *)
+let remove path ~ours =
+  match Files.read_text path with
+  | text -> if text = ours then Files.remove path
+  | exception error when Fault.is_own error -> ()
+
+(* Whatever a signal handler raises meanwhile has to wait. *)
+let rec finish ?(tries = 100) release =
+  try release () with error when tries > 0 && not (Fault.is_own error) ->
+    finish ~tries:(tries - 1) release;
+    Fault.rethrow error
 
 (** Removes an abandoned lock. Of several processes that notice one, the first removes it; the rest
     must not take away the lock that comes next, so this needs a lock of its own. *)
@@ -62,10 +75,10 @@ let take_away path =
     Files.remove guard)
   else if is_old guard then Files.remove guard
 
-let acquire path ~is_ours =
+let acquire path ~ours =
   let start = Clock.now () in
   let rec attempt delay =
-    if not (create path ~is_ours) then
+    if not (create path ~ours) then
       let abandoned = is_abandoned path in
       if abandoned then take_away path;
       if abandoned && not (Files.exists path) then attempt delay
@@ -89,19 +102,19 @@ let with_ git_dir body =
   else (
     Files.make_directories directory;
     let path = Paths.join directory "grimoire.lock" in
-    let is_ours = ref false and entry = (Host.thread (), directory) in
+    let ours = ref "" and entry = (Host.thread (), directory) in
     let release () =
       note (List.filter (( <> ) entry));
-      if !is_ours then Files.remove path
+      if !ours <> "" then remove path ~ours:!ours
     in
     match
-      acquire path ~is_ours;
+      acquire path ~ours;
       note (List.cons entry);
-      body ()
+      let value = body () in
+      finish release;
+      value
     with
-    | value ->
-        release ();
-        value
+    | value -> value
     | exception error ->
-        release ();
+        finish release;
         Fault.rethrow error)

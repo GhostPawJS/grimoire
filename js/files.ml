@@ -81,6 +81,12 @@ let read_link path = read_link_ (Node.fs ()) path
 let make_link target path = make_link_ (Node.fs ()) target path
 let real_path path = real_path_ (Node.fs ()) path
 
+(* The other one keeps the case of letters as given. *)
+let real_name : Node.fs -> string -> string = [%mel.raw "(fs, path) => fs.realpathSync.native(path)"]
+
+(** Whether two paths lead to the same place, also where the case of letters does not count. *)
+let is_same path other = real_name (Node.fs ()) path = real_name (Node.fs ()) other
+
 (** Creates a file that must not exist yet; [false] if it does. *)
 let create_new path text =
   match write_new (Node.fs ()) path text [%mel.obj { flag = "wx" }] with

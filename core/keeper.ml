@@ -136,7 +136,7 @@ let rename_field content name =
       Text.concat "\n" (List.map rename (Text.split head "\n")) ^ Text.from content (size + 3)
 
 (* Whether both paths lead to one folder, as [Ops/x] and [ops/x] do on some file systems. *)
-let is_same_folder a b = a = b || (Files.exists b && Files.real_path a = Files.real_path b)
+let is_same_folder a b = a = b || (Files.exists b && Files.is_same a b)
 
 (* Makes room for a spell. *)
 let clear ~force source target path =
