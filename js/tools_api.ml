@@ -137,7 +137,7 @@ let toolMapping =
   let search = searchGrimoireToolName and hone = honeSpellToolName and manage = manageSpellToolName in
   let draft = manageDraftToolName and catalogue = runCatalogueToolName and scout = scoutSkillsToolName in
   Json.list Fun.id
-    (List.concat
+    (Slice.concat
        [
          map search [ "buildIndex" ];
          map review ~view:"index" [ "formatIndex" ];

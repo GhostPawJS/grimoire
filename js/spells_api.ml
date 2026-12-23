@@ -11,7 +11,7 @@ let parseFrontmatterYaml block = Json.dictionary (Frontmatter.parse block)
 
 let parseSkillMd content =
   Json.record
-    (match Skill_md.parse content with
+    (match Skill_md.parse (Given.text content) with
     | Ok { frontmatter; body } ->
         [ ("ok", Json.boolean true); ("frontmatter", Codec.frontmatter frontmatter); ("body", Json.text body) ]
     | Error error -> [ ("ok", Json.boolean false); ("error", Json.text error) ])
@@ -34,7 +34,7 @@ let serializeSkillMd frontmatter body =
     body
 
 let validateSkillMd content options =
-  let report = Skill_md.validate ~strict:(Given.strict options = Some true) content in
+  let report = Skill_md.validate ~strict:(Given.strict options = Some true) (Given.text content) in
   Json.record
     [
       ("valid", Json.boolean (Skill_md.is_valid report));
@@ -44,21 +44,27 @@ let validateSkillMd content options =
 
 (* {1 Reading} *)
 
-let getContent root path db = Spell.get_content ?db:(Given.db db) root path
+let getContent root path db = Spell.get_content ?db:(Given.db db) root (Given.text path)
 
 let getSpell root path db git_dir =
   let git_dir = if Json.is_undefined git_dir then None else Some (Json.to_text git_dir) in
-  Codec.spell (Spell.get ?db:(Given.db db) { root; git_dir } path)
+  Codec.spell (Spell.get ?db:(Given.db db) { root; git_dir } (Given.text path))
 
-let listSpells root options = Json.list Codec.spell (Spell.list ?chapters:(Codec.texts_field options "chapters") root)
+(* As with [includes], a text stands for every chapter whose name is part of it. *)
+let chapters root options =
+  match get options "chapters" with
+  | text when Json.is_text text -> Some (List.filter (Text.contains (Json.to_text text)) (Spell.chapters root))
+  | _ -> Codec.texts_field options "chapters"
+
+let listSpells root options = Json.list Codec.spell (Spell.list ?chapters:(chapters root options) root)
 let listChapters root = Codec.texts (Spell.chapters root)
 
 let renderContent root path db options =
   let context = Codec.field options "contextId" Json.display in
-  Codec.rendered (Spell.render ?db:(Given.db db) ?context (Given.at root options) path)
+  Codec.rendered (Spell.render ?db:(Given.db db) ?context (Given.at root options) (Given.text path))
 
 let buildIndex root options =
-  Json.list Codec.entry (Spell_index.build ?chapters:(Codec.texts_field options "chapters") (Given.at root options))
+  Json.list Codec.entry (Spell_index.build ?chapters:(chapters root options) (Given.at root options))
 
 let formatIndex entries =
   let summary json =
@@ -72,27 +78,32 @@ let formatIndex entries =
 let inscribe root db input =
   let result =
     Keeper.inscribe ?db:(Given.db db) ?now:(Given.now input) ?strict:(Given.strict input) ?force:(Given.force input)
-      ?chapter:(Codec.text_field input "chapter") (Given.at root input)
-      ~name:(Json.to_text (get input "name"))
-      (Json.to_text (get input "content"))
+      ?chapter:(Codec.field input "chapter" Given.text) (Given.at root input)
+      ~name:(Given.text (get input "name"))
+      (Given.text (get input "content"))
   in
   Json.record
     ([ ("spell", Codec.spell result.spell); ("warnings", Json.list Codec.duplicate result.warnings) ]
     @ if result.no_op then [ ("noOp", Json.boolean true) ] else [])
 
-let updateSpell root path content options = Keeper.update ?strict:(Given.strict options) (Given.at root options) path content
-let deleteSpell root path db options = Keeper.delete ?db:(Given.db db) (Given.at root options) path
+let updateSpell root path content options =
+  Keeper.update ?strict:(Given.strict options) (Given.at root options) (Given.text path) (Given.text content)
+let deleteSpell root path db options = Keeper.delete ?db:(Given.db db) (Given.at root options) (Given.text path)
 
 let moveSpell root source target db options =
+  let source = Given.text source and target = Given.text target in
   Keeper.move ?db:(Given.db db) ?force:(Given.force options) (Given.at root options) source target;
   Json.record [ ("from", Json.text source); ("to", Json.text target) ]
 
-let shelve root path db options = path_record (Keeper.shelve ?db:(Given.db db) (Given.at root options) path)
+let shelve root path db options =
+  path_record (Keeper.shelve ?db:(Given.db db) (Given.at root options) (Given.text path))
 
 let unshelve root path db options =
-  path_record (Keeper.unshelve ?db:(Given.db db) ?force:(Given.force options) (Given.at root options) path)
+  path_record (Keeper.unshelve ?db:(Given.db db) ?force:(Given.force options) (Given.at root options) (Given.text path))
 
-let repair root path options = Codec.repair (path, Repair.one (Given.at root options) path)
+let repair root path options =
+  let path = Given.text path in
+  Codec.repair (path, Repair.one (Given.at root options) path)
 let repairAll root options = Json.list Codec.repair (Repair.all (Given.at root options))
 
 (* {1 History} *)
@@ -103,25 +114,26 @@ let tierInfo rank = Codec.tier_info rank
 let allRanks context = Codec.all_ranks (Spell.ranks (Given.context context))
 
 let rank context path =
-  let context = Given.context context in
+  let context = Given.context context and path = Given.text path in
   ignore (Safe_path.spell context.root path);
   History.rank (Spell.ranks context) path
 
-let given_path path = if Json.is_undefined path then None else Some (Json.to_text path)
-
 let history context path =
-  let context = Given.context context and path = given_path path in
+  let context = Given.context context and path = Given.path path in
   Option.iter (fun path -> ignore (Safe_path.spell context.root path)) path;
   Json.list Codec.commit (History.entries ?path (Git_dir.of_context context))
 
-let pendingChanges context path = Json.list Codec.changes (Seal.changes (Given.context context) ?path:(given_path path) ())
-let diff context path = Seal.diff (Given.context context) path
+let pendingChanges context path =
+  Json.list Codec.changes (Seal.changes (Given.context context) ?path:(Given.path path) ())
+let diff context path = Seal.diff (Given.context context) (Given.text path)
 
 let seal context db paths message =
+  let paths = if Json.is_nullish paths || Json.is_array paths then Json.items paths else [ Json.null ] in
   let message = if Json.is_nullish message then None else Some (Json.to_text message) in
-  Codec.sealed (Seal.run ?db:(Given.db db) ?message (Given.context context) (List.map Json.to_text (Json.items paths)))
+  Codec.sealed (Seal.run ?db:(Given.db db) ?message (Given.context context) (List.map Given.text paths))
 
 let rollback context path reference =
+  let path = Given.text path in
   let is_restored = Rollback.run (Given.context context) path reference in
   Json.record
     (("success", Json.boolean is_restored)
@@ -133,7 +145,9 @@ let checkTierRequirements body tier =
   let rank = match tier with "Journeyman" -> 3 | "Expert" -> 6 | "Master" -> 10 | _ -> 0 in
   Json.list Codec.issue (Validation.missing_sections body rank)
 
-let validate root path options = Codec.validation (path, Validation.spell ?strict:(Given.strict options) root path)
+let validate root path options =
+  let path = Given.text path in
+  Codec.validation (path, Validation.spell ?strict:(Given.strict options) root path)
 let validateAll root options = Json.list Codec.validation (Validation.all ?strict:(Given.strict options) root)
 
 let init root db options = Schema.prepare ?db:(Given.db db) (Given.at root options)

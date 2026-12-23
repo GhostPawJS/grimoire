@@ -33,7 +33,7 @@ let discover root =
           if kind = Files.Directory && not (Text.starts_with name ".") then Some name else None)
         (Files.entries path)
     in
-    List.concat_map
+    Slice.concat_map
       (fun chapter ->
         List.filter_map
           (fun name ->

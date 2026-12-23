@@ -25,6 +25,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 - A chapter named like a member of JavaScript objects, such as `constructor`, no longer breaks the catalogue and chapter counts, and such a tool action is a validation error.
 - Moving a spell onto itself under another case with `--force` no longer deletes it on case-insensitive file systems.
 - Several processes no longer remove each other's lock after a crash, a program killed while it takes the lock does not block others for a minute, and a Git process that outlives its killed program is waited for.
+- `submitDraft` without `noteIds` fails with a validation error instead of one of SQLite.
 - The Docker image contains `git`; without it, spells had neither history nor rank there.
 - Several processes that write to the database at once wait for each other instead of failing early with "database is locked".
 

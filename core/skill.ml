@@ -34,14 +34,14 @@ let example name =
 let rec type_name (schema : Json_schema.t) =
   match schema.items with
   | Some items -> "array of " ^ type_name items
-  | None -> Text.concat "," schema.types
+  | None -> Text.concat "," (Json_schema.kinds schema)
 
 let rec rows prefix (schema : Json_schema.t) =
-  List.concat_map
+  Slice.concat_map
     (fun (name, (property : Json_schema.t)) ->
       let values =
-        if List.is_empty property.enum then ""
-        else Text.concat ", " (List.map Json.to_text property.enum) ^ ". "
+        if property.enum = None then ""
+        else Text.concat ", " (List.map Json.to_text (Json_schema.choices property)) ^ ". "
       in
       let need = if List.mem name schema.required then "yes" else "no" in
       let cells = [ prefix ^ name; type_name property; need; values ^ Json_schema.description property ] in
@@ -92,7 +92,7 @@ let markdown () =
        "Inspect schemas with `" ^ bin ^ " describe <tool>`. Use `--db <path>` to select a database.";
        "";
      ]
-    @ List.concat_map tool_section Surface.tools
+    @ Slice.concat_map tool_section Surface.tools
     @ [ "## Workflow guides"; "" ]
     @ List.map
         (fun (guide : Guides.t) -> "- `" ^ bin ^ " skill " ^ guide.name ^ "`: " ^ guide.description)

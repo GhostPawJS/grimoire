@@ -401,15 +401,15 @@ let read_edits rest =
   let old = given "--replace" and replacements = given "--with" in
   if List.length old <> List.length replacements then
     Args.usage_error "--replace and --with counts must match";
-  let pair first second (a, b) = Json.record [ (first, Json.text a); (second, Json.text b) ] in
+  let pair first second a b = Json.record [ (first, Json.text a); (second, Json.text b) ] in
   let replace =
     if old = [] then []
-    else [ ("replace", Json.list (pair "old" "with") (List.combine old replacements)) ]
+    else [ ("replace", Json.list Fun.id (List.map2 (pair "old" "with") old replacements)) ]
   in
   let section =
     match (last "--append-section", last "--body") with
     | None, None -> []
-    | Some heading, Some body -> [ ("appendSection", pair "heading" "body" (heading, body)) ]
+    | Some heading, Some body -> [ ("appendSection", pair "heading" "body" heading body) ]
     | _ -> Args.usage_error "--append-section requires --body"
   in
   (replace @ section, rest)
@@ -430,6 +430,7 @@ let check_input (command : Surface.command) spec input =
           else "Missing required argument: " ^ Text.concat ", " missing ^ ".")
         ^ " " ^ Args.usage spec ^ ". See " ^ spec.command ^ " --help.")
 
+let without name = List.filter (fun (key, _) -> key <> name)
 let spread = List.fold_left (fun fields (name, value) -> Json.assign fields name value)
 
 (* What a command was told to do, and whether it is a hone of everything that nobody asked for. *)
@@ -452,7 +453,7 @@ let read_input (command : Surface.command) rest =
       let is_bare = not (wants_all || has_paths) in
       if is_bare && Opening.must_be_explicit () then
         Args.usage_error "pass spell paths or --all; bare hone will require --all in a future minor";
-      (is_bare, List.remove_assoc "all" fields)
+      (is_bare, without "all" fields)
   in
   let input = Json.record fields in
   check_input command spec input;
@@ -464,10 +465,10 @@ let read_input (command : Surface.command) rest =
 let summary_of_inspection result =
   let data = Json.get result "data" in
   let history = Json.items (Json.get data "history") in
-  let spell = List.remove_assoc "body" (Json.fields (Json.get data "spell")) in
+  let spell = without "body" (Json.fields (Json.get data "spell")) in
   let data =
     spread
-      (List.remove_assoc "history" (Json.fields data))
+      (without "history" (Json.fields data))
       [
         ("spell", Json.record spell);
         ("historyCount", Json.int (List.length history));

@@ -62,7 +62,7 @@ let check ~strict root ranks path =
     let content = Spell.content root path in
     let report = Skill_md.validate ~strict content and parsed = Skill_md.parse content in
     let is_long = Skill_md.body_lines content parsed > Defaults.oversize_lines in
-    List.concat
+    Slice.concat
       [
         List.map (of_report Error) report.errors;
         List.map (of_report Warning) report.warnings;

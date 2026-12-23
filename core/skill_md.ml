@@ -138,7 +138,7 @@ let validate ~strict content =
       let demand condition message = if condition then [] else [ message ] in
       let name = frontmatter.name and description = frontmatter.description in
       let errors =
-        List.concat
+        Slice.concat
           [
             (if name = "" then [ "name is required" ]
              else

@@ -24,7 +24,7 @@ let block_text mode lines =
   let lines = List.map (fun line -> if Text.is_blank line then "" else Text.outdent line indent) lines in
   let is_open line = line <> "" && Text.indentation line = 0 in
   let is_deeper line = Text.indentation line > 0 in
-  let rec fold = function
+  let[@tail_mod_cons] rec fold = function
     | [] -> []
     | [ last ] -> [ last; "\n" ]
     | line :: (next :: _ as rest) ->

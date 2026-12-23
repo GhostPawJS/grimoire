@@ -78,10 +78,12 @@ static size_t read_header(char *line, size_t one, size_t length, void *state) {
   head *head = state;
   char *reason = head->reason;
   (void)one;
-  head->is_complete = length > 0 && (line[0] == '\r' || line[0] == '\n');
+  /* Trailers may follow the body; they take nothing back. */
+  if (length > 0 && (line[0] == '\r' || line[0] == '\n')) head->is_complete = 1;
   if (length > 5 && memcmp(line, "HTTP/", 5) == 0) {
     const char *space = memchr(line, ' ', length), *end = line + length;
     size_t kept = 0;
+    head->is_complete = 0;
     if (space != NULL) space = memchr(space + 1, ' ', (size_t)(end - space - 1));
     if (space != NULL) {
       kept = (size_t)(end - space - 1);

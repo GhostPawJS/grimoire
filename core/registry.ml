@@ -322,7 +322,7 @@ let locate results warn =
     Done (List.filter_map (place folders) (List.rev (Option.get (Tbl.find by_repo repo))))
   in
   let* lost = each (List.mapi (fun index repo -> (index, repo)) (Tbl.keys by_repo)) (fun (index, repo) -> look index repo) in
-  (match List.concat lost with
+  (match Slice.concat lost with
   | [] -> ()
   | lost ->
       warn

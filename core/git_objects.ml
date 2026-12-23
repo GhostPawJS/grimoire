@@ -1,7 +1,7 @@
 (** Contents of committed files, any number of them with one process. *)
 
 (* Each answer is "<hash> <type> <size>", the content and a line break; or "<name> missing". *)
-let rec split blob at left =
+let[@tail_mod_cons] rec split blob at left =
   if left = 0 then []
   else
     let rec line_end at = if at >= Blob.length blob then raise Exit else if Blob.byte blob at = 10 then at else line_end (at + 1) in

@@ -51,6 +51,14 @@ value grimoire_pause(value unit) {
   return unit;
 }
 
+/* A stream that was closed at the start leads nowhere, as with Node.js. Else the next file to be
+   opened would take its number and get the output. */
+value grimoire_occupy_streams(value unit) {
+  for (int fd = 0; fd < 3; fd++)
+    if (fcntl(fd, F_GETFD) < 0) open("/dev/null", O_RDWR);
+  return unit;
+}
+
 /* Streams. Whoever started this program may have made them non-blocking, so both sides wait. */
 
 static int wait_for(int fd, short events) {

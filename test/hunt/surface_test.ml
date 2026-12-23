@@ -21,7 +21,7 @@ let rec gen_value depth (schema : Json_schema.t) =
     let relative text = if Text.starts_with text "/" then "x" ^ text else text in
     let text = map (fun text -> Json.text (relative text)) (oneof [ oneof_list words; map Unicode.well_formed string ]) in
     let typed =
-      match (schema.enum, Json_schema.kind_name schema) with
+      match (Json_schema.choices schema, Json_schema.kind_name schema) with
       | (_ :: _ as values), _ -> oneof_list values
       | [], ("integer" | "number") -> map Json.number (oneof_list [ 0.; 1.; 2.; 3.; -1.; 0.5; 20.; 1e6; 1e18; 1e30; 1.75e12 ])
       | [], "boolean" -> map Json.boolean bool

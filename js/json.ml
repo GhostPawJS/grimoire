@@ -27,7 +27,13 @@ external entries : t -> (string * t) array = "entries" [@@mel.scope "Object"]
 let print : t -> string = [%mel.raw "value => JSON.stringify(value) ?? 'null'"]
 
 let print_pretty value = indented value null 2
-let list encode values = of_array (Array.of_list (List.map encode values))
+
+external push : t array -> t -> int = "push" [@@mel.send]
+
+let list encode values =
+  let array = [||] in
+  List.iter (fun value -> ignore (push array (encode value))) values;
+  of_array array
 
 (* Defining, not assigning, keeps a "__proto__" key an ordinary field. *)
 let set_own : t -> string -> t -> unit =

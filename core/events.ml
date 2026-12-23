@@ -55,9 +55,12 @@ let read_event =
       time = Db.real row time;
     }
 
+let query_since time =
+  ("SELECT id, spell, event, context_id, ts FROM spell_events WHERE ts >= ? ORDER BY id ASC", [ Db.of_real time ])
+
 let since db time =
-  Db.all db "SELECT id, spell, event, context_id, ts FROM spell_events WHERE ts >= ? ORDER BY id ASC"
-    [ Db.of_real time ] read_event
+  let sql, params = query_since time in
+  Db.all db sql params read_event
 
 (* {1 Resonance} *)
 

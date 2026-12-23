@@ -17,3 +17,11 @@ test('validates nested types, enum, integer, required, items and inclusive oneOf
 	assert.ok(validateInput({ type: 'integer' }, 1.5).length);
 	assert.deepEqual(validateInput({ type: ['string', 'null'] }, null), []);
 });
+
+test('an empty list of types, values or branches allows nothing', () => {
+	assert.deepEqual(validateInput({ enum: [] }, 1), ['$: expected one of []']);
+	assert.deepEqual(validateInput({ oneOf: [] }, 1), ['$: must match at least one schema branch']);
+	assert.deepEqual(validateInput({ type: [] }, 1), ['$: expected ']);
+	assert.deepEqual(validateInput({ type: '' }, 1), []);
+	assert.deepEqual(validateInput({}, 1), []);
+});

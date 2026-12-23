@@ -50,17 +50,19 @@ let read =
 (* {1 Reading} *)
 
 (** The latest notes; a negative limit means all. *)
-let list ?status ?domain ?(limit = 100.) ?(offset = 0.) db =
+let query ?status ?domain ?(limit = 100.) ?(offset = 0.) () =
   let conditions =
     List.filter_map
       (fun (column, value) -> Option.map (fun value -> (column ^ " = ?", Db.of_text value)) value)
       [ ("status", status); ("domain", domain) ]
   in
   let where = if conditions = [] then "" else "WHERE " ^ Text.concat " AND " (List.map fst conditions) in
-  Db.all db
-    ("SELECT " ^ columns ^ " FROM spell_notes " ^ where ^ " ORDER BY id DESC LIMIT ? OFFSET ?")
-    (List.map snd conditions @ [ Db.of_real limit; Db.of_real offset ])
-    read
+  ( "SELECT " ^ columns ^ " FROM spell_notes " ^ where ^ " ORDER BY id DESC LIMIT ? OFFSET ?",
+    List.map snd conditions @ [ Db.of_real limit; Db.of_real offset ] )
+
+let list ?status ?domain ?limit ?offset db =
+  let sql, params = query ?status ?domain ?limit ?offset () in
+  Db.all db sql params read
 
 let pending ?domain db = list ~status:"pending" ?domain ~limit:(-1.) db
 let c_count = Db.col 0 "count"

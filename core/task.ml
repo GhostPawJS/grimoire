@@ -47,9 +47,13 @@ let is_ok response = response.status >= 200 && response.status <= 299
 let json response = Json.parse (Blob.text response.body)
 
 (** Runs [step] on each item in turn. *)
-let rec each items step =
-  match items with
-  | [] -> Done []
-  | item :: rest ->
-      let* value = step item in
-      map (each rest step) (List.cons value)
+let each items step =
+  (* What needs no request must not deepen the stack. *)
+  let rec go found = function
+    | [] -> Done (List.rev found)
+    | item :: rest -> (
+        match step item with
+        | Done value -> go (value :: found) rest
+        | task -> bind task (fun value -> go (value :: found) rest))
+  in
+  go [] items

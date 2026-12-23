@@ -28,6 +28,9 @@ let argv () = List.map Unicode.of_bytes (List.tl (Array.to_list Sys.argv))
 
 (* {1 Streams} *)
 
+(** For the start of a program. *)
+external occupy_streams : unit -> unit = "grimoire_occupy_streams"
+
 let pending = Buffer.create 4096
 let complaint = ref ""
 

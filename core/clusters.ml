@@ -2,7 +2,7 @@
 
 (* Neighboring words. *)
 let bigrams text =
-  let rec pairs = function
+  let[@tail_mod_cons] rec pairs = function
     | a :: (b :: _ as rest) -> (a ^ " " ^ b) :: pairs rest
     | _ -> []
   in
@@ -13,7 +13,7 @@ let top_terms ?(limit = 5) texts =
   let counts = Tbl.create () in
   List.iter
     (fun term -> Tbl.set counts term (1 + Option.value (Tbl.find counts term) ~default:0))
-    (List.concat_map bigrams texts);
+    (Slice.concat_map bigrams texts);
   Tbl.keys counts
   |> List.map (fun term -> (term, Option.get (Tbl.find counts term)))
   |> List.stable_sort (fun (_, a) (_, b) -> compare (b : int) a)

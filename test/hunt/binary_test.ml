@@ -131,6 +131,12 @@ let%system "a full reader that goes away does not matter" =
   let result = run_cmd sb [ "sh"; "-c"; Filename.concat (Sys.getcwd ()) cli ^ " tools --json 2>&1 | head -c 10" ] in
   check result.output (result.status = Unix.WEXITED 0 && String.length result.output = 10)
 
+let%system "closed streams lead nowhere, least of all into a file" =
+ fun sb ->
+  let quiet = String.concat " " (List.map Filename.quote (Filename.concat (Sys.getcwd ()) (List.hd (drop "tea")) :: List.tl (drop "tea"))) in
+  let result = run_cmd sb [ "sh"; "-c"; quiet ^ " <&- >&- 2>&-" ] in
+  check result.output (result.status = Unix.WEXITED 0 && notes sb = 1)
+
 let%system "a person in a terminal is not kept waiting for input" =
  fun sb ->
   let p = spawn sb ~input:Terminal (grimoire [ "note"; "drop" ]) in

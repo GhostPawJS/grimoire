@@ -8,7 +8,7 @@ let unique words =
 
 (* What can follow each command: its flags, also after each choice for its first positional. *)
 let continuations =
-  List.concat_map
+  Slice.concat_map
     (fun (command : Surface.command) ->
       let flags =
         Text.concat " " (List.map (fun (flag : Args.argument) -> "--" ^ flag.name) (Surface.spec command).flags)

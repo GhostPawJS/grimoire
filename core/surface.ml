@@ -106,7 +106,7 @@ let takes_file (tool : Tools.t) key =
 (* {1 Grammar} *)
 
 let argument command ~positional (name, (schema : Json_schema.t)) : Args.argument =
-  let is_array = schema.types = [ "array" ] in
+  let is_array = Json_schema.kinds schema = [ "array" ] in
   let item = match schema.items with Some items when is_array -> items | _ -> schema in
   let kind : Args.kind =
     match Json_schema.kind_name item with "integer" -> Integer | "boolean" -> Boolean | _ -> String
@@ -124,7 +124,7 @@ let argument command ~positional (name, (schema : Json_schema.t)) : Args.argumen
     shown;
     repeated = is_array;
     description = Json_schema.description schema ^ note;
-    enum = List.map Json.to_text schema.enum;
+    enum = List.map Json.to_text (Json_schema.choices schema);
     file = takes_file command.tool name;
     parse = parser command.tool name;
   }
@@ -181,4 +181,4 @@ let spec command : Args.spec =
 let choices command =
   match command.positionals with
   | [] -> []
-  | name :: _ -> List.map Json.to_text (List.assoc name command.tool.schema.properties).enum
+  | name :: _ -> List.map Json.to_text (Json_schema.choices (List.assoc name command.tool.schema.properties))

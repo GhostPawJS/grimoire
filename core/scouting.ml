@@ -111,7 +111,7 @@ let has_own_file folder =
 (** The skills in a folder: itself, or every one below it. *)
 let find_skills ?(strict = false) folder =
   let rec below current =
-    List.concat_map
+    Slice.concat_map
       (fun (name, kind) ->
         let full = Paths.join current name in
         if kind <> Files.Directory || Text.starts_with name "." then []

@@ -615,7 +615,7 @@ const tool = toolInputs(chance, { source, now });
 // Known differences that are repairs of 0.7.4; see CHANGELOG.
 const repaired = (name, args) =>
 	(name === 'tools.handler' && args[0] === 'manage_spell' && args[1].action in Object.prototype) ||
-	(name === 'spells.moveSpell' && (args[1] === args[2] || args[2] === ''));
+	(name === 'spells.moveSpell' && (args[1] === args[2] || args[1] === '' || args[2] === ''));
 
 const scrub = (text, side) =>
 	countable(text)
