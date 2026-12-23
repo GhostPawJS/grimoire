@@ -14,7 +14,6 @@ external starts_with : string -> string -> bool = "startsWith" [@@mel.send]
 external ends_with : string -> string -> bool = "endsWith" [@@mel.send]
 external contains : string -> string -> bool = "includes" [@@mel.send]
 external index_of : string -> string -> int = "indexOf" [@@mel.send]
-external pad_end : string -> int -> string = "padEnd" [@@mel.send]
 external replace_literal : string -> string -> (unit -> string) -> string = "replaceAll" [@@mel.send]
 external replace : string -> pattern -> string -> string = "replace" [@@mel.send]
 external split_by : string -> pattern -> string array = "split" [@@mel.send]
@@ -26,7 +25,6 @@ type sort_key
 
 external sort_key : string -> sort_key = "%identity"
 external compare_keys : sort_key -> sort_key -> int = "localeCompare" [@@mel.send]
-external well_formed : string -> string = "toWellFormed" [@@mel.send]
 
 let concat separator list =
   match list with
@@ -47,7 +45,6 @@ let index_from text from pattern = match find_from text pattern from with -1 -> 
 let index text pattern = match index_of text pattern with -1 -> None | at -> Some at
 let digits : pattern = [%mel.raw "/^\\d+$/"]
 let is_digits text = matches digits text
-let pad_number number = if number < 10 then "0" ^ string_of_int number else string_of_int number
 let spaces : pattern = [%mel.raw "/\\s+/g"]
 
 let foreign : pattern = [%mel.raw "/[^a-z0-9]+/"]
@@ -60,10 +57,8 @@ let replace_spaces text = replace text spaces " "
 let collapse_spaces text = trim (replace_spaces text)
 
 external from : string -> int -> string = "slice" [@@mel.send]
-external last_index_of : string -> string -> int = "lastIndexOf" [@@mel.send]
 
 let split text separator = Array.to_list (split_text text separator)
-let last_index text pattern = match last_index_of text pattern with -1 -> None | at -> Some at
 
 (** How many white space characters the text starts with. *)
 let indentation text = length text - length (trim_start text)

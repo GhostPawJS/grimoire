@@ -78,7 +78,6 @@ let of_text value = Text value
 let of_text_opt = function Some value -> Text value | None -> Null
 let of_real_opt = function Some value -> Real value | None -> Null
 let col index _name : col = index
-let int_opt row col = if is_null row col then None else Some (int row col)
 let real_opt row col = if is_null row col then None else Some (real row col)
 let text_opt row col = if is_null row col then None else Some (text row col)
 

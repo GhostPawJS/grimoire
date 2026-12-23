@@ -46,7 +46,6 @@ external real_of : number -> float = "Number"
 
 let int row col = int_of (number row col)
 let real row col = real_of (number row col)
-let int_opt row col = Option.map int_of (number_opt row col)
 let real_opt row col = Option.map real_of (number_opt row col)
 
 external text : row -> col -> string = "" [@@mel.get_index]

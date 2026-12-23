@@ -60,7 +60,6 @@ let is_number value = Js.typeof value = "number"
 let is_boolean value = Js.typeof value = "boolean"
 let is_container value = Js.typeof value = "object" && not (is_null value)
 let is_object value = is_container value && not (is_array value)
-let is_true value = value == boolean true
 let is_truthy : t -> bool = [%mel.raw "value => Boolean(value)"]
 let items value = if is_array value then Array.to_list (to_array value) else []
 let fields value = if is_container value then Array.to_list (entries value) else []

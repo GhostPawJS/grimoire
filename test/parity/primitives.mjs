@@ -177,7 +177,7 @@ const number = () =>
 	]);
 suites.number = times(80000, number).map((value) => [
 	['number', bits(value)],
-	() => `${value} ${Math.abs(value) < 1e15 ? value.toFixed(2) : '-'} ${Math.round(value)}`,
+	() => `${value} ${Math.round(value)}`,
 ]);
 suites.math = times(80000, () => [
 	-random() * pick([0.01, 1, 5, 50, 700]),

@@ -17,8 +17,6 @@ let compare_keys = Unicode.compare_keys
 let is_blank text = Unicode.space_end text 0 = String.length text
 let starts_with text prefix = String.starts_with ~prefix text
 let ends_with text suffix = String.ends_with ~suffix text
-let pad_end text width = text ^ String.make (max 0 (width - String.length text)) ' '
-let pad_number number = if number < 10 then "0" ^ string_of_int number else string_of_int number
 let is_digits text = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
 
 (** Byte offset of [pattern] at or after [from]. *)
@@ -124,12 +122,6 @@ let split text separator =
     | at -> String.sub text start (at - start) :: parts (at + size)
   in
   parts 0
-
-let last_index text pattern =
-  let rec search found at =
-    match find_from text at pattern with -1 -> found | at -> search (Some at) (at + 1)
-  in
-  search None 0
 
 (** How many white space characters the text starts with. *)
 let indentation text =

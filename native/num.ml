@@ -7,7 +7,6 @@ external print : (float[@unboxed]) -> string = "grimoire_no_bytecode" "grimoire_
 let nan = Float.nan
 let min (a : float) (b : float) = if a <> a || a < b then a else b
 let max (a : float) (b : float) = if a <> a || a > b then a else b
-let pow2 exponent = Float.ldexp 1. exponent
 
 (** Stops the compiler from contracting a product into a fused multiply-add. *)
 let unfused (value : float) = Sys.opaque_identity value
@@ -27,20 +26,6 @@ let to_string value =
 (** A whole number as JavaScript shows it, which knows 53 bits. *)
 let show value =
   if abs value < 1 lsl 53 then string_of_int value else to_string (float_of_int value)
-
-let plus = ( + )
-
-(** Two decimals; exact ties, which are odd multiples of an eighth, round away from zero. *)
-let fixed2 value =
-  let eighths = Float.abs value *. 8. in
-  if is_integer eighths && Float.rem eighths 2. = 1. then
-    let whole = Float.trunc value and eighth = int_of_float (Float.rem eighths 8.) in
-    (if value < 0. then "-" else "")
-    ^ string_of_int (int_of_float (Float.abs whole))
-    ^ [| ".13"; ".38"; ".63"; ".88" |].(eighth / 2)
-  else
-    let text = Printf.sprintf "%.2f" value in
-    if value = 0. then "0.00" else text
 
 let is_digit c = c >= '0' && c <= '9'
 

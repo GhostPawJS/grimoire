@@ -29,7 +29,6 @@ let is_boolean = function Boolean _ -> true | _ -> false
 let is_array = function List _ -> true | _ -> false
 let is_object = function Record _ -> true | _ -> false
 let is_container = function List _ | Record _ -> true | _ -> false
-let is_true value = value = Boolean true
 
 let is_truthy = function
   | Undefined | Null | Boolean false | Text "" -> false

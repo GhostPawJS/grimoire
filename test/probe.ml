@@ -28,7 +28,7 @@ let answer = function
   | [ "number"; value ] ->
       let value = bits value in
       String.concat " "
-        [ Num.to_string value; (if Float.abs value < 1e15 then Num.fixed2 value else "-"); Num.to_string (Num.round value) ]
+        [ Num.to_string value; Num.to_string (Num.round value) ]
   | [ "math"; a; b ] -> of_bits (Num.exp (bits a)) ^ " " ^ of_bits (Num.log (bits b))
   | [ "collate"; a; b ] -> string_of_int (compare (Text.compare_keys (Text.sort_key (of_hex a)) (Text.sort_key (of_hex b))) 0)
   | [ "date"; text ] ->

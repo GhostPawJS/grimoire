@@ -53,7 +53,7 @@ let is_result (json : Json.t) =
   let has name = not (Json.is_undefined (Json.get json name)) in
   let outcome = Json.to_text (Json.get json "outcome") in
   List.mem outcome [ "success"; "no_op"; "needs_clarification"; "error" ]
-  && Json.is_true (Json.get json "ok") = (outcome = "success" || outcome = "no_op")
+  && (Json.get json "ok" = Json.boolean true) = (outcome = "success" || outcome = "no_op")
   && has "summary" && has "entities"
   && match outcome with "error" -> has "error" | "needs_clarification" -> has "clarification" | _ -> has "data"
 

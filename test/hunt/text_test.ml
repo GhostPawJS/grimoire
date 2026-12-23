@@ -90,10 +90,6 @@ let%prop "no shorter decimal reads back" =
       let size = significant (Num.to_string value) in
       size <= 1 || float_of_string (Printf.sprintf "%.*e" (size - 2) value) <> value)
 
-let%prop "rounding to hundredths" =
-  forall ~print:Print.float Gen.(float_range 0. 1.) (fun value ->
-      Float.abs (float_of_string (Num.fixed2 value) -. value) <= 0.005 +. 1e-12)
-
 (* {1 JSON} *)
 
 type json = Json.t =
