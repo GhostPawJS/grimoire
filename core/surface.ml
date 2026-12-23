@@ -76,7 +76,7 @@ let is_date text =
   && List.for_all (fun at -> fits at (if at = 4 || at = 7 then 45 else 48)) (List.init 10 Fun.id)
   && (Text.length text = 10
      || Text.code text 10 = 84
-        && not (List.exists (Text.contains text) [ "\n"; "\r"; "\u{2028}"; "\u{2029}" ]))
+        && not (List.exists (Text.contains text) ("\n" :: "\r" :: Text.unicode_breaks)))
 
 let last_time = 8.64e15
 

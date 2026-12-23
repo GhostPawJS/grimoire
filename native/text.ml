@@ -179,3 +179,6 @@ let first count text =
     in
     go 0 0;
     Buffer.contents buffer
+
+(** The two characters besides carriage return and newline that end a line for JavaScript. *)
+let unicode_breaks = [ "\u{2028}"; "\u{2029}" ]

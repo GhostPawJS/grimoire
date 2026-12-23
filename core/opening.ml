@@ -105,18 +105,24 @@ let context options db dir : Tools.context =
     has_own_git_dir = given_git_dir options <> None;
   }
 
+(** Uses a prepared database, creating what is missing of the root. *)
+let on_database options db =
+  let root = root options in
+  let dir = Git_dir.resolve root (given_git_dir options) in
+  Schema.prepare_root { root; git_dir = Some dir };
+  context options db dir
+
 (** Opens the state for any tool, creating what is missing. *)
 let open_ options =
   let db = open_database (database options) in
-  closing db (fun () ->
-      let root = root options in
-      let dir = Git_dir.resolve root (given_git_dir options) in
-      Schema.prepare_root { root; git_dir = Some dir };
-      context options db dir)
+  closing db (fun () -> on_database options db)
+
+(** Looks at existing state as it is. *)
+let view options db = context options db (git_dir options)
 
 (** Opens existing state without changing anything. *)
 let open_read options =
   let db = Db.open_read (database options) in
-  closing db (fun () -> context options db (git_dir options))
+  closing db (fun () -> view options db)
 
 let close (context : Tools.context) = Option.iter Db.close context.db

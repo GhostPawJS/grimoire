@@ -76,6 +76,7 @@ let raise_ code message =
     message
 
 let other message = throw_new generic message
+let malformed_uri () = throw_new [%mel.raw "URIError"] "URI malformed"
 
 (** Raises a caught error again as the very same JavaScript value.
 

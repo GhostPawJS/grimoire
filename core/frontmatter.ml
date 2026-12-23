@@ -106,7 +106,7 @@ let is_word_character code =
 (* What follows the key and its colon in a trimmed line. *)
 let value_of line =
   let size = Text.length line in
-  let breaks = [ "\r"; "\u{2028}"; "\u{2029}" ] in
+  let breaks = "\r" :: Text.unicode_breaks in
   let after at =
     if at < size && Text.code line at = 58 then
       let value = Text.trim_start (Text.from line (at + 1)) in

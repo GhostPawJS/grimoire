@@ -24,8 +24,8 @@ let make ?(entities = []) ?(next = []) ?(warnings = []) summary body = { summary
 let success ?entities ?next ?warnings summary fields =
   make ?entities ?next ?warnings summary (Success (Json.record fields))
 
-let failure ?next ?warnings ?recovery ?details ~kind ~code summary message =
-  make ?next ?warnings summary (Failure { kind; code; message; recovery; details })
+let failure ?entities ?next ?warnings ?recovery ?details ~kind ~code summary message =
+  make ?entities ?next ?warnings summary (Failure { kind; code; message; recovery; details })
 
 let is_ok result = match result.body with Success _ | No_op _ -> true | Failure _ -> false
 
@@ -125,10 +125,10 @@ let manage_next ?(path = "") action =
 (* {1 Failures} *)
 
 (** Translates any raised error into a failure that says how to recover. *)
-let of_exn ?summary ?next error =
+let of_exn ?summary ?next ?entities error =
   let message = Fault.message error in
   let fail kind code recovery ?(hints = []) fallback =
-    failure ~kind ~code ~recovery
+    failure ~kind ~code ~recovery ?entities
       ~next:(Option.value next ~default:hints)
       (Option.value summary ~default:fallback)
       message

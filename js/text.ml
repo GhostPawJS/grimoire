@@ -73,3 +73,6 @@ let measure = length
 
 (** UTF-16 code units. *)
 let units text = Array.init (length text) (code text)
+
+(** The two characters besides carriage return and newline that end a line for JavaScript. *)
+let unicode_breaks = [ [%mel.raw {|"\u2028"|}]; [%mel.raw {|"\u2029"|}] ]

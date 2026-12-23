@@ -30,20 +30,19 @@ let build ?chapters (context : Git.context) =
     places
   |> sort by_rank
 
-(** The overview as a prompt shows it. *)
-let print entries =
-  match entries with
+(** The overview as a prompt shows it, from the path, tier and description of each spell. *)
+let print = function
   | [] -> "## Grimoire\n\nYou have 0 spells.\n"
-  | _ ->
-      let count = List.length entries in
-      let line entry =
-        "- " ^ entry.place.path ^ " [" ^ Tier.name (Tier.of_rank entry.rank) ^ "]: " ^ entry.description
-      in
+  | spells ->
+      let count = List.length spells in
+      let line (path, tier, description) = "- " ^ path ^ " [" ^ tier ^ "]: " ^ description in
       "## Grimoire\n\nYou have " ^ string_of_int count ^ " spell"
       ^ (if count = 1 then "" else "s")
-      ^ " \u{2014} earned procedures from real experience.\n\n"
-      ^ Text.concat "\n" (List.map line entries)
+      ^ {js| — earned procedures from real experience.|js} ^ "\n\n"
+      ^ Text.concat "\n" (List.map line spells)
       ^ "\n"
+
+let summary entry = (entry.place.path, Tier.name (Tier.of_rank entry.rank), entry.description)
 
 (* {1 Searching} *)
 

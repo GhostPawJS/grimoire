@@ -3,14 +3,12 @@
 		"target": "ES2024",
 		"module": "Preserve",
 		"moduleResolution": "Bundler",
-		"lib": ["ES2024", "DOM", "DOM.Iterable"],
+		"lib": ["ES2024"],
 		"outDir": "dist",
-		"rootDir": "src",
+		"rootDir": ".",
 		"noEmit": true,
 		"allowImportingTsExtensions": true,
 		"strict": true,
-		"declaration": true,
-		"declarationMap": true,
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"resolveJsonModule": true,
@@ -20,10 +18,8 @@
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"noFallthroughCasesInSwitch": true,
-		"exactOptionalPropertyTypes": true,
-		"jsx": "react-jsx",
-		"jsxImportSource": "preact"
+		"exactOptionalPropertyTypes": true
 	},
-	"include": ["src"],
+	"include": ["types", "test"],
 	"exclude": ["node_modules", "dist"]
 }

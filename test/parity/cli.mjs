@@ -18,7 +18,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chapters, contentOf, names, words } from './content.mjs';
 import { randomness } from './random.mjs';
-import { differences, state } from './state.mjs';
+import { countable, differences, state } from './state.mjs';
 
 const [candidate, reference] = process.argv.slice(2, 4).map((path) => resolve(path));
 const [seed = '1', commands = '30'] = process.argv.slice(4);
@@ -58,13 +58,10 @@ function run(file, name, args, input, env) {
 }
 // Only paths and the build variant may differ.
 const scrub = (text, name) =>
-	text
+	countable(text)
 		.replaceAll(join(root, name), '<cwd>')
 		.replace(/\((npm|binary, [a-z0-9-]+|library)\)/g, '(<variant>)')
-		.replace(/"variant":"\w+"/g, '<variant>')
-		// Chapters named like members of Object.prototype broke the count of 0.7.4.
-		.replace(/"function Object\(\) \{ \[native code\] \}(1*)"/g, (_, ones) => String(ones.length))
-		.replace(/\\"function Object\(\) \{ \[native code\] \}(1*)\\"/g, (_, ones) => String(ones.length));
+		.replace(/"variant":"\w+"/g, '<variant>');
 
 const path = () =>
 	random() < 0.9

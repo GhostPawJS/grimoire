@@ -79,3 +79,9 @@ export function differences(left, right, scrub = (text) => text) {
 		return [`${part}[${at}] of ${a.length}/${b.length}\n  new: ${a[at]?.slice(0, 600)}\n  old: ${b[at]?.slice(0, 600)}`];
 	});
 }
+
+/** Undoes a bug of 0.7.4: chapters named like members of Object.prototype broke its counts. */
+export const countable = (text) =>
+	text.replace(/(\\?)"function Object\(\) \{ \[native code\] \}(1*)\1"/g, (_, _quote, ones) =>
+		String(ones.length),
+	);

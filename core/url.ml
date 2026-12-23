@@ -1,6 +1,6 @@
 (** The parts of URLs that sources and registries need. *)
 
-let malformed () = Fault.other "URI malformed"
+let malformed () = Fault.malformed_uri ()
 
 let is_plain byte =
   (byte >= 48 && byte <= 57)
@@ -45,7 +45,7 @@ let decode text =
       in
       let decoded = Blob.text bytes in
       (* What is no UTF-8 does not survive the way back. *)
-      if Blob.length (Blob.of_text decoded) <> Blob.length bytes || Text.contains decoded "\u{FFFD}" then malformed ();
+      if Blob.length (Blob.of_text decoded) <> Blob.length bytes || Text.contains decoded {js|�|js} then malformed ();
       decoded
 
 (** The decoded parts of the path of a URL that starts with [origin]. *)

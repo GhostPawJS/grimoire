@@ -22,6 +22,7 @@ let raise_ code message =
   raise (Grimoire (code, message))
 
 let other message = raise (Other message)
+let malformed_uri () = other "URI malformed"
 let rethrow = raise
 
 let () =

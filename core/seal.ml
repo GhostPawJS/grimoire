@@ -54,11 +54,21 @@ let changes (context : Git.context) ?path () =
         else Some (spell, (status, file))
     | _ -> None
   in
+  Option.iter (fun path -> ignore (Safe_path.spell context.root path)) path;
   if not (Git.is_available ()) then []
   else
     match Git.work context (Git_dir.of_context context) ("status" :: "--porcelain" :: "-uall" :: own_files) with
     | exception _ -> []
     | out -> group (List.filter_map (fun line -> if Text.length line > 3 then read line else None) (Text.split (Text.trim_end out) "\n"))
+
+(** What Git shows as changed in a spell; nothing if it fails. *)
+let diff (context : Git.context) path =
+  ignore (Safe_path.spell context.root path);
+  if not (Git.is_available ()) then ""
+  else
+    match Git.work context (Git_dir.of_context context) [ "diff"; "--"; path ^ "/" ] with
+    | out -> Text.trim out
+    | exception _ -> ""
 
 (** The spells with something to commit. *)
 let pending context =

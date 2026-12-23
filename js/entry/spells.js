@@ -1,0 +1,15 @@
+export {
+	deleteSpell,
+	getContent,
+	getSpell,
+	inscribe,
+	listChapters,
+	listSpells,
+	moveSpell,
+	renderContent,
+	repair,
+	repairAll,
+	shelve,
+	unshelve,
+	updateSpell,
+} from '#melange/spells_api.js';

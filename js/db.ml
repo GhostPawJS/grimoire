@@ -35,11 +35,21 @@ let of_text_opt = function Some value -> of_text value | None -> no_value
 let of_real_opt = function Some value -> of_real value | None -> no_value
 let col _index name : col = name
 
-external int : row -> col -> int = "" [@@mel.get_index]
-external real : row -> col -> float = "" [@@mel.get_index]
+type number
+
+external number : row -> col -> number = "" [@@mel.get_index]
+external number_opt : row -> col -> number option = "" [@@mel.get_index] [@@mel.return nullable]
+
+(* A caller's connection may read integers as [bigint]. *)
+external int_of : number -> int = "Number"
+external real_of : number -> float = "Number"
+
+let int row col = int_of (number row col)
+let real row col = real_of (number row col)
+let int_opt row col = Option.map int_of (number_opt row col)
+let real_opt row col = Option.map real_of (number_opt row col)
+
 external text : row -> col -> string = "" [@@mel.get_index]
-external int_opt : row -> col -> int option = "" [@@mel.get_index] [@@mel.return nullable]
-external real_opt : row -> col -> float option = "" [@@mel.get_index] [@@mel.return nullable]
 external text_opt : row -> col -> string option = "" [@@mel.get_index] [@@mel.return nullable]
 
 (* {1 Statements} *)

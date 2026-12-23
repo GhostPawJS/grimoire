@@ -352,4 +352,4 @@ let search ?(sources = [ Agentskillhub; Github ]) ?(limit = 10) ?(warn = ignore)
     in
     let* from_github = if List.mem Github sources then search_github query warn else Done [] in
     let* () = locate (List.filter_map (fun (result, is_lost) -> if is_lost then Some result else None) from_hub) warn in
-    Done (List.filteri (fun index _ -> index < limit) (unique (List.map fst from_hub @ from_github)))
+    Done (Slice.first limit (unique (List.map fst from_hub @ from_github)))

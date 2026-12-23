@@ -246,7 +246,7 @@ let review_provenance db input =
 let review_index context input =
   let entries = Spell_index.build context.repository in
   let shown = limited input entries and count = List.length entries in
-  let formatted = ("formatted", Json.text (Spell_index.print entries)) in
+  let formatted = ("formatted", Json.text (Spell_index.print (List.map Spell_index.summary entries))) in
   let unsealed =
     List.filter_map
       (fun (entry : Spell_index.entry) -> if entry.rank = 0 then Some entry.place.path else None)
@@ -608,7 +608,7 @@ let hone_spell =
             [
               {
                 code = "degraded_no_db";
-                text = "note_ids provided but no database available \u{2014} notes were not distilled.";
+                text = {js|note_ids provided but no database available — notes were not distilled.|js};
               };
             ] )
       | _, Some db ->
@@ -687,6 +687,7 @@ let manage_spell =
     let before = describe path in
     let answer summary ?(subject = path) ?entities ?next data =
       let known = match describe subject with None -> before | known -> known in
+      if subject <> "" then ignore (Safe_path.spell repository.root subject);
       let commit = latest_short (history context ~path:subject) in
       success summary ?entities ?next
         (Codec.merge (Option.value known ~default:[]) (data @ [ ("commit", Json.text commit) ]))
@@ -732,7 +733,7 @@ let manage_spell =
         let fixed = List.filter (fun (_, fixes) -> fixes <> []) results in
         let spell (path, _) = Json.record (Option.value (describe path) ~default:[ ("path", Json.text path) ]) in
         answer
-          (if fixed = [] then "All spells are healthy \u{2014} no repairs needed."
+          (if fixed = [] then {js|All spells are healthy — no repairs needed.|js}
            else "Repaired " ^ string_of_int (List.length fixed) ^ " spell(s).")
           (act [ ("results", Json.list Codec.repair results); ("spells", Json.list spell results) ])
           ~entities:(List.map (fun (path, _) -> spell_ref path) fixed)
@@ -882,14 +883,14 @@ let manage_draft =
       S.object_
         [
           ("action", S.enum [ "submit"; "approve"; "dismiss" ] "Draft action to perform: submit, approve, or dismiss.");
-          ("title", S.string "Draft title \u{2014} required for submit.");
+          ("title", S.string {js|Draft title — required for submit.|js});
           ("rationale", S.string "Required submission rationale.");
           ( "noteIds",
             S.array (S.integer "Note ID")
-              ~description:"Note IDs backing this draft \u{2014} required for submit." );
+              ~description:{js|Note IDs backing this draft — required for submit.|js} );
           ("note_ids", S.array (S.integer "Note ID") ~description:"Alias of noteIds");
-          ("chapter", S.string "Chapter for the potential spell \u{2014} required for submit.");
-          ("draftId", S.integer "Draft ID \u{2014} required for approve and dismiss.");
+          ("chapter", S.string {js|Chapter for the potential spell — required for submit.|js});
+          ("draftId", S.integer {js|Draft ID — required for approve and dismiss.|js});
         ]
         ~required:[ "action" ] ~description:"Manage draft spells: submit, approve, or dismiss.";
     run = At_once run;
@@ -1083,8 +1084,8 @@ let scout_skills =
           ("action", S.enum [ "adopt"; "search"; "check_updates"; "apply_update" ] "Scout action.");
           ("source", S.string "Required adopt source.");
           ("chapter", S.segment "Adoption chapter.");
-          ("query", S.string "Search query \u{2014} required for search.");
-          ("path", S.string "Spell path \u{2014} required for apply_update.");
+          ("query", S.string {js|Search query — required for search.|js});
+          ("path", S.string {js|Spell path — required for apply_update.|js});
         ]
         ~required:[ "action" ] ~description:"Scout, search, adopt, and update spells from external sources.";
     run = With_network run;
@@ -1109,44 +1110,49 @@ let all =
 
 let find name = List.find_opt (fun tool -> tool.name = name) all
 
-let writes_spells tool input =
-  match tool.name with
+let writes_spells name input =
+  match name with
   | "inscribe_spell" | "update_spell" | "hone_spell" | "manage_spell" -> true
   | "scout_skills" -> List.mem (to_text input "action") [ "adopt"; "apply_update" ]
   | _ -> false
 
-(* Adds the commit that a write made or, if it made none, the one to go back to. *)
-let add_hash context before (result : Tool.t) =
-  let add data =
-    let fields = Json.fields data in
-    let hash =
-      match latest_hash (history context) with
-      | Some latest when Some latest <> before -> [ ("commitHash", Json.text latest) ]
-      | _ ->
-          let is_text name = Json.is_text (get data name) in
-          let path =
-            Option.map (to_text data) (List.find_opt is_text [ "to"; "restoredPath"; "path"; "shelvedPath" ])
-          in
-          Codec.optional "rollbackHash" Json.text (latest_hash (history context ?path))
-    in
-    Json.record (Codec.merge fields hash)
+(** The data of a write with the commit it made or, if it made none, the one to go back to. *)
+let add_hash context before data =
+  let fields = Json.fields data in
+  let hash =
+    match latest_hash (history context) with
+    | Some latest when Some latest <> before -> [ ("commitHash", Json.text latest) ]
+    | _ ->
+        let is_text name = Json.is_text (get data name) in
+        let path =
+          Option.map (to_text data) (List.find_opt is_text [ "to"; "restoredPath"; "path"; "shelvedPath" ])
+        in
+        Codec.optional "rollbackHash" Json.text (latest_hash (history context ?path))
   in
-  match result.body with
-  | Success data -> { result with body = Success (add data) }
-  | No_op data -> { result with body = No_op (add data) }
-  | Failure _ -> result
+  Json.record (Codec.merge fields hash)
 
-(** The result of a call, at once unless the tool needs the network. Every error becomes a failure. *)
+(** The result of a call with a valid input, at once unless the tool needs the network. Every error
+    becomes a failure. *)
+let run tool context input =
+  let finish =
+    if writes_spells tool.name input then (
+      let before = latest_hash (history context) in
+      fun (result : Tool.t) ->
+        match result.body with
+        | Success data -> { result with body = Success (add_hash context before data) }
+        | No_op data -> { result with body = No_op (add_hash context before data) }
+        | Failure _ -> result)
+    else Fun.id
+  in
+  let start () =
+    match tool.run with
+    | At_once run -> Done (run context input)
+    | With_network run -> run context input
+  in
+  map (catch start (fun error -> Done (of_exn error))) finish
+
+let check tool input = invalid_input tool.schema input
+
+(** Checks the input, then runs the tool. *)
 let start tool context input =
-  match invalid_input tool.schema input with
-  | Some failure -> Done failure
-  | None ->
-      let finish =
-        if writes_spells tool input then add_hash context (latest_hash (history context)) else Fun.id
-      in
-      let run () =
-        match tool.run with
-        | At_once run -> Done (run context input)
-        | With_network run -> run context input
-      in
-      map (catch run (fun error -> Done (of_exn error))) finish
+  match check tool input with Some failure -> Done failure | None -> run tool context input

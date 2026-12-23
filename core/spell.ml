@@ -96,7 +96,7 @@ let read_parsed root path =
   match Skill_md.parse (content root path) with
   | Ok parsed -> parsed
   | Error error ->
-      Fault.raise_ Not_found ("Failed to parse SKILL.md for spell: " ^ path ^ " \u{2014} " ^ error)
+      Fault.raise_ Not_found ("Failed to parse SKILL.md for spell: " ^ path ^ {js| — |js} ^ error)
 
 let ranks (context : Git.context) = if Git.is_available () then History.ranks (Git_dir.of_context context) else History.no_ranks
 
