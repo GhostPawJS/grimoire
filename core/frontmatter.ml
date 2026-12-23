@@ -44,12 +44,12 @@ let block_text mode lines =
 
 (* The lines that belong to a value because they are indented deeper than its key. *)
 let rec split_block indent taken = function
-  | line :: rest when Text.is_blank line || Text.indentation line > indent -> split_block indent (line :: taken) rest
+  | line :: rest when Text.indentation line > indent || Text.is_blank line -> split_block indent (line :: taken) rest
   | rest -> (List.rev taken, rest)
 
 (* The same for a plain value, which goes on in deeper lines up to a blank one. *)
 let rec continue indent taken = function
-  | line :: rest when (not (Text.is_blank line)) && Text.indentation line > indent ->
+  | line :: rest when Text.indentation line > indent && not (Text.is_blank line) ->
       continue indent (Text.trim line :: taken) rest
   | rest -> ((match taken with [ value ] -> value | _ -> Text.concat " " (List.rev taken)), rest)
 
@@ -64,33 +64,35 @@ let rec read fields map = function
   | line :: rest -> (
       match Text.index line ":" with
       | None -> read fields map rest
-      | Some _ when is_comment line -> read fields map rest
       | Some colon ->
-          let key = strip_quotes (Text.trim (Text.sub line 0 colon)) in
-          let raw = Text.trim (Text.from line (colon + 1)) in
-          let indent = Text.indentation line in
-          let map = if indent = 0 then None else map in
-          if raw = "" && indent = 0 then (
-            let map = Tbl.create () in
-            Tbl.set fields key (Map map);
-            read fields (Some map) rest)
+          let key = Text.trim (Text.sub line 0 colon) in
+          if Text.starts_with key "#" then read fields map rest
           else
-            let value, rest =
-              if is_block raw then
-                let lines, rest = split_block indent [] rest in
-                (Json.text (block_text raw lines), rest)
-              else
-                let text, rest = continue indent [ raw ] rest in
-                ( (match text with
-                  | "true" when indent = 0 -> Json.boolean true
-                  | "false" when indent = 0 -> Json.boolean false
-                  | _ -> Json.text (strip_quotes text)),
-                  rest )
-            in
-            (match map with
-            | Some map -> Tbl.set map key (Json.text (Json.display value))
-            | None -> Tbl.set fields key (Scalar value));
-            read fields map rest)
+            let key = strip_quotes key in
+            let raw = Text.trim (Text.from line (colon + 1)) in
+            let indent = Text.indentation line in
+            let map = if indent = 0 then None else map in
+            if raw = "" && indent = 0 then (
+              let map = Tbl.create () in
+              Tbl.set fields key (Map map);
+              read fields (Some map) rest)
+            else
+              let value, rest =
+                if is_block raw then
+                  let lines, rest = split_block indent [] rest in
+                  (Json.text (block_text raw lines), rest)
+                else
+                  let text, rest = continue indent [ raw ] rest in
+                  ( (match text with
+                    | "true" when indent = 0 -> Json.boolean true
+                    | "false" when indent = 0 -> Json.boolean false
+                    | _ -> Json.text (strip_quotes text)),
+                    rest )
+              in
+              (match map with
+              | Some map -> Tbl.set map key (Json.text (Json.display value))
+              | None -> Tbl.set fields key (Scalar value));
+              read fields map rest)
 
 (** The fields of a block in their order: texts, booleans and maps of texts. *)
 let parse block =

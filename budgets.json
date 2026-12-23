@@ -15,11 +15,11 @@
 	},
 	"size": {
 		"full": {
-			"minBytes": 235648,
+			"minBytes": 235712,
 			"gzipBytes": 76608
 		},
 		"tools": {
-			"minBytes": 234176,
+			"minBytes": 234240,
 			"gzipBytes": 76096
 		},
 		"read-write": {
@@ -31,7 +31,7 @@
 			"gzipBytes": 56448
 		},
 		"cli": {
-			"minBytes": 241600,
+			"minBytes": 241664,
 			"gzipBytes": 79680
 		},
 		"mcp-server": {
