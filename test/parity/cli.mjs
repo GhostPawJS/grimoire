@@ -66,7 +66,19 @@ const scrub = (text, name) =>
 const path = () =>
 	random() < 0.9
 		? `${pick(chapters)}/${pick(names)}`
-		: pick(['nope', 'ops/', '/alpha', 'a/b/c', '../x/y', 'ops/Alpha', '.shelved/ops', 'ops/alpha/', '', 'öps/x', '.grimoire-git/objects']);
+		: pick([
+				'nope',
+				'ops/',
+				'/alpha',
+				'a/b/c',
+				'../x/y',
+				'ops/Alpha',
+				'.shelved/ops',
+				'ops/alpha/',
+				'',
+				'öps/x',
+				'.grimoire-git/objects',
+			]);
 const output = () => pick([[], [], ['--json'], ['--compact'], ['-q'], ['--json', '--compact']]);
 const steps = [
 	() => {
@@ -101,7 +113,13 @@ const steps = [
 		path(),
 		...maybe(0.6, '--replace', pick(words), '--with', content.phrase(2)),
 		...maybe(0.3, '--replace', 'description', '--with', 'description'),
-		...maybe(0.5, '--append-section', pick(['Notes', 'Workflow', '', 'a\nb']), '--body', content.body(3)),
+		...maybe(
+			0.5,
+			'--append-section',
+			pick(['Notes', 'Workflow', '', 'a\nb']),
+			'--body',
+			content.body(3),
+		),
 	],
 	() => [
 		'spell',
@@ -113,23 +131,50 @@ const steps = [
 		...maybe(0.1, '--note_ids', '2', '--note-ids', '3'),
 	],
 	() => ['spell', 'hone', '--all'],
-	() => ['spell', pick(['shelve', 'unshelve', 'delete', 'repair']), path(), ...maybe(0.3, '--force')],
+	() => [
+		'spell',
+		pick(['shelve', 'unshelve', 'delete', 'repair']),
+		path(),
+		...maybe(0.3, '--force'),
+	],
 	() => ['spell', 'move', path(), path(), ...maybe(0.3, '--force')],
 	() => ['spell', 'repair-all'],
-	() => ['spell', 'rollback', path(), pick(['HEAD', 'HEAD~1', 'HEAD~2', 'deadbeef', '-x', '', 'HEAD~3', 'main'])],
+	() => [
+		'spell',
+		'rollback',
+		path(),
+		pick(['HEAD', 'HEAD~1', 'HEAD~2', 'deadbeef', '-x', '', 'HEAD~3', 'main']),
+	],
 	() => ['inspect', path(), ...maybe(0.2, '--strict')],
 	() => ['inspect', path(), ...maybe(0.2, '--strict')],
 	() => ['search', content.phrase(2), ...maybe(0.2, '--chapters', pick(chapters))],
 	() => ['search', pick(['deplyo', 'chekcsum', '***', 'reviews', 'x', 'constructor'])],
 	() => [
 		'review',
-		pick(['check', 'chapters', 'health', 'resonance', 'notes', 'drafts', 'validation', 'provenance', 'index']),
+		pick([
+			'check',
+			'chapters',
+			'health',
+			'resonance',
+			'notes',
+			'drafts',
+			'validation',
+			'provenance',
+			'index',
+		]),
 		...maybe(0.2, '--limit', pick(['0', '1', '2', '-1'])),
 		...maybe(0.2, '--now', pick(['2027-01-01', '1790000000000', 'bad', '-5'])),
 		...maybe(0.1, '--strict'),
 		...maybe(0.2, '--format', 'prompt'),
 	],
-	() => ['note', 'drop', content.phrase(), '--source', pick(['practice', 'failure', ' ']), ...maybe(0.6, '--domain', pick([...chapters, 'none']))],
+	() => [
+		'note',
+		'drop',
+		content.phrase(),
+		'--source',
+		pick(['practice', 'failure', ' ']),
+		...maybe(0.6, '--domain', pick([...chapters, 'none'])),
+	],
 	() => ['note', 'drop', content.phrase(), '--source', pick(['practice', 'failure'])],
 	() => [
 		'draft',
@@ -142,8 +187,18 @@ const steps = [
 		pick(['ops', 'new', 'Bad One', '']),
 	],
 	() => ['draft', pick(['approve', 'dismiss']), String(1 + below(5))],
-	() => ['catalogue', 'run', ...maybe(0.4, '--now', pick(['2026-06-01', '2027-03-01', '1780100000000', '2020-01-01']))],
-	() => ['scout', 'adopt', pick(['./skills', './skills/one', './missing', './skills/bad', './empty']), ...maybe(0.5, '--chapter', pick(chapters)), ...maybe(0.2, '--strict')],
+	() => [
+		'catalogue',
+		'run',
+		...maybe(0.4, '--now', pick(['2026-06-01', '2027-03-01', '1780100000000', '2020-01-01'])),
+	],
+	() => [
+		'scout',
+		'adopt',
+		pick(['./skills', './skills/one', './missing', './skills/bad', './empty']),
+		...maybe(0.5, '--chapter', pick(chapters)),
+		...maybe(0.2, '--strict'),
+	],
 	() => ['scout', 'check-updates'],
 	() => ['scout', 'apply-update', path()],
 	() => ['check', ...maybe(0.2, '--now', '2027-01-01')],
@@ -153,8 +208,26 @@ const steps = [
 const meddle = () => {
 	const at = join(`${pick(chapters)}/${pick(names)}`);
 	const text = content.spell();
-	const file = pick(['SKILL.md', 'SKILL.md', 'references/a.md', 'scripts/run.sh', 'assets/ä ö.txt', 'notes.txt', 'references/deep/x.md']);
-	const change = pick(['write', 'write', 'write', 'remove', 'remove file', 'link', 'mode', 'folder', 'plain']);
+	const file = pick([
+		'SKILL.md',
+		'SKILL.md',
+		'references/a.md',
+		'scripts/run.sh',
+		'assets/ä ö.txt',
+		'notes.txt',
+		'references/deep/x.md',
+	]);
+	const change = pick([
+		'write',
+		'write',
+		'write',
+		'remove',
+		'remove file',
+		'link',
+		'mode',
+		'folder',
+		'plain',
+	]);
 	const plain = content.plain(at.split('/')[1]);
 	for (const name of ['a', 'b']) {
 		const base = join(root, name, '.ghostpaw/grimoire');
@@ -163,7 +236,7 @@ const meddle = () => {
 		if (change === 'remove') rmSync(join(base, at), { recursive: true, force: true });
 		else if (change === 'remove file') rmSync(target, { recursive: true, force: true });
 		else {
-			if (!existsSync(join(base, at)) && change === "mode") continue;
+			if (!existsSync(join(base, at)) && change === 'mode') continue;
 			mkdirSync(join(target, '..'), { recursive: true });
 			if (change === 'mode') {
 				if (existsSync(target)) chmodSync(target, 0o755);
@@ -219,8 +292,12 @@ function compareStates(title) {
 		state(join(root, name, '.ghostpaw/grimoire'), join(root, name, '.ghostpaw/grimoire.db')),
 	);
 	const found = differences(
-		Object.fromEntries(Object.entries(a).map(([part, lines]) => [part, lines.map((line) => scrub(line, 'a'))])),
-		Object.fromEntries(Object.entries(b).map(([part, lines]) => [part, lines.map((line) => scrub(line, 'b'))])),
+		Object.fromEntries(
+			Object.entries(a).map(([part, lines]) => [part, lines.map((line) => scrub(line, 'a'))]),
+		),
+		Object.fromEntries(
+			Object.entries(b).map(([part, lines]) => [part, lines.map((line) => scrub(line, 'b'))]),
+		),
 	).join('\n');
 	if (found !== known && found) {
 		failures++;
@@ -239,7 +316,10 @@ const file = (at, text) => {
 file('SKILL.md', '---\nname: from-file\ndescription: From a file\n---\nBody\n');
 file('skills/one/SKILL.md', '---\nname: one\ndescription: First skill\n---\n# One\n');
 file('skills/one/scripts/run.sh', 'echo one\n');
-file('skills/two/SKILL.md', '---\nname: two\ndescription: Second skill\nlicense: MIT\n---\n# Two\n');
+file(
+	'skills/two/SKILL.md',
+	'---\nname: two\ndescription: Second skill\nlicense: MIT\n---\n# Two\n',
+);
 file('skills/bad/SKILL.md', '# No frontmatter\n');
 file('skills/odd/SKILL.md', '---\nname: Odd Name\ndescription: Odd\nextra: 1\n---\n# Odd\n');
 file('skills/nested/deep/three/SKILL.md', '---\nname: three\ndescription: Deep\n---\n# Three\n');
@@ -262,5 +342,7 @@ if (commands === 'fixed') {
 }
 if (process.env.KEEP) console.log(root);
 else rmSync(root, { recursive: true });
-console.log(`seed ${seed}: ${total} commands, ${failures} differences, exit codes ${JSON.stringify(statuses)}`);
+console.log(
+	`seed ${seed}: ${total} commands, ${failures} differences, exit codes ${JSON.stringify(statuses)}`,
+);
 process.exitCode = failures ? 1 : 0;

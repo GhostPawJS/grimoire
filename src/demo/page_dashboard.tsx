@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'preact/hooks';
-import { pendingDrafts } from '../drafts/pending_drafts.ts';
-import { allResonance } from '../events/all_resonance.ts';
-import { mapEventRow } from '../events/map_event_row.ts';
-import type { SpellEventRow } from '../events/types.ts';
-import { readCatalogue } from '../health/read_catalogue.ts';
-import { pendingNoteCount } from '../notes/pending_note_count.ts';
 import { useGrimoire } from './context.ts';
+import {
+	allResonance,
+	mapEventRow,
+	pendingDrafts,
+	pendingNoteCount,
+	readCatalogue,
+	type SpellEventRow,
+} from './grimoire.ts';
 import { navigate } from './router.ts';
 import { Panel } from './ui/panel.tsx';
 

@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { resonance } from '../events/resonance.ts';
-import { tier } from '../git/tier.ts';
-import { countBodyLines } from '../spec/count_body_lines.ts';
-import { parseSkillMd } from '../spec/parse_skill_md.ts';
 import { useGrimoire } from './context.ts';
+import { countBodyLines, parseSkillMd, resonance, tier } from './grimoire.ts';
 import { navigate } from './router.ts';
 import { EmptyState, Panel, SpellCard } from './ui/index.ts';
 

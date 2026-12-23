@@ -1,14 +1,16 @@
-import type { GrimoireDb } from '../database.ts';
-import { submitDraft } from '../drafts/submit_draft.ts';
-import { logEvent } from '../events/log_event.ts';
-import { initGrimoireTables } from '../init_grimoire_tables.ts';
-import { dropNote } from '../notes/drop_note.ts';
-import { recordProvenance } from '../provenance/record_provenance.ts';
-import type { RegistrySource } from '../registry/types.ts';
-import { upsertIndexEntry } from '../registry/upsert_index_entry.ts';
 import { openBrowserGrimoireDb } from './browser_grimoire_db.ts';
 import registrySnapshot from './demo_registry_snapshot.json' with { type: 'json' };
 import seedSpells from './demo_seed_spell_content.json' with { type: 'json' };
+import {
+	dropNote,
+	type GrimoireDb,
+	initGrimoireTables,
+	logEvent,
+	type RegistrySource,
+	recordProvenance,
+	submitDraft,
+	upsertIndexEntry,
+} from './grimoire.ts';
 import { VirtualSpellStore } from './virtual_spell_store.ts';
 
 export type DemoSeedMode = 'blank' | 'seeded';

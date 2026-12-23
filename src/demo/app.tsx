@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
-import type { GrimoireDb } from '../database.ts';
 import { GrimoireContext } from './context.ts';
 import { createDemoSession } from './demo_session.ts';
+import type { GrimoireDb } from './grimoire.ts';
 import { PageRouter } from './page_router.tsx';
 import { ToastStack, useToastState } from './result_toast.tsx';
 import { readRoute } from './router.ts';

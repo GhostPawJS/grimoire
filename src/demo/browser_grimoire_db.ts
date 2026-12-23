@@ -1,4 +1,4 @@
-import type { GrimoireDb, GrimoireRunResult, GrimoireStatement } from '../database.ts';
+import type { GrimoireDb, GrimoireRunResult, GrimoireStatement } from './grimoire.ts';
 import { loadSqlJs, type SqlJsDatabase } from './load_sqljs.ts';
 
 function normalizeParam(value: unknown): unknown {

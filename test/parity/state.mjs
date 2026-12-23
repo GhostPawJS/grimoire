@@ -47,7 +47,10 @@ function rows(path) {
 		const definitions = db.prepare('SELECT type, name, sql FROM sqlite_master ORDER BY name').all();
 		const all = definitions.map((row) => JSON.stringify(row));
 		for (const { name } of tables) {
-			const columns = db.prepare(`PRAGMA table_info(${name})`).all().map((column) => column.name);
+			const columns = db
+				.prepare(`PRAGMA table_info(${name})`)
+				.all()
+				.map((column) => column.name);
 			const types = columns.map((column) => `typeof(${column}) AS type_${column}`).join(', ');
 			for (const row of db.prepare(`SELECT *, ${types} FROM ${name} ORDER BY rowid`).all())
 				all.push(`${name} ${JSON.stringify(row)}`);
@@ -76,7 +79,9 @@ export function differences(left, right, scrub = (text) => text) {
 			0,
 			a.findIndex((line, index) => line !== b[index]),
 		);
-		return [`${part}[${at}] of ${a.length}/${b.length}\n  new: ${a[at]?.slice(0, 600)}\n  old: ${b[at]?.slice(0, 600)}`];
+		return [
+			`${part}[${at}] of ${a.length}/${b.length}\n  new: ${a[at]?.slice(0, 600)}\n  old: ${b[at]?.slice(0, 600)}`,
+		];
 	});
 }
 

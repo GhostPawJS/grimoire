@@ -1,4 +1,4 @@
-import type { Tier } from '../../git/types.ts';
+import type { Tier } from '../grimoire.ts';
 
 const TIER_LABEL: Record<Tier, string> = {
 	Uncheckpointed: 'UC',

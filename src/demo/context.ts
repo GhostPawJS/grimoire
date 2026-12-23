@@ -1,6 +1,6 @@
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
-import type { GrimoireDb } from '../database.ts';
+import type { GrimoireDb } from './grimoire.ts';
 import type { VirtualSpellStore } from './virtual_spell_store.ts';
 
 export interface GrimoireDemoContext {

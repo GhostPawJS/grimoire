@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
-import { dropNote } from '../notes/drop_note.ts';
-import { noteCounts } from '../notes/note_counts.ts';
-import { pendingNotes } from '../notes/pending_notes.ts';
 import { useGrimoire } from './context.ts';
+import { dropNote, noteCounts, pendingNotes } from './grimoire.ts';
 import { navigate } from './router.ts';
 import { Panel } from './ui/index.ts';
 

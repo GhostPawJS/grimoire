@@ -1,4 +1,4 @@
-import type { DiscoveredSpell } from '../spells/discover_spells.ts';
+import type { DiscoveredSpell } from './grimoire.ts';
 
 /**
  * In-memory spell filesystem: keys are `chapter/spell-name` (SKILL.md body as value).

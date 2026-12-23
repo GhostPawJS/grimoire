@@ -1,15 +1,15 @@
 // The public surface of @ghostpaw/grimoire. All behaviour comes from the OCaml core.
 
-export * as catalogue from './catalogue.js';
+export { initGrimoireTables, resolveNow, withTransaction } from '#melange/database_api.js';
 export { _DEFAULTS as DEFAULTS } from '#melange/defaults_api.js';
+export { init } from '#melange/spells_api.js';
+export * as catalogue from './catalogue.js';
 export * as drafts from './drafts.js';
 export * from './errors.js';
 export * as events from './events.js';
 export * as git from './git.js';
 export * as health from './health.js';
 export * as indexing from './indexing.js';
-export { init } from '#melange/spells_api.js';
-export { initGrimoireTables, resolveNow, withTransaction } from '#melange/database_api.js';
 export * as network from './network.js';
 export * as notes from './notes.js';
 export * as provenance from './provenance.js';

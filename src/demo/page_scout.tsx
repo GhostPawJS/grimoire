@@ -1,9 +1,4 @@
 import { useMemo, useState } from 'preact/hooks';
-import { GrimoireValidationError } from '../errors.ts';
-import { logEvent } from '../events/log_event.ts';
-import { searchIndex } from '../registry/search_index.ts';
-import type { RegistryEntry, SearchResult } from '../registry/types.ts';
-import { parseSkillMd } from '../spec/parse_skill_md.ts';
 import { useGrimoire } from './context.ts';
 import { demoInscribe } from './demo_operations.ts';
 import {
@@ -12,6 +7,14 @@ import {
 	getGitHubRateLimit,
 	searchGitHubLive,
 } from './demo_search.ts';
+import {
+	GrimoireValidationError,
+	logEvent,
+	parseSkillMd,
+	type RegistryEntry,
+	type SearchResult,
+	searchIndex,
+} from './grimoire.ts';
 import { navigate } from './router.ts';
 import { Panel, SourceBadge } from './ui/index.ts';
 

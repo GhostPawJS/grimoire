@@ -1,27 +1,35 @@
-import { clusterOrphans } from '../catalogue/cluster_orphans.ts';
-import { computeChapterBalance } from '../catalogue/compute_chapter_balance.ts';
-import { computeSealVelocity } from '../catalogue/compute_seal_velocity.ts';
-import { computeSpellHealth } from '../catalogue/compute_spell_health.ts';
-import { computeStaleness } from '../catalogue/compute_staleness.ts';
-import { routeNotes } from '../catalogue/route_notes.ts';
-import type { CatalogueOptions } from '../catalogue/types.ts';
-import type { GrimoireDb } from '../database.ts';
-import { DEFAULTS } from '../defaults.ts';
-import { pendingDrafts } from '../drafts/pending_drafts.ts';
-import { GrimoireNotFoundError, GrimoireValidationError } from '../errors.ts';
-import { allResonance } from '../events/all_resonance.ts';
-import { logEvent } from '../events/log_event.ts';
-import { tier } from '../git/tier.ts';
-import { saveCatalogue } from '../health/save_catalogue.ts';
-import type { CatalogueSnapshot } from '../health/types.ts';
-import type { IndexEntry, IndexOptions } from '../indexing/types.ts';
-import { trigramJaccard } from '../lib/trigram_jaccard.ts';
-import { resolveNow } from '../resolve_now.ts';
-import { countBodyLines } from '../spec/count_body_lines.ts';
-import { parseSkillMd } from '../spec/parse_skill_md.ts';
-import { isValidSpellName, validateSkillMd } from '../spec/validate_skill_md.ts';
-import type { DuplicationWarning, InscribeInput, InscribeResult, Spell } from '../spells/types.ts';
-import { withTransaction } from '../with_transaction.ts';
+import {
+	allResonance,
+	type CatalogueOptions,
+	type CatalogueSnapshot,
+	clusterOrphans,
+	computeChapterBalance,
+	computeSealVelocity,
+	computeSpellHealth,
+	computeStaleness,
+	countBodyLines,
+	DEFAULTS,
+	type DuplicationWarning,
+	type GrimoireDb,
+	GrimoireNotFoundError,
+	GrimoireValidationError,
+	type IndexEntry,
+	type IndexOptions,
+	type InscribeInput,
+	type InscribeResult,
+	isValidSpellName,
+	logEvent,
+	parseSkillMd,
+	pendingDrafts,
+	resolveNow,
+	routeNotes,
+	type Spell,
+	saveCatalogue,
+	tier,
+	trigramJaccard,
+	validateSkillMd,
+	withTransaction,
+} from './grimoire.ts';
 import type { VirtualSpellStore } from './virtual_spell_store.ts';
 
 const DEMO_ROOT = '/demo';

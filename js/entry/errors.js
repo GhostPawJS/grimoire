@@ -1,6 +1,6 @@
 export {
-	grimoire_error as GrimoireError,
 	conflict_error as GrimoireConflictError,
+	grimoire_error as GrimoireError,
 	invariant_error as GrimoireInvariantError,
 	is_grimoire_error as isGrimoireError,
 	not_found_error as GrimoireNotFoundError,

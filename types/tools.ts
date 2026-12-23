@@ -62,6 +62,7 @@ interface GrimoireToolDefinition<
 	}['bivarianceHack'];
 }
 
+// biome-ignore lint/suspicious/noExplicitAny: every tool has an input and a result type of its own
 type ToolDefinitionRegistry = readonly GrimoireToolDefinition<any, any>[];
 
 declare function defineGrimoireTool<TInput, TResult extends ToolResult<unknown>>(

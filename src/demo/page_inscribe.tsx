@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { GrimoireValidationError } from '../errors.ts';
-import { countBodyLines } from '../spec/count_body_lines.ts';
-import { parseSkillMd } from '../spec/parse_skill_md.ts';
-import { validateSkillMd } from '../spec/validate_skill_md.ts';
 import { useGrimoire } from './context.ts';
 import { demoInscribe } from './demo_operations.ts';
+import {
+	countBodyLines,
+	GrimoireValidationError,
+	parseSkillMd,
+	validateSkillMd,
+} from './grimoire.ts';
 import { navigate } from './router.ts';
 import { Panel } from './ui/index.ts';
 

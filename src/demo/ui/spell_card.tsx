@@ -1,5 +1,4 @@
-import type { ResonanceResult } from '../../events/types.ts';
-import type { Tier } from '../../git/types.ts';
+import type { ResonanceResult, Tier } from '../grimoire.ts';
 import { TierBadge } from './badge.tsx';
 
 export function SpellCard(props: {

@@ -1,7 +1,7 @@
 import { useMemo } from 'preact/hooks';
-import { readCatalogue } from '../health/read_catalogue.ts';
 import { useGrimoire } from './context.ts';
 import { demoCatalogue } from './demo_operations.ts';
+import { readCatalogue } from './grimoire.ts';
 import { BarChart, HealthGrid, Panel } from './ui/index.ts';
 
 export function PageCatalogue() {

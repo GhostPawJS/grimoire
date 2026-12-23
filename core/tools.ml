@@ -31,7 +31,12 @@ let side_effects tool = if tool.read_only then "none" else "writes_state"
 (* {1 Shared} *)
 
 let get = Json.get
-let to_text input name = Json.to_text (get input name)
+
+(** A text of the input, empty if it is absent. *)
+let to_text input name =
+  let value = get input name in
+  if Json.is_text value then Json.to_text value else ""
+
 let is_set input name = Option.value (Codec.flag_field input name) ~default:false
 let count_of count noun = string_of_int count ^ " " ^ noun ^ if count = 1 then "" else "s"
 let found ?plural count noun =

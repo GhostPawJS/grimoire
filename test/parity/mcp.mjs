@@ -36,19 +36,66 @@ const call = () => {
 	return request('tools/call', { name, arguments: inputs[name](), ...more });
 };
 const odd = [
-	() => request('initialize', { protocolVersion: pick(versions), capabilities: {}, clientInfo: { name: 'x', version: '1' } }),
-	() => request('tools/list', pick([undefined, {}, { cursor: 'x' }, { _meta: meta(pick(versions)) }])),
+	() =>
+		request('initialize', {
+			protocolVersion: pick(versions),
+			capabilities: {},
+			clientInfo: { name: 'x', version: '1' },
+		}),
+	() =>
+		request('tools/list', pick([undefined, {}, { cursor: 'x' }, { _meta: meta(pick(versions)) }])),
 	() => request('ping', pick([undefined, {}, [], 5, { _meta: meta(pick(versions)) }])),
 	() => request('server/discover', pick([undefined, { _meta: meta(pick(versions)) }])),
 	() => request(pick(['resources/list', 'prompts/list', '', 'constructor', 'tools/nope'])),
-	() => request('tools/call', pick([undefined, {}, { name: 'nope' }, { name: 'constructor' }, { name: 'search_grimoire' }, { name: 'search_grimoire', arguments: pick([null, [], 'x', 5]) }, { name: 5 }])),
-	() => pick(['nope', '', ' ', '[]', '1', '{}', 'null', '{"jsonrpc":"2.0"', '{"jsonrpc":"1.0","id":1,"method":"ping"}', '[{"jsonrpc":"2.0","id":1,"method":"ping"}]', '\ufeff{"jsonrpc":"2.0","id":1,"method":"ping"}']),
-	() => pick(['{"jsonrpc":"2.0","method":"notifications/initialized"}', '{"jsonrpc":"2.0","method":"x"}', '{"jsonrpc":"2.0","id":{},"method":"ping"}', '{"jsonrpc":"2.0","id":null,"method":"ping"}', '{"jsonrpc":"2.0","id":1,"method":5}', '{"jsonrpc":"2.0","id":7,"result":{}}']),
+	() =>
+		request(
+			'tools/call',
+			pick([
+				undefined,
+				{},
+				{ name: 'nope' },
+				{ name: 'constructor' },
+				{ name: 'search_grimoire' },
+				{ name: 'search_grimoire', arguments: pick([null, [], 'x', 5]) },
+				{ name: 5 },
+			]),
+		),
+	() =>
+		pick([
+			'nope',
+			'',
+			' ',
+			'[]',
+			'1',
+			'{}',
+			'null',
+			'{"jsonrpc":"2.0"',
+			'{"jsonrpc":"1.0","id":1,"method":"ping"}',
+			'[{"jsonrpc":"2.0","id":1,"method":"ping"}]',
+			'\ufeff{"jsonrpc":"2.0","id":1,"method":"ping"}',
+		]),
+	() =>
+		pick([
+			'{"jsonrpc":"2.0","method":"notifications/initialized"}',
+			'{"jsonrpc":"2.0","method":"x"}',
+			'{"jsonrpc":"2.0","id":{},"method":"ping"}',
+			'{"jsonrpc":"2.0","id":null,"method":"ping"}',
+			'{"jsonrpc":"2.0","id":1,"method":5}',
+			'{"jsonrpc":"2.0","id":7,"result":{}}',
+		]),
 ];
 const lines = [request('initialize', { protocolVersion: '2025-06-18' })];
 while (lines.length < Number(messages)) lines.push(random() < 0.85 ? call() : pick(odd)());
 const input = `${lines.join('\n')}${pick(['', '\n', '\r\n'])}`;
-const flags = pick([[], [], ['--db', 'x/my.db'], ['--db', ':memory:'], ['--root', 'r'], ['--git-dir', 'g'], ['-q']]);
+const flags = pick([
+	[],
+	[],
+	['--db', 'x/my.db'],
+	['--db', ':memory:'],
+	['--root', 'r'],
+	['--git-dir', 'g'],
+	['-q'],
+]);
 
 const sides = [candidate, reference].map((file, index) => {
 	const cwd = join(root, index ? 'b' : 'a');
@@ -116,6 +163,12 @@ if (process.env.KEEP) {
 	writeFileSync(join(root, 'input.txt'), input);
 	console.log(root);
 } else rmSync(root, { recursive: true });
-const fine = b.lines.filter((line) => line.includes('"isError":false') || (line.includes('"result"') && !line.includes('"isError":true'))).length;
-console.log(`seed ${seed} ${flags.join(' ')}: ${b.lines.length} replies (${fine} fine), ${b.kept.files.length} files, ${b.kept.rows.length} rows, ${failures} differences`);
+const fine = b.lines.filter(
+	(line) =>
+		line.includes('"isError":false') ||
+		(line.includes('"result"') && !line.includes('"isError":true')),
+).length;
+console.log(
+	`seed ${seed} ${flags.join(' ')}: ${b.lines.length} replies (${fine} fine), ${b.kept.files.length} files, ${b.kept.rows.length} rows, ${failures} differences`,
+);
 process.exitCode = failures ? 1 : 0;

@@ -43,9 +43,14 @@ let parse text =
 let file_name = "grimoire-log"
 let header = "grimoire-log 1\n"
 
-type kept = { head : string;  (** the newest commit it knows *) size : int;  (** bytes *) commits : commit list }
+type kept = {
+  head : string;  (** the newest commit it knows *)
+  size : int;  (** bytes *)
+  last : int * string;  (** where its last answer starts, and with which line *)
+  commits : commit list;
+}
 
-let no_commits = { head = ""; size = 0; commits = [] }
+let no_commits = { head = ""; size = 0; last = (0, ""); commits = [] }
 let memory = ref ("", no_commits)
 let chunk_head before after size = before ^ " " ^ after ^ " " ^ Num.show size ^ "\n"
 
@@ -67,7 +72,7 @@ let read_chunks blob =
             else
               let text = Blob.text (Blob.sub blob (stop + 1) (next - stop - 1)) in
               let commits = List.rev_append (List.rev_map snd (parse text)) known.commits in
-              go { head = after; size = next; commits } next
+              go { head = after; size = next; last = (at, chunk_head before after (next - stop - 1)); commits } next
         | _ -> known)
   in
   let start = Text.length header in
@@ -83,13 +88,21 @@ let replace path content =
     Files.rename draft path
   with _ -> ( try Files.remove draft with _ -> ())
 
-(* Only a holder of the lock may add to the file; everybody else replaces it as a whole. *)
+(* Whether a file still starts with these answers. Another process may have put other ones there, even
+   ones that reach as far. *)
+let starts_with known blob =
+  let at, line = known.last in
+  Blob.length blob >= known.size && Blob.text (Blob.sub blob at (Text.length line)) = line
+
+(* Only a holder of the lock may add to the file; everybody else replaces it as a whole. A chunk that
+   ends up in a file it does not continue is not read, and the next one to save removes it. *)
 let save dir path known chunk =
   let complete = match Files.size path with size -> size = known.size | exception _ -> false in
-  if known.size > 0 && complete && Lock.is_held dir then try Files.append path chunk with _ -> ()
+  if known.size = 0 then replace path (Blob.join (Blob.of_text header) chunk)
+  else if complete && Lock.is_held dir then Files.append path chunk
   else
-    let before = if known.size = 0 then Blob.of_text header else Blob.sub (Files.read_blob path) 0 known.size in
-    replace path (Blob.join before chunk)
+    let blob = Files.read_blob path in
+    if starts_with known blob then replace path (Blob.join (Blob.sub blob 0 known.size) chunk)
 
 let ask dir range = Git.query ~timeout:limit dir (arguments @ range)
 
@@ -113,12 +126,14 @@ let extend dir path known head =
     in
     match newer with Some newer -> newer | None -> answer no_commits [ head ]
   in
-  let chunk = Blob.join (Blob.of_text (chunk_head known.head head (Blob.length out))) out in
+  let line = chunk_head known.head head (Blob.length out) in
+  let chunk = Blob.join (Blob.of_text line) out in
   (try save dir path known chunk with _ -> ());
   let start = if known.size = 0 then Text.length header else known.size in
   {
     head;
     size = start + Blob.length chunk;
+    last = (start, line);
     commits = List.rev_append (List.rev_map snd found) known.commits;
   }
 

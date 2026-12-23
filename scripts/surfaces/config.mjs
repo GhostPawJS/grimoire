@@ -1,13 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { grimoireSkills } from '../../src/skills/skill_registry.ts';
-import { grimoireSkillSpec } from '../../src/surface/grimoire_skill_spec.ts';
-import { grimoireSurfaceTools } from '../../src/surface/grimoire_surface_tools.ts';
+import { skills, tools } from '@ghostpaw/grimoire';
 
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 export const config = {
 	slug: 'grimoire',
-	skill: grimoireSkillSpec,
-	workflows: grimoireSkills,
+	workflows: skills.grimoireSkills,
 	manifest: {
 		name: 'ghostpaw-grimoire',
 		version: pkg.version,
@@ -66,5 +63,5 @@ export const mcpbSpec = {
 			default: `\${HOME}/.ghostpaw/grimoire.db`,
 		},
 	},
-	tools: grimoireSurfaceTools.map(({ name, description }) => ({ name, description })),
+	tools: tools.grimoireTools.map(({ name, description }) => ({ name, description })),
 };

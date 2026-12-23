@@ -1,4 +1,4 @@
-import type { SearchResult } from '../registry/types.ts';
+import type { SearchResult } from './grimoire.ts';
 
 export type GitHubRateLimit = {
 	remaining: number;

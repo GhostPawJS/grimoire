@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'preact/hooks';
-import { logEvent } from '../events/log_event.ts';
-import { mapEventRow } from '../events/map_event_row.ts';
-import { resonance } from '../events/resonance.ts';
-import type { SpellEventRow } from '../events/types.ts';
-import { pendingNotes } from '../notes/pending_notes.ts';
-import { getProvenance } from '../provenance/get_provenance.ts';
-import { countBodyLines } from '../spec/count_body_lines.ts';
-import { validateSkillMd } from '../spec/validate_skill_md.ts';
 import { useGrimoire } from './context.ts';
 import { demoDeleteSpell, demoGetSpell } from './demo_operations.ts';
+import {
+	countBodyLines,
+	getProvenance,
+	logEvent,
+	mapEventRow,
+	pendingNotes,
+	resonance,
+	type SpellEventRow,
+	validateSkillMd,
+} from './grimoire.ts';
 import { navigate } from './router.ts';
 import { CopyButton, Panel } from './ui/index.ts';
 

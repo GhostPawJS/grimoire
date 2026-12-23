@@ -7,16 +7,46 @@ export function toolInputs(chance, { source, now }) {
 	const flag = () => pick([undefined, undefined, true, false]);
 	const list = (make) => pick([undefined, [], [make()], [make(), make()]]);
 	const id = () => (random() < 0.05 ? pick([0, -1, 99999]) : 1 + below(15));
-	const chapter = () => pick([undefined, undefined, ...chapters, random() < 0.1 ? 'Bad One' : 'web']);
+	const chapter = () =>
+		pick([undefined, undefined, ...chapters, random() < 0.1 ? 'Bad One' : 'web']);
 	const skill = (name) => (random() < 0.7 ? content.plain(name) : content.spell(name));
 	const path = () =>
 		random() < 0.92
 			? `${pick(chapters)}/${pick(names)}`
-			: pick(['nope', 'ops/', '/alpha', 'a/b/c', '../x/y', 'ops/Alpha', '.shelved/ops', 'ops/alpha/', '', 'öps/x', '.grimoire-git/x', '.', '..', 'ops/..']);
+			: pick([
+					'nope',
+					'ops/',
+					'/alpha',
+					'a/b/c',
+					'../x/y',
+					'ops/Alpha',
+					'.shelved/ops',
+					'ops/alpha/',
+					'',
+					'öps/x',
+					'.grimoire-git/x',
+					'.',
+					'..',
+					'ops/..',
+				]);
 	const make = {
-		search_grimoire: () => ({ query: pick([content.phrase(2), '***', 'x']), chapters: list(() => pick(chapters)) }),
+		search_grimoire: () => ({
+			query: pick([content.phrase(2), '***', 'x']),
+			chapters: list(() => pick(chapters)),
+		}),
 		review_grimoire: () => ({
-			view: pick(['check', 'chapters', 'health', 'resonance', 'notes', 'drafts', 'validation', 'provenance', 'index', 'zzz']),
+			view: pick([
+				'check',
+				'chapters',
+				'health',
+				'resonance',
+				'notes',
+				'drafts',
+				'validation',
+				'provenance',
+				'index',
+				'zzz',
+			]),
 			limit: pick([undefined, undefined, 0, 2, -1, 1.5]),
 			now: now(),
 			format: pick([undefined, undefined, 'prompt']),
@@ -25,7 +55,14 @@ export function toolInputs(chance, { source, now }) {
 		inspect_grimoire_item: () => ({ path: path(), strict: flag() }),
 		inscribe_spell: () => {
 			const name = pick(names);
-			return { name, content: skill(name), chapter: chapter(), force: flag(), verbose: flag(), strict: flag() };
+			return {
+				name,
+				content: skill(name),
+				chapter: chapter(),
+				force: flag(),
+				verbose: flag(),
+				strict: flag(),
+			};
 		},
 		update_spell: () => {
 			const at = path();
@@ -36,9 +73,24 @@ export function toolInputs(chance, { source, now }) {
 				{ path: at },
 			]);
 		},
-		hone_spell: () => ({ paths: list(path), message: pick([undefined, 'm', '']), note_ids: list(id), noteIds: list(id), verbose: flag() }),
+		hone_spell: () => ({
+			paths: list(path),
+			message: pick([undefined, 'm', '']),
+			note_ids: list(id),
+			noteIds: list(id),
+			verbose: flag(),
+		}),
 		manage_spell: () => ({
-			action: pick(['shelve', 'unshelve', 'move', 'delete', 'repair', 'repair_all', 'rollback', 'burn']),
+			action: pick([
+				'shelve',
+				'unshelve',
+				'move',
+				'delete',
+				'repair',
+				'repair_all',
+				'rollback',
+				'burn',
+			]),
 			path: pick([undefined, path(), path(), path()]),
 			target: path(),
 			ref: pick(['HEAD', 'HEAD~1', 'x']),
@@ -80,5 +132,7 @@ export function toolInputs(chance, { source, now }) {
 			() => Object.fromEntries(Object.entries(input).filter(([name]) => name !== key)),
 		])();
 	};
-	return Object.fromEntries(Object.entries(make).map(([name, input]) => [name, () => spoil(input())]));
+	return Object.fromEntries(
+		Object.entries(make).map(([name, input]) => [name, () => spoil(input())]),
+	);
 }

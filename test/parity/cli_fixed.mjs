@@ -12,7 +12,8 @@ const tools = [
 	'run_catalogue',
 	'scout_skills',
 ];
-const spell = (name, body = 'Body') => `---\nname: ${name}\ndescription: About ${name}\n---\n${body}\n`;
+const spell = (name, body = 'Body') =>
+	`---\nname: ${name}\ndescription: About ${name}\n---\n${body}\n`;
 const plain = [
 	['check'],
 	['spell', 'inscribe', 'alpha', '--content', spell('alpha'), '--chapter', 'ops'],
@@ -105,9 +106,18 @@ const plain = [
 	['--db', ':memory:', 'check'],
 	['--db', ':memory:', 'review', 'notes'],
 	['--db', 'two.db', 'note', 'drop', 'x', '--source', 'y'],
-	...['inscribe', 'update', 'hone', 'shelve', 'unshelve', 'move', 'delete', 'repair', 'repair-all', 'rollback'].map(
-		(verb) => ['spell', verb, '--help'],
-	),
+	...[
+		'inscribe',
+		'update',
+		'hone',
+		'shelve',
+		'unshelve',
+		'move',
+		'delete',
+		'repair',
+		'repair-all',
+		'rollback',
+	].map((verb) => ['spell', verb, '--help']),
 	['note', 'drop', '--help'],
 	...['submit', 'approve', 'dismiss'].map((verb) => ['draft', verb, '--help']),
 	...['adopt', 'search', 'check-updates', 'apply-update'].map((verb) => ['scout', verb, '--help']),
@@ -227,7 +237,10 @@ const withInput = [
 	[['spell', 'update', 'general/piped', '--replace', 'Piped', '--with', '@-'], 'From input'],
 	[['spell', 'manage'], ''],
 	[['mcp'], ''],
-	[['mcp'], 'nonsense\n\n{"jsonrpc":"2.0","id":1,"method":"initialize"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}'],
+	[
+		['mcp'],
+		'nonsense\n\n{"jsonrpc":"2.0","id":1,"method":"initialize"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}',
+	],
 ];
 const explicit = { GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT: '1' };
 const withEnvironment = [
