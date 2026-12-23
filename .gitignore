@@ -7,10 +7,13 @@ coverage/
 *.log
 .env
 .env.*
+bench-results.json
 
 .mcpb-build/
 server.mcpb
-bench-results.json
 
 dist-sea/
-.sea/
+
+_build/
+# Where CI installs OCaml
+_opam/

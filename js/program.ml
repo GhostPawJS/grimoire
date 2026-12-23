@@ -1,0 +1,28 @@
+(** Running other programs, never through a shell. *)
+
+type outcome = { code : int; out : Blob.t; err : string }
+type spawned
+
+let spawn : string -> string array -> string array -> string -> float -> spawned =
+  [%mel.raw
+    {|(name, args, extra, input, timeout) => {
+	const result = process.getBuiltinModule('node:child_process').spawnSync(name, args, {
+		env: extra.length === 0 ? process.env : { ...process.env, ...Object.fromEntries(extra.map(pair => pair.split('='))) },
+		input,
+		timeout,
+		maxBuffer: Infinity,
+		shell: false,
+	});
+	if (result.error !== undefined) throw result.error;
+	return result;
+}|}]
+
+external status : spawned -> int option = "status" [@@mel.get] [@@mel.return nullable]
+external out : spawned -> Blob.t = "stdout" [@@mel.get]
+external err : spawned -> Blob.t = "stderr" [@@mel.get]
+
+(** Runs [name] with a time limit in milliseconds and gives it [input]; [environment] adds
+    variables such as ["NAME=value"]. Raises only if it did not run to its end. *)
+let start ?(environment = []) ?(input = "") ~timeout name arguments =
+  let spawned = spawn name (Array.of_list arguments) (Array.of_list environment) input timeout in
+  { code = Option.value (status spawned) ~default:128; out = out spawned; err = Blob.text (err spawned) }
