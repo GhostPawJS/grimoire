@@ -99,6 +99,8 @@ let%test_unit "evidence is gathered [budget 5s: programs]" =
       Grimoire.distill library id "general/one";
       check "taken in" (List.length (Grimoire.pending_notes library) = 1);
       fails (is_error Not_found) (fun () -> Grimoire.distill library id "general/one");
+      (* Reads count from the millisecond after the seal. *)
+      Unix.sleepf 0.005;
       ignore (Grimoire.get library "general/one");
       match Grimoire.resonance library with
       | [ (path, found) ] -> check "resonance" (path = "general/one" && found.reads = 1 && found.weight > 0.9 && found.last_seal <> None)
@@ -132,7 +134,7 @@ let%test_unit "a library is shared, and closed for good [budget 5s: programs]" =
       fails (function Grimoire.Storage _ -> true | _ -> false) (fun () -> Grimoire.open_ ~db:(folder ^ "/text") (folder ^ "/spells"));
       fails (function Grimoire.Refused _ -> true | _ -> false) (fun () -> Grimoire.open_ ~db:(folder ^ "/text/x.db") (folder ^ "/spells")))
 
-let%test_unit "a day is a day" =
+let%test_unit "a day is a day [budget 5s: programs]" =
   with_library (fun library ->
       ignore (Grimoire.drop_note library ~now:(now -. day) ~source:"practice" "old");
       check "kept" (match Grimoire.pending_notes library with [ note ] -> note.created = now -. day | _ -> false))

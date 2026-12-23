@@ -77,7 +77,7 @@ let formatIndex entries =
 
 let inscribe root db input =
   let result =
-    Keeper.inscribe ?db:(Given.db db) ?now:(Given.now input) ?strict:(Given.strict input) ?force:(Given.force input)
+    Keeper.inscribe ?db:(Given.db db) ?now:(Given.now input) ?strict:(Given.strict input) ~force:(get input "force" == Json.boolean true)
       ?chapter:(Codec.field input "chapter" Given.text) (Given.at root input)
       ~name:(Given.text (get input "name"))
       (Given.text (get input "content"))

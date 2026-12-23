@@ -136,6 +136,13 @@ describe('callers', () => {
 		assert.equal(read.rank({ root }, 'general/two'), 0);
 	});
 
+	it('overwrites a spell only for a force that is true', () => {
+		const input = { name: 'one', chapter: 'general', content: skill('one', '', 'New') };
+		assert.throws(() => write.inscribe(root, db, { ...input, force: wrong(1) }), {
+			name: 'GrimoireConflictError',
+		});
+	});
+
 	it('cannot submit a draft without its notes', () => {
 		const input = { title: 't', rationale: 'r', chapter: 'general' };
 		assert.throws(() => write.submitDraft(db, wrong(input)));

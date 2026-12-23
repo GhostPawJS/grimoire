@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import { describe, it } from 'node:test';
 import { initGrimoireTables } from './support/api.ts';
 import { openTestDatabase } from './support/open-test-database.ts';
@@ -60,6 +61,24 @@ describe('initGrimoireTables', () => {
 		for (const expected of EXPECTED_TABLES) {
 			assert.ok(tableNames.includes(expected), `missing table after double init: ${expected}`);
 		}
+		db.close();
+	});
+
+	it('joins a transaction of the caller, and leaves its end to them', () => {
+		const db = openTestDatabase();
+		const count = () =>
+			db
+				.prepare("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table'")
+				.get<{ n: number }>()?.n;
+		for (const connection of [db, new DatabaseSync(':memory:')]) {
+			connection.exec('BEGIN');
+			initGrimoireTables(connection as typeof db);
+			connection.exec('ROLLBACK');
+			connection.exec('BEGIN');
+			initGrimoireTables(connection as typeof db);
+			connection.exec('COMMIT');
+		}
+		assert.equal(count(), EXPECTED_TABLES.length);
 		db.close();
 	});
 });

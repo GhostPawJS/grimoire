@@ -13,10 +13,10 @@ let is_installed db =
     [] (fun row -> Db.int row c_count)
   = Some 11
 
-(** Creates whatever is missing. *)
+(** Creates whatever is missing, as part of the caller's transaction if there is one. *)
 let ensure db =
-  if not (is_installed db) then
-    Db.transaction db (fun () -> List.iter (fun install -> install db) parts)
+  let install () = List.iter (fun install -> install db) parts in
+  if not (is_installed db) then if Db.is_idle db then Db.transaction db install else install ()
 
 (** Makes the folders and the repository of a root. *)
 let prepare_root (context : Git.context) =

@@ -30,7 +30,8 @@ type t
 
 (** Opens the library in a folder, creating what is missing: the folder, its Git repository and the
     tables of the database [db], a file or [":memory:"] (the default). [git_dir] keeps the history
-    elsewhere than in [<folder>/.grimoire-git]. *)
+    elsewhere than in [<folder>/.grimoire-git]; so does the environment variable
+    [GHOSTPAW_GRIMOIRE_GIT_DIR] if it is not given. *)
 val open_ : ?db:string -> ?git_dir:string -> string -> t
 
 val close : t -> unit
