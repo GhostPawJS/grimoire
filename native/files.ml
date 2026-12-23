@@ -32,6 +32,9 @@ external temporary : string -> string = "grimoire_mkdtemp"
 (** Creates a file that must not exist yet; [false] if it does. *)
 external create_new : string -> string -> bool = "grimoire_create_new"
 
+(** Gives a file another name, which must be free. *)
+external give_name : string -> string -> unit = "grimoire_link"
+
 let kinds = [| Missing; File; Directory; Link; Other |]
 
 (** The kind of what is at the path itself, a link included. *)

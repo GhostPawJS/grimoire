@@ -44,8 +44,10 @@ let read_compressed blob count visit =
 (* Lowercase extensions change what the entries mean: a split or a sparse index. *)
 let rec has_only_hints blob at stop =
   at >= stop
-  || Blob.byte blob at < 97
-     && has_only_hints blob (at + 8 + number blob (at + 4)) stop
+  ||
+  (* In JavaScript, the size of a damaged one can be negative. *)
+  let size = number blob (at + 4) in
+  Blob.byte blob at < 97 && size >= 0 && has_only_hints blob (at + 8 + size) stop
 
 (** The names in an index file, in its order; [None] if only Git itself can tell. *)
 let parse blob =

@@ -324,3 +324,8 @@ value grimoire_symlink(value target, value path) {
   if (symlink(grimoire_path(target), grimoire_path(path)) != 0) grimoire_fail("symlink", String_val(path));
   return Val_unit;
 }
+
+value grimoire_link(value path, value other) {
+  if (link(grimoire_path(path), grimoire_path(other)) != 0) grimoire_fail("link", String_val(other));
+  return Val_unit;
+}

@@ -30,6 +30,7 @@ external copy_file_ : Node.fs -> string -> string -> unit = "copyFileSync" [@@me
 external set_mode_ : Node.fs -> string -> int -> unit = "chmodSync" [@@mel.send]
 external read_link_ : Node.fs -> string -> string = "readlinkSync" [@@mel.send]
 external make_link_ : Node.fs -> string -> string -> unit = "symlinkSync" [@@mel.send]
+external give_name_ : Node.fs -> string -> string -> unit = "linkSync" [@@mel.send]
 external real_path_ : Node.fs -> string -> string = "realpathSync" [@@mel.send]
 external make_temporary_ : Node.fs -> string -> string = "mkdtempSync" [@@mel.send]
 external write_new : Node.fs -> string -> string -> < flag : string > Js.t -> unit = "writeFileSync" [@@mel.send]
@@ -85,6 +86,9 @@ let create_new path text =
   match write_new (Node.fs ()) path text [%mel.obj { flag = "wx" }] with
   | () -> true
   | exception error -> if Fault.system error = "EEXIST" then false else Fault.rethrow error
+
+(** Gives a file another name, which must be free. *)
+let give_name path other = give_name_ (Node.fs ()) path other
 
 let temporary_directory : unit -> string = [%mel.raw "() => process.getBuiltinModule('node:os').tmpdir()"]
 

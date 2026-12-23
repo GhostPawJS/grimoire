@@ -8,8 +8,8 @@
 (source (github GhostPawJS/grimoire))
 (package
  (name ghostpaw-grimoire)
- (synopsis "Local belief and memory engine")
- (description "Belief capture, hybrid recall and honest revision on SQLite, as a library, a CLI and an MCP server.")
+ (synopsis "Procedural knowledge for agents")
+ (description "Skills as SKILL.md files with Git history, evidence and health in SQLite, as a library, a CLI and an MCP server.")
  (depends
   (ocaml (>= 5.4))
   (melange :with-dev-setup)

@@ -22,6 +22,22 @@ let content () =
   Json.print
     (Json.record [ ("pid", Json.int (Host.process_id ())); ("timestamp", Json.number (Clock.now ())) ])
 
+(* The lock appears with its content, so that one whose writer is killed can always be told from one
+   that is still being written. *)
+let create path =
+  let draft = path ^ "." ^ string_of_int (Host.process_id ()) in
+  (not (Files.exists path))
+  && (
+  Files.write_text draft (content ());
+  match Files.give_name draft path with
+  | () ->
+      Files.remove draft;
+      true
+  | exception error ->
+      Files.remove draft;
+      (* Some file systems give no second names. *)
+      Fault.system error <> "EEXIST" && Files.create_new path (content ()))
+
 (** Removes an abandoned lock. Of several processes that notice one, the first removes it; the rest
     must not take away the lock that comes next, so this needs a lock of its own. *)
 let take_away path =
@@ -35,7 +51,7 @@ let take_away path =
 let acquire path =
   let start = Clock.now () in
   let rec attempt delay =
-    if not (Files.create_new path (content ())) then
+    if not (create path) then
       let abandoned = is_abandoned path in
       if abandoned then take_away path;
       if abandoned && not (Files.exists path) then attempt delay

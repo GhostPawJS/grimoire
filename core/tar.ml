@@ -45,7 +45,9 @@ let has_valid_sum blob at =
 
 let is_end blob at =
   let rec empty index = index = block || (Blob.byte blob (at + index) = 0 && empty (index + 1)) in
-  at + block > Blob.length blob || empty 0
+  let left = Blob.length blob - at in
+  if left > 0 && left < block then Fault.other "The archive is incomplete";
+  left = 0 || empty 0
 
 (* Records of "<length> <key>=<value>\n", the length being that of the whole record in bytes. *)
 let rec extended blob found at stop =

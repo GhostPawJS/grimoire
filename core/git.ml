@@ -55,15 +55,28 @@ let start ?environment ?input ?(timeout = limit) ?shown arguments =
 (** Runs a command on a repository, without looking at the files of the root. *)
 let query ?input ?timeout dir arguments = start ?input ?timeout ("--git-dir" :: dir :: arguments)
 
+(* Another Git at work, such as one whose program was killed, is done in a moment. *)
+let rec unless_locked ?(attempts = 20) run =
+  match run () with
+  | out -> out
+  | exception error when attempts > 0 && Text.contains (Fault.message error) ".lock': File exists" ->
+      for _ = 1 to 50 do
+        Clock.pause ()
+      done;
+      unless_locked ~attempts:(attempts - 1) run
+  | exception error -> Fault.rethrow error
+
 (** Runs a command that works with the files of the root. It starts there: Git takes paths relative
     to the current directory if that happens to be inside. *)
 let work ?shown context dir arguments =
   let shown = Option.value shown ~default:arguments in
   let root = Paths.absolute context.root in
-  Blob.text
-    (start
-       ~shown:("--work-tree" :: context.root :: "--git-dir" :: dir :: shown)
-       ("-C" :: root :: "--work-tree" :: root :: "--git-dir" :: dir :: arguments))
+  let run () =
+    start
+      ~shown:("--work-tree" :: context.root :: "--git-dir" :: dir :: shown)
+      ("-C" :: root :: "--work-tree" :: root :: "--git-dir" :: dir :: arguments)
+  in
+  Blob.text (unless_locked run)
 
 (* {1 Committing} *)
 

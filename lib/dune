@@ -1,0 +1,9 @@
+; The public OCaml library. What it is made of is ghostpaw-grimoire.engine, without any promise.
+
+(library
+ (name grimoire)
+ (modes native)
+ (public_name ghostpaw-grimoire)
+ (ocamlopt_flags
+  (:standard -O3))
+ (libraries ghostpaw-grimoire.engine))
