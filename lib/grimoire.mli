@@ -96,7 +96,7 @@ type spell = Grimoire_engine.Spell.t = {
   folder : string;
   body : string;
   body_lines : int;
-  rank : int;  (** how many times it was sealed; moves and rollbacks do not count *)
+  rank : int;  (** how many times it was sealed; shelving and unshelving count as well, moves and rollbacks do not *)
   files : files;
   frontmatter : frontmatter;
 }

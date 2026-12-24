@@ -20,7 +20,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 - Histories whose log exceeds 1 MiB no longer lose all ranks or make writes fail.
 - Commit messages that contain `COMMIT:` or `FILES:` no longer confuse ranks and history.
-- Commands work when they are started from a folder inside the spell root. Only moving, shelving, unshelving, deleting or rolling back a spell is still refused from inside its own folder. The error now names that folder, where 0.7.4 reported an unrelated path.
+- Commands work when they are started from a folder inside the spell root. Only moving, shelving, unshelving, deleting or rolling back a spell is still refused from inside its own folder. The error now names that folder, where 0.7.4 reported an unrelated path. The same writes are refused when the current directory was deleted or cannot be read; 0.7.4 changed the folders then, but recorded nothing in the history.
 - Rolling back a spell that has files with non-ASCII names restores it instead of deleting it and failing.
 - A chapter named like a member of JavaScript objects, such as `constructor`, no longer breaks the catalogue and chapter counts, and such a tool action is a validation error.
 - Moving a spell onto itself under another case with `--force` no longer deletes it on case-insensitive file systems.
