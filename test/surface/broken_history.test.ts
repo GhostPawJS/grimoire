@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import {
 	appendFileSync,
 	chmodSync,
 	cpSync,
+	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	realpathSync,
@@ -12,7 +14,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { runOn } from '../support/cli.ts';
+import { type CliOptions, runOn } from '../support/cli.ts';
 
 const skill = (name: string, body: string) =>
 	`---\nname: ${name}\ndescription: About ${name}\n---\n${body}\n`;
@@ -22,13 +24,23 @@ function fixture() {
 	const dir = realpathSync(mkdtempSync(join(tmpdir(), 'grimoire-broken-')));
 	const state = { root: join(dir, 'root'), db: join(dir, 'state.db') };
 	const run = (...args: string[]) => runOn(state, args);
+	const runIn = (options: CliOptions, ...args: string[]) => runOn(state, args, options);
 	const file = (name: string) => join(state.root, 'general', name, 'SKILL.md');
 	const inscribe = async (name: string) => {
 		const result = await run('spell', 'inscribe', name, '--content', skill(name, 'Sealed'));
 		assert.equal(result.code, 0, result.err);
 	};
 	const close = () => rmSync(dir, { recursive: true, force: true });
-	return { dir, state, run, file, inscribe, store: join(state.root, '.grimoire-git'), close };
+	return {
+		dir,
+		state,
+		run,
+		runIn,
+		file,
+		inscribe,
+		store: join(state.root, '.grimoire-git'),
+		close,
+	};
 }
 
 test('no write touches a spell while Git cannot use the history', async () => {
@@ -94,6 +106,38 @@ test('a history whose new place cannot be read is not used as if it had none', a
 		chmodSync(marker, 0o644);
 		assert.equal((await runOn({ ...f.state, gitDir: old }, args)).code, 0);
 		assert.match(readFileSync(join(f.store, 'logs/HEAD'), 'utf8'), /inscribe general\/two/);
+	} finally {
+		f.close();
+	}
+});
+
+test('no write touches a spell inside a hook of another repository', async () => {
+	const f = fixture();
+	try {
+		await f.inscribe('one');
+		await f.inscribe('two');
+		for (const name of ['one', 'two']) writeFileSync(f.file(name), skill(name, 'Not sealed yet'));
+		const other = join(f.dir, 'a=b');
+		mkdirSync(other);
+		const git = (...args: string[]) => execFileSync('git', args, { cwd: other });
+		git('init', '-q');
+		writeFileSync(join(other, 'other.txt'), 'x');
+		git('add', '.');
+		// Git gives its hooks the index like this, relative to where they start.
+		const hook = { cwd: other, env: { GIT_INDEX_FILE: join('.git', 'index') } };
+		for (const args of [
+			['delete', 'general/one'],
+			['move', 'general/one', 'general/two', '--force'],
+			['shelve', 'general/one'],
+			['update', 'general/one', '--content', skill('one', 'Other')],
+			['hone', 'general/one'],
+		]) {
+			const result = await f.runIn(hook, 'spell', ...args);
+			assert.equal(result.code, 1, args.join(' '));
+			assert.match(result.out + result.err, /Git tracks an unrelated path: other\.txt/);
+			for (const name of ['one', 'two'])
+				assert.equal(readFileSync(f.file(name), 'utf8'), skill(name, 'Not sealed yet'));
+		}
 	} finally {
 		f.close();
 	}

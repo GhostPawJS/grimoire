@@ -34,6 +34,7 @@ type t
     [GHOSTPAW_GRIMOIRE_GIT_DIR] if it is not given. *)
 val open_ : ?db:string -> ?git_dir:string -> string -> t
 
+(** A closed library may be closed again; any other use is {!Refused}. *)
 val close : t -> unit
 
 (** Closes the library whatever happens. *)
@@ -174,7 +175,8 @@ type commit = Grimoire_engine.History.entry = {
 (** The commits, or those that one spell went through under any of its names; newest first. *)
 val history : ?path:string -> t -> commit list
 
-(** Restores a spell from a commit, as a new one; [false] if it was not there. *)
+(** Restores a spell from a commit, as a new one; [false] if it was not there, or if its files could not
+    be replaced. *)
 val rollback : t -> string -> string -> bool
 
 (** {2 Checking} *)

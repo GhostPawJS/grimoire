@@ -157,6 +157,15 @@ static char **copy_strings(value list, char **first, size_t count) {
   return copy;
 }
 
+/* Whether the list sets the variable: of two with one name, programs see the first. */
+static int is_replaced(const char *variable, value list) {
+  const char *end = strchr(variable, '=');
+  size_t length = end == NULL ? strlen(variable) : (size_t)(end - variable) + 1;
+  for (mlsize_t i = 0; i < Wosize_val(list); i++)
+    if (strncmp(String_val(Field(list, i)), variable, length) == 0) return 1;
+  return 0;
+}
+
 static void free_strings(char **strings, size_t kept) {
   for (size_t i = kept; strings[i] != NULL; i++) caml_stat_free(strings[i]);
   caml_stat_free(strings);
@@ -313,8 +322,13 @@ value grimoire_run(value arguments, value extra, value input, value timeout) {
   int ends[3], status = 0, stopped = 0, failure;
   pid_t child;
   while (environ[variables] != NULL) variables++;
+  char **inherited = caml_stat_alloc((variables + 1) * sizeof *inherited);
+  size_t kept = 0;
+  for (size_t i = 0; i < variables; i++)
+    if (!is_replaced(environ[i], extra)) inherited[kept++] = environ[i];
   char **program = copy_strings(arguments, NULL, 0);
-  char **environment = copy_strings(extra, environ, variables);
+  char **environment = copy_strings(extra, inherited, kept);
+  caml_stat_free(inherited);
   char *given = caml_stat_alloc(size + 1);
   memcpy(given, String_val(input), size);
   caml_enter_blocking_section_no_pending();
@@ -337,7 +351,7 @@ value grimoire_run(value arguments, value extra, value input, value timeout) {
   pthread_mutex_unlock(&starting);
   caml_leave_blocking_section();
   free_strings(program, 0);
-  free_strings(environment, variables);
+  free_strings(environment, kept);
   caml_stat_free(given);
   result = caml_alloc_tuple(3);
   Store_field(result, 0,

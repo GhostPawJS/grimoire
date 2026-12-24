@@ -69,6 +69,24 @@ let rec unless_locked ?(attempts = 20) run =
       unless_locked ~attempts:(attempts - 1) run
   | exception error -> Fault.rethrow error
 
+(* Git runs its hooks with such paths, relative to where it was started. In another folder they would
+   name other files: with an index that seems to be missing, Git tracks nothing. *)
+let located () =
+  let separator = if Paths.is_windows () then ";" else ":" in
+  let absolute path = if path = "" || Paths.is_absolute path then path else Paths.absolute path in
+  List.filter_map
+    (fun name ->
+      match Host.env name with
+      | None | Some "" -> None
+      | Some value ->
+          let paths = if name = "GIT_ALTERNATE_OBJECT_DIRECTORIES" then Text.split value separator else [ value ] in
+          let fixed = Text.concat separator (List.map absolute paths) in
+          if fixed = value then None else Some (name ^ "=" ^ fixed))
+    [
+      "GIT_INDEX_FILE"; "GIT_OBJECT_DIRECTORY"; "GIT_ALTERNATE_OBJECT_DIRECTORIES"; "GIT_COMMON_DIR";
+      "GIT_CONFIG_GLOBAL"; "GIT_CONFIG_SYSTEM"; "GIT_TEMPLATE_DIR";
+    ]
+
 (** Runs a command that works with the files of the root. It starts there: Git takes paths relative
     to the current directory if that happens to be inside. *)
 let work ?shown context dir arguments =
@@ -78,7 +96,7 @@ let work ?shown context dir arguments =
     let shown = "--work-tree" :: context.root :: "--git-dir" :: dir :: shown in
     (* Git refuses an empty name, which must not mean the current directory. *)
     if context.root = "" then start shown
-    else start ~shown ("-C" :: root :: "--work-tree" :: root :: "--git-dir" :: dir :: arguments)
+    else start ~environment:(located ()) ~shown ("-C" :: root :: "--work-tree" :: root :: "--git-dir" :: dir :: arguments)
   in
   Blob.text (unless_locked run)
 

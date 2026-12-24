@@ -7,7 +7,7 @@ let spawn : string -> string array -> string array -> string -> float -> spawned
   [%mel.raw
     {|(name, args, extra, input, timeout) => {
 	const result = process.getBuiltinModule('node:child_process').spawnSync(name, args, {
-		env: extra.length === 0 ? process.env : { ...process.env, ...Object.fromEntries(extra.map(pair => pair.split('='))) },
+		env: extra.length === 0 ? process.env : { ...process.env, ...Object.fromEntries(extra.map(pair => [pair.slice(0, pair.indexOf('=')), pair.slice(pair.indexOf('=') + 1)])) },
 		input,
 		timeout,
 		maxBuffer: Infinity,

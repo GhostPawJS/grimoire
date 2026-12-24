@@ -134,7 +134,19 @@ let%test_unit "a library is shared, and closed for good [budget 5s: programs]" =
       ignore (Grimoire.drop_note b ~source:"practice" "x");
       check "seen by both" ((Grimoire.get b "general/one").rank = 1 && List.length (Grimoire.pending_notes a) = 1);
       Grimoire.close a;
-      fails (function Grimoire.Refused _ -> true | _ -> false) (fun () -> Grimoire.pending_notes a);
+      Grimoire.close a;
+      List.iter
+        (fun (name, use) ->
+          fails (function Grimoire.Refused _ -> true | error -> check (name ^ Printexc.to_string error) false; false) use)
+        [
+          ("notes", fun () -> ignore (Grimoire.pending_notes a)); ("list", fun () -> ignore (Grimoire.list a));
+          ("update", fun () -> Grimoire.update a "general/one" (skill ~body:"No" "one"));
+          ("rollback", fun () -> ignore (Grimoire.rollback a "general/one" "HEAD"));
+          ("repair", fun () -> ignore (Grimoire.repair a "general/one"));
+          ("tool", fun () -> ignore (Grimoire.call a "search_grimoire" (Record [ ("query", Text "one") ])));
+        ];
+      check "unchanged" (Grimoire.content b "general/one" = skill "one");
+      check "closed inside" (Grimoire.with_open (folder ^ "/spells") (fun library -> Grimoire.close library; 1) = 1);
       Grimoire.close b;
       Out_channel.with_open_bin (folder ^ "/text") (fun file -> output_string file (String.make 5000 'x'));
       fails (function Grimoire.Storage _ -> true | _ -> false) (fun () -> Grimoire.open_ ~db:(folder ^ "/text") (folder ^ "/spells"));

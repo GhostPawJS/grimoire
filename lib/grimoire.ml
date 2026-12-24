@@ -14,12 +14,17 @@ let given now = match now with Some now -> now | None -> Clock.now ()
 let check_moment now =
   Calendar.check now;
   if now > 8.64e15 then Fault.raise_ Validation "now must be before the year 275761"
-let on (library : t) = library.repository
+
+let is_open (library : t) = match library.db with Some db -> db.is_open | None -> false
+let check_open library = if not (is_open library) then raise (Refused "database is not open")
+
+let on (library : t) =
+  check_open library;
+  library.repository
 
 let db (library : t) =
-  match library.db with
-  | Some db when db.is_open -> db
-  | _ -> raise (Refused "database is not open")
+  check_open library;
+  Option.get library.db
 
 (* {1 Libraries} *)
 
@@ -28,7 +33,7 @@ let open_ ?(db = Opening.memory) ?git_dir root =
   | library -> library
   | exception Opening.Refused { message; _ } -> raise (Refused message)
 
-let close = Opening.close
+let close library = if is_open library then Opening.close library
 
 let with_open ?db ?git_dir root run =
   let library = open_ ?db ?git_dir root in
@@ -179,4 +184,6 @@ let find name =
   match Tools.find name with Some tool -> tool | None -> raise (Refused ("There is no tool " ^ name))
 
 let tool_schema name = (find name).schema.json
-let call library name input = Tool.to_json (Http.run (Tools.start (find name) library input))
+let call library name input =
+  check_open library;
+  Tool.to_json (Http.run (Tools.start (find name) library input))
