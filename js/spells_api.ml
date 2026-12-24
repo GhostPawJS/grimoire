@@ -123,7 +123,7 @@ let rank context path =
 let history context path =
   let context = Given.context context and path = Given.path path in
   Option.iter (fun path -> ignore (Safe_path.spell context.root path)) path;
-  Json.list Codec.commit (History.entries ?path (Git_dir.of_context context))
+  Json.list Codec.commit (History.entries_of ?path context)
 
 let pendingChanges context path =
   Json.list Codec.changes (Seal.changes (Given.context context) ?path:(Given.path path) ())
@@ -136,10 +136,10 @@ let seal context db paths message =
 
 let rollback context path reference =
   let path = Given.text path in
-  let is_restored = Rollback.run (Given.context_to_change context) path reference in
+  let is_restored = Rollback.run (Given.context_to_change context) path (Json.display reference) in
   Json.record
     (("success", Json.boolean is_restored)
-    :: (if is_restored then [ ("restoredRef", Json.text reference) ] else []))
+    :: (if is_restored then [ ("restoredRef", reference) ] else []))
 
 (* {1 Validation} *)
 

@@ -50,16 +50,16 @@ let save db snapshot =
     ("INSERT INTO grimoire_health (" ^ columns ^ ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
     [
       Db.of_text snapshot.computed_at;
-      Db.of_int snapshot.spells;
+      Exact.count snapshot.spells;
       json snapshot.chapters;
       json snapshot.ranks;
       json snapshot.stale;
       json snapshot.dormant;
       json snapshot.oversized;
-      Db.of_int snapshot.pending_notes;
-      Db.of_int snapshot.routed_notes;
+      Exact.count snapshot.pending_notes;
+      Exact.count snapshot.routed_notes;
       json snapshot.clusters;
-      Db.of_int snapshot.drafts;
+      Exact.count snapshot.drafts;
       json snapshot.balance;
       json snapshot.health;
       json snapshot.velocity;

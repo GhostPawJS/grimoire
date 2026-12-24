@@ -2,6 +2,13 @@
 
 open Hunt.System
 
+(* Nothing a test forgets to say may lead to the spells, the history or the notes of its user. *)
+let () =
+  Unix.putenv "HOME" (Filename.concat (Sys.getcwd ()) "no-home");
+  List.iter
+    (fun name -> Unix.putenv ("GHOSTPAW_" ^ name) "")
+    [ "GRIMOIRE_DB"; "GRIMOIRE_ROOT"; "GRIMOIRE_GIT_DIR"; "GRIMOIRE_REQUIRE_EXPLICIT"; "QUIET" ]
+
 let cli = "../../bin/main.exe"
 let grimoire arguments = (cli :: arguments) @ [ "--db"; "state/grimoire.db"; "--root"; "state/spells" ]
 let drop content = grimoire [ "note"; "drop"; content; "--source"; "hunt"; "-q" ]
@@ -149,7 +156,7 @@ let fastest_ms run =
     ignore (run ());
     1000. *. (Unix.gettimeofday () -. start)
   in
-  List.fold_left min infinity (List.init 12 (fun _ -> time ()))
+  List.fold_left min infinity (List.init 15 (fun _ -> time ()))
 
 let%system "it starts at once" =
  fun sb ->

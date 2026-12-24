@@ -12,7 +12,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 - The engine is written in OCaml. The npm package is transpiled from it and keeps its API, types, `node:sqlite` storage and zero runtime dependencies. Commands, output, MCP replies, history and stored data are unchanged.
 - The Linux and macOS binaries are native executables of 5 to 11 MB with SQLite built in. Linux binaries are static and also run on Alpine and other musl systems. The Windows binary still embeds Node.js.
-- Most operations need fewer Git processes: reads usually none, sealing two or three. The log of a repository is kept in `grimoire-log` inside the Git directory and only extended. Commands take 40 to 95% less CPU time, and libraries with long histories gain most.
+- Most operations need fewer Git processes, reads usually none. The log of a repository is kept in `grimoire-log` inside the Git directory and only extended. Commands that work with spells take 55 to 98% less CPU time, and libraries with long histories gain most.
 - Archives are unpacked by the package itself instead of the program `tar`. Special files and entries that lead out of the archive, also through a link, are refused, as are damaged and incomplete archives. Links are never followed.
 - Building from source needs opam with OCaml 5.4, dune and Melange.
 
@@ -25,6 +25,8 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 - A chapter named like a member of JavaScript objects, such as `constructor`, no longer breaks the catalogue and chapter counts, and such a tool action is a validation error.
 - Moving a spell onto itself under another case with `--force` no longer deletes it on case-insensitive file systems.
 - Several processes no longer remove each other's lock after a crash, a program killed while it takes the lock does not block others for a minute, and a Git process that outlives its killed program is waited for.
+- A registry entry with an impossibly large adoption count no longer makes the local index unreadable.
+- Writes refuse a time or count that could not be read back, before they change anything. `now: 1.7e18` made all notes or events unreadable.
 - `submitDraft` without `noteIds` fails with a validation error instead of one of SQLite.
 - Moving a spell whose `SKILL.md` cannot be read fails before anything is moved, and before `--force` removes the spell at the target.
 - `install.sh` says which option lacks its value instead of ending silently.

@@ -2,6 +2,7 @@
  * Unit access to the transpiled OCaml core, below the published surface.
  * Each export only converts between JavaScript values and OCaml's lists, options and variants.
  */
+import './sandbox.ts';
 import * as grimoire from '@ghostpaw/grimoire';
 import { createGrimoireMcpServer, type JsonSchema } from '@ghostpaw/grimoire/mcp';
 import type {

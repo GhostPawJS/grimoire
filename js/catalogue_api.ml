@@ -3,7 +3,7 @@
 let catalogue root db options =
   let now = Given.now_or_clock options and number = Given.number options in
   let warnings, id, snapshot =
-    Catalogue.run (Given.at root options) db
+    Catalogue.run (Given.at_or_default root options) db
       {
         now;
         stale_days = number "staleDays" Defaults.stale_days;
@@ -38,7 +38,7 @@ let computeChapterBalance spells notes =
         ])
     (Catalogue.balance spells notes)
 
-let computeSealVelocity times now = Catalogue.seal_velocity (List.map Json.to_number (Json.items times)) now
+let computeSealVelocity times now = Catalogue.seal_velocity (List.map Json.to_number (Given.items "times" times)) now
 let computeSpellHealth staleness oversize weight = Catalogue.health ~staleness ~oversize ~weight
 
 let computeStaleness last_seal last_read now stale_days dormant_days =

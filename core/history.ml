@@ -83,6 +83,11 @@ let ranks dir =
           counted := (commits, counts);
           counts
 
+(** The same for a root; none if it is unclear where its history is. *)
+let ranks_of context =
+  if not (Git.is_available ()) then no_ranks
+  else match Git_dir.of_context context with dir -> ranks dir | exception error when Fault.is_own error -> no_ranks
+
 let rank ranks path = Option.value (Tbl.find ranks path) ~default:0
 
 (* {1 Entries} *)
@@ -119,3 +124,7 @@ let entries ?path dir =
             | _ -> follow path (if touches path entry then entry :: found else found) rest)
       in
       follow path [] commits
+
+(** The same for a root; none if it is unclear where its history is. *)
+let entries_of ?path context =
+  match Git_dir.of_context context with dir -> entries ?path dir | exception error when Fault.is_own error -> []

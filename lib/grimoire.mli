@@ -18,8 +18,9 @@
     behind the [ghostpaw-grimoire] command line and npm package, and all of them may use a library at
     the same time. The program [git] keeps the history; without it, everything else still works.
     Times are milliseconds since 1970; [now] defaults to the clock. Every function may raise the
-    exceptions below. An exception from a signal handler, such as a timeout, comes out as it is and
-    leaves the library as usable as before; a change of files may not be sealed yet. *)
+    exceptions below. An exception of yours from a signal handler, such as a timeout, comes out as it is and
+    leaves the library as usable as before; a change of files may not be sealed yet. Define one for
+    that: the predefined ones, such as [Failure] and [Not_found], can be mistaken for errors of OCaml. *)
 
 (** {1 Libraries} *)
 

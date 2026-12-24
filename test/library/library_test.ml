@@ -7,7 +7,7 @@ let day = 86_400_000.
 let () =
   List.iter
     (fun (name, value) -> Unix.putenv name value)
-    [ ("GIT_CONFIG_GLOBAL", "/dev/null"); ("GIT_CONFIG_NOSYSTEM", "1") ]
+    [ ("GIT_CONFIG_GLOBAL", "/dev/null"); ("GIT_CONFIG_NOSYSTEM", "1"); ("GHOSTPAW_GRIMOIRE_GIT_DIR", "") ]
 
 let rec clean_up path =
   match (Unix.lstat path).st_kind with
@@ -93,6 +93,12 @@ let%test_unit "evidence is gathered [budget 5s: programs]" =
       ignore (Grimoire.inscribe library ~name:"one" (skill "one"));
       let id = Grimoire.drop_note library ~now ~source_id:"42" ~domain:"general" ~source:"practice" "Check  the changelog" in
       ignore (Grimoire.drop_note library ~source:"practice" "Something else");
+      List.iter
+        (fun now ->
+          fails (is_error Validation) (fun () -> Grimoire.drop_note library ~now ~source:"practice" "Never");
+          fails (is_error Validation) (fun () -> Grimoire.inscribe library ~now ~name:"never" (skill "never"));
+          fails (is_error Not_found) (fun () -> Grimoire.get library "general/never"))
+        [ 1.7e18; 1e16; Float.nan; Float.infinity; -1. ];
       (match Grimoire.pending_notes ~domain:"general" library with
       | [ note ] -> check "note" (note.id = id && note.content = "Check the changelog" && note.source_id = Some "42" && note.created = now)
       | _ -> check "one note" false);
@@ -207,6 +213,8 @@ let%test_unit "a signal handler may raise at any time [budget 60s: hundreds of t
       check "without waiting" (Unix.gettimeofday () -. start < 5.))
 
 let%test_unit "nothing mistakes a caller's timeout for an answer [budget 60s: hundreds of timeouts, some of them in Git]" =
+  (* Defined here, its name does not tell a module. *)
+  let exception Timeout in
   with_library (fun library ->
       for index = 1 to 12 do
         let name = Printf.sprintf "tea-%d" index in
@@ -225,6 +233,9 @@ let%test_unit "nothing mistakes a caller's timeout for an answer [budget 60s: hu
           ( "seal", 40, fun () ->
               Grimoire.update library "general/tea-1" (skill ~body:(string_of_float (Unix.gettimeofday ())) "tea-1");
               ignore (Grimoire.seal library []) );
+          ( "rollback", 40, fun () ->
+              let first = List.hd (List.rev (Grimoire.history ~path:"general/tea-2" library)) in
+              check "restored" (Grimoire.rollback library "general/tea-2" first.hash) );
           ("bad note", 200, fun () -> for _ = 1 to 50 do call "hone_spell" [ ("noteIds", List [ Number 99. ]) ] () done);
         ]
       in
@@ -264,6 +275,30 @@ let%test_unit "nothing mistakes a caller's timeout for an answer [budget 60s: hu
           (fun () -> List.filter_map swallowed calls)
       in
       check (String.concat ", " swallowed) (swallowed = []))
+
+let%test_unit "a caller's failure leaves no lock behind, whenever it comes [budget 60s: hundreds of updates]" =
+  with_folder (fun folder ->
+      let git_dir = folder ^ "/history" in
+      Grimoire.with_open ~git_dir (folder ^ "/spells") (fun library ->
+          ignore (Grimoire.inscribe library ~name:"tea" (skill "tea"));
+          let is_armed = ref false in
+          (* Unlike an exception of the caller's own, this one looks like OCaml's. *)
+          let raise_failure _ = if !is_armed then (is_armed := false; failwith "timeout") in
+          let before = Sys.signal Sys.sigalrm (Signal_handle raise_failure) in
+          let timer after = ignore (Unix.setitimer ITIMER_REAL { it_interval = 0.; it_value = after }) in
+          let update () = Grimoire.update library "general/tea" (skill "tea") in
+          let started = Unix.gettimeofday () in
+          for _ = 1 to 5 do update () done;
+          let usual = (Unix.gettimeofday () -. started) /. 5. in
+          Fun.protect
+            ~finally:(fun () -> is_armed := false; timer 0.; Sys.set_signal Sys.sigalrm before)
+            (fun () ->
+              for _ = 1 to 1000 do
+                (try is_armed := true; timer (0.00001 +. Random.float usual); update () with Failure _ -> ());
+                is_armed := false;
+                timer 0.;
+                check "no lock is left" (not (Sys.file_exists (git_dir ^ "/grimoire.lock")))
+              done)))
 
 let%test_unit "failures of Git are told while the program ignores its children [budget 10s: a dozen of Git's processes]" =
   let before = Sys.signal Sys.sigchld Signal_ignore in

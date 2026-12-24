@@ -128,9 +128,11 @@ let%prop "nothing behind a link is adopted [budget 60s: 60 folders, each committ
           List.iter (fun name -> Files.write_text (folder ^ "/outside/" ^ name) "secret") [ "a"; "b"; "SKILL.md" ];
           Files.write_text (source ^ "/SKILL.md") (Sample.skill "found");
           build source places;
+          (* Some of the places are themselves behind a link. *)
+          let before = Sample.tree (folder ^ "/outside") in
           (match Http.run (Scouting.scout context (folder ^ "/source")) with
           | _ -> ()
           | exception (Fault.Grimoire _ | Fault.Other _) -> ());
           let adopted = Sample.tree (context.root ^ "/general") in
-          Hunt.Unit.check "outside is whole" (List.length (Files.entries (folder ^ "/outside")) = 3);
+          Hunt.Unit.check "outside is whole" (Sample.tree (folder ^ "/outside") = before);
           not (List.exists (fun (_, content) -> Text.contains content "secret" || Text.starts_with content "->") adopted)))

@@ -82,6 +82,10 @@ describe('full grimoire flow', () => {
 				assert.ok(sealed.commitHash.length > 0);
 			}
 
+			// Only reads of a later millisecond than the seal count.
+			const sealed = Date.now();
+			while (Date.now() === sealed);
+
 			const spell = read.getSpell(root, 'general/deploy-vercel', db);
 			assert.equal(spell.name, 'deploy-vercel');
 

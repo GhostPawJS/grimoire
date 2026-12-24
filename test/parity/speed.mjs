@@ -209,7 +209,9 @@ function native(base) {
 const median = (samples) => samples.sort((a, b) => a - b)[samples.length >> 1];
 const round = (value) => Number(value.toPrecision(3));
 const runsGit = (name) =>
-	/^(pendingChanges|seal|inscribe|moveSpell|shelve|unshelve|rollback|deleteSpell)$/.test(name);
+	/^(pendingChanges|updateSpell|seal|inscribe|moveSpell|shelve|unshelve|rollback|deleteSpell)$/.test(
+		name,
+	);
 try {
 	const names = ['native', 'npm', 'reference'];
 	mkdirSync(join(folder, names[2]));

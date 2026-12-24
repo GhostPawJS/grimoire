@@ -102,7 +102,7 @@ let drop db ?source_id ?domain ~now ~source content =
       Db.of_text (Text.collapse_spaces content);
       Db.of_text_opt domain;
       Db.of_text "pending";
-      Db.of_real now;
+      Exact.real now;
     ]
 
 let distill db id path =

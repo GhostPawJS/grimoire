@@ -9,6 +9,11 @@ exception System = Fault.System
 exception Refused = Fault.Other
 
 let given now = match now with Some now -> now | None -> Clock.now ()
+
+(* The last moment that has a date; much larger numbers could not be read back. *)
+let check_moment now =
+  Calendar.check now;
+  if now > 8.64e15 then Fault.raise_ Validation "now must be before the year 275761"
 let on (library : t) = library.repository
 
 let db (library : t) =
@@ -96,6 +101,7 @@ type duplicate = Keeper.duplicate = { existing : string; similarity : float }
 type inscribed = Keeper.inscription = { spell : spell; warnings : duplicate list; no_op : bool }
 
 let inscribe library ?now ?strict ?force ?chapter ~name content =
+  Option.iter check_moment now;
   Keeper.inscribe ~db:(db library) ?now ?strict ?force ?chapter (on library) ~name content
 
 let update library ?strict path content = Keeper.update ?strict (on library) path content
@@ -112,7 +118,7 @@ let diff library path = Seal.diff (on library) path
 
 type commit = History.entry = { hash : string; subject : string; date : string; files : string list }
 
-let history ?path library = History.entries ?path (Git_dir.of_context (on library))
+let history ?path library = History.entries_of ?path (on library)
 let rollback library path reference = Rollback.run (on library) path reference
 
 type issue = { is_error : bool; code : string; message : string }
@@ -153,7 +159,9 @@ type note = Notes.t = {
 }
 
 let drop_note library ?now ?source_id ?domain ~source content =
-  Notes.drop (db library) ?source_id ?domain ~now:(given now) ~source content
+  let now = given now in
+  check_moment now;
+  Notes.drop (db library) ?source_id ?domain ~now ~source content
 
 let pending_notes ?domain library = Notes.pending ?domain (db library)
 let distill library id path = Notes.distill (db library) (float_of_int id) path

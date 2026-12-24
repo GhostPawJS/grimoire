@@ -12,6 +12,10 @@ let is_mine directory = List.mem (Host.thread (), directory) (Atomic.get held)
 (** Where a file can be prepared beside [path] without meeting that of another writer. *)
 let draft path = Text.concat "." [ path; Num.show (Host.process_id ()); Num.show (Host.thread ()) ]
 
+(* Files alone are touched here. What has no code of the system comes from a signal handler of the
+   program around the library, even a [Failure], and must not leave a lock behind. *)
+let is_of_system error = Fault.system error <> ""
+
 let stale_after = 60_000.
 let patience = 10_000.
 
@@ -50,7 +54,7 @@ let create path ~ours =
         true
     | exception error ->
         Files.remove draft;
-        if not (Fault.is_own error) then Fault.rethrow error;
+        if not (is_of_system error) then Fault.rethrow error;
         (* Some file systems give no second names. *)
         Fault.system error <> "EEXIST" && Files.create_new path !ours)
 
@@ -58,12 +62,13 @@ let create path ~ours =
 let remove path ~ours =
   match Files.read_text path with
   | text -> if text = ours then Files.remove path
-  | exception error when Fault.is_own error -> ()
+  | exception error -> if not (is_of_system error) then Fault.rethrow error
 
 (* Whatever a signal handler raises meanwhile has to wait. *)
 let rec finish ?(tries = 100) release =
-  try release () with error when tries > 0 && not (Fault.is_own error) ->
-    finish ~tries:(tries - 1) release;
+  try release ()
+  with error ->
+    if tries > 0 && not (is_of_system error) then finish ~tries:(tries - 1) release;
     Fault.rethrow error
 
 (** Removes an abandoned lock. Of several processes that notice one, the first removes it; the rest

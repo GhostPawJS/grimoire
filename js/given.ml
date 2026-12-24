@@ -17,14 +17,25 @@ let wrong_type : string -> 'a = [%mel.raw "message => { throw new TypeError(mess
 (** The items of a list that has to be one. *)
 let items name value = if Json.is_array value then Json.items value else wrong_type (name ^ " must be an array")
 
+(** What has a JSON form; a function has none. *)
+let encodable name value =
+  if List.mem (Js.typeof value) [ "undefined"; "function"; "symbol" ] then wrong_type (name ^ " has no JSON form") else value
+
 (** A list of texts that may be missing. *)
 let texts options name = Codec.field options name (fun value -> List.map Json.to_text (items name value))
 
-(** An empty name counts as none, except where a caller passes it on its own. *)
-let git_dir options = match Codec.text_field options "gitDir" with Some "" -> None | found -> found
+(** An empty name counts as none, except where a caller passes it on its own. Anything else that is no
+    text goes on as it is, [null] too: whoever uses it as a path is refused. *)
+let git_dir options =
+  let value = Json.get options "gitDir" in
+  if Json.is_undefined value || (Json.is_text value && Json.to_text value = "") then None else Some (Json.to_text value)
+
+(** For what has always taken any empty value, such as [null], for the default history. *)
+let git_dir_or_default options = if Json.is_truthy (Json.get options "gitDir") then git_dir options else None
 
 let context json : Git.context = { root = Json.to_text (Json.get json "root"); git_dir = git_dir json }
 let at root options : Git.context = { root; git_dir = git_dir options }
+let at_or_default root options : Git.context = { root; git_dir = git_dir_or_default options }
 
 (* Nothing is written while it is in doubt where: [null] is a mistake here, not the default. *)
 let sure options = if Json.is_null (Json.get options "gitDir") then wrong_type "gitDir must be a string" else options

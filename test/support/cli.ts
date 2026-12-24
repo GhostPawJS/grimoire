@@ -2,6 +2,7 @@
  * Drives the command line as a user does: a real process with real streams and exit codes.
  * `GRIMOIRE_CLI` selects the program, so one suite covers the npm build and the native binary.
  */
+import './sandbox.ts';
 import { spawn } from 'node:child_process';
 import { resolve as absolute } from 'node:path';
 import { fileURLToPath } from 'node:url';

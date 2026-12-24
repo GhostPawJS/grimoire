@@ -82,7 +82,7 @@ let shared_git_warning context =
       ]
     else []
 
-let history ?path context = History.entries ?path (Git_dir.of_context context.repository)
+let history ?path context = History.entries_of ?path context.repository
 let latest_hash = function (entry : History.entry) :: _ -> Some entry.hash | [] -> None
 let latest_short entries = match latest_hash entries with Some hash -> Codec.short hash | None -> ""
 

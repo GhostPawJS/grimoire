@@ -39,7 +39,7 @@ type t = { id : int; spell : string; event : string; context : string option; ti
 (** Records an event under any name; the table refuses unknown ones. *)
 let log_named db ?context ~now spell event =
   Db.insert db "INSERT INTO spell_events (spell, event, context_id, ts) VALUES (?, ?, ?, ?)"
-    [ Db.of_text spell; Db.of_text event; Db.of_text_opt context; Db.of_real now ]
+    [ Db.of_text spell; Db.of_text event; Db.of_text_opt context; Exact.real now ]
 
 let log db ?context ~now spell kind = log_named db ?context ~now spell (kind_name kind)
 

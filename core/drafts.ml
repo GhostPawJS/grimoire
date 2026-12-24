@@ -62,7 +62,7 @@ let submit db ~now ~title ~rationale ~notes ~chapter =
       Db.of_text (Json.print notes);
       Db.of_text chapter;
       Db.of_text "pending";
-      Db.of_real now;
+      Exact.real now;
     ]
 
 let settle db id status =

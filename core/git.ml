@@ -75,9 +75,10 @@ let work ?shown context dir arguments =
   let shown = Option.value shown ~default:arguments in
   let root = Paths.absolute context.root in
   let run () =
-    start
-      ~shown:("--work-tree" :: context.root :: "--git-dir" :: dir :: shown)
-      ("-C" :: root :: "--work-tree" :: root :: "--git-dir" :: dir :: arguments)
+    let shown = "--work-tree" :: context.root :: "--git-dir" :: dir :: shown in
+    (* Git refuses an empty name, which must not mean the current directory. *)
+    if context.root = "" then start shown
+    else start ~shown ("-C" :: root :: "--work-tree" :: root :: "--git-dir" :: dir :: arguments)
   in
   Blob.text (unless_locked run)
 

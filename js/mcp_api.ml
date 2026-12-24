@@ -122,6 +122,7 @@ let check given =
   match Opening.check_default (options_of given) with
   | () -> Json.undefined
   | exception Opening.Refused { message; _ } -> Json.text message
+  | exception error -> Fault.rethrow error
 
 let session given = Session.make ?own:(Given.db (Json.get given "db")) (options_of given)
 

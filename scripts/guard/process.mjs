@@ -5,6 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
+// No guard works on the history or the notes of whoever runs it.
+delete process.env.GHOSTPAW_GRIMOIRE_GIT_DIR;
+delete process.env.GHOSTPAW_GRIMOIRE_DB;
+
 // File-backed stdio also works in runners that prohibit socketpair-backed child pipes.
 function capture() {
 	const dir = mkdtempSync(join(tmpdir(), 'guard-process-'));

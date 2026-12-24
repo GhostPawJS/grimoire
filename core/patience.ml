@@ -17,6 +17,7 @@ let run exec work =
     | exception error when left > 0 && Fault.is_busy error ->
         Clock.pause ();
         attempt (left - 1)
+    | exception error -> Fault.rethrow error
   in
   match
     set exec "15";

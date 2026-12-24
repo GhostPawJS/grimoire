@@ -125,8 +125,9 @@ let be_patient db = add_to patients db
 let is_patient db = is_among patients db
 
 let write db sql params =
-  let work () = with_statement db sql params execute in
-  if is_patient db && Option.value (depth_of depths db) ~default:0 = 0 then Patience.run (exec db) work else work ()
+  let work () = with_statement db sql params execute and is_outside () = Option.value (depth_of depths db) ~default:0 = 0 in
+  if is_idle db && not (is_outside ()) then Nesting.refuse_rest ();
+  if is_patient db && is_outside () then Patience.run (exec db) work else work ()
 
 let run db sql params = ignore (write db sql params)
 let insert db sql params = to_number (last_rowid (write db sql params))

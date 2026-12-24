@@ -94,11 +94,11 @@ let scout root db source options =
   promise (fun () ->
       map
         (Scouting.scout ?db:(Given.db db) ?strict:(Given.strict options) ?chapter
-           ?filter (Given.at root options) source)
+           ?filter (Given.at_or_default root options) source)
         (adopted "imported"))
 
 let checkUpdates root db options =
-  promise (fun () -> map (Scouting.check_updates (Given.at root options) db) (Json.list Codec.update_check))
+  promise (fun () -> map (Scouting.check_updates (Given.at_or_default root options) db) (Json.list Codec.update_check))
 
 let applyUpdate root db path options =
   promise (fun () ->

@@ -13,7 +13,7 @@ external of_promise : Json.t Js.Promise.t -> Json.t = "%identity"
 
 let context json : Tools.context =
   {
-    repository = Given.context json;
+    repository = Given.at_or_default (as_text (get json "root")) json;
     db = Given.db (get json "db");
     has_own_git_dir = Codec.flag_field json "gitDirExplicit" = Some true;
   }

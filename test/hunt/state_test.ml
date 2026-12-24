@@ -66,18 +66,20 @@ let rec run db = function
             raise Exit)
       with Exit -> ())
 
+(* Which of two notes of the same moment is kept is up to the database, so each gets its own. *)
+let apart = List.mapi (fun index -> function Drop (content, domain, time) -> Drop (content, domain, (100 * time) + index) | Expire time -> Expire (100 * time) | call -> call)
+
 let%prop "notes are the list that the calls describe [budget 5s: 500 databases]" =
   Hunt.Prop.forall ~count:500 ~print:(Print.list show_call) Gen.(list_size (int_range 0 15) gen_call) (fun calls ->
       Sample.with_db (fun db ->
+          let calls = apart calls in
           List.iter (run db) calls;
           let notes = List.fold_left apply [] calls in
-          (* Which of two notes of the same moment goes first is up to the database. *)
-          let is_exact = not (List.exists (function Keep _ -> true | _ -> false) calls) in
           let of_status status = List.filter (fun (note : Notes.t) -> note.status = status) notes in
           let all = Notes.list ~limit:(-1.) db in
           let count status = List.length (List.filter (fun (note : Notes.t) -> note.status = status) all) in
           let domains = [ "ops"; "Ops"; "" ] in
-          ((not is_exact) || List.rev all = notes)
+          List.rev all = notes
           && count "pending" = List.length (of_status "pending")
           && Notes.count_pending db = count "pending"
           && Notes.list ~limit:2. ~offset:1. db = List.take (max 0 (min 2 (List.length all - 1))) (List.drop (min 1 (List.length all)) all)
@@ -135,6 +137,29 @@ let%test_unit "queries use the indexes made for them" =
       uses "COVERING INDEX idx_events_spell" "SELECT DISTINCT spell FROM spell_events";
       uses "COVERING INDEX idx_notes_status" "SELECT COUNT(*) as count FROM spell_notes WHERE status = 'pending'")
 
+let%test_unit "an integer that Node.js could not read is an error, a real number is not" =
+  Sample.with_db (fun db ->
+      Db.exec db "CREATE TABLE sizes(whole INTEGER, real REAL)";
+      Db.run db "INSERT INTO sizes VALUES (?, ?)" [ Db.of_real 1e16; Db.of_real 1e16 ];
+      let read name = Db.one db ("SELECT " ^ name ^ " FROM sizes") [] (fun row -> Db.real row (Db.col 0 name)) in
+      let message = Sample.refused (fun () -> read "whole") in
+      Hunt.Unit.check message (message = "Value is too large to be represented as a JavaScript number: 10000000000000000");
+      Hunt.Unit.check "real" (read "real" = Some 1e16))
+
+let%test_unit "after SQLite has ended a transaction, nothing more is stored" =
+  Sample.with_db (fun db ->
+      (* A full disk, for one, ends all of it at once. The trigger does the same. *)
+      Db.exec db
+        "CREATE TABLE items(x); CREATE TRIGGER full BEFORE INSERT ON items WHEN NEW.x = 2 BEGIN SELECT RAISE(ROLLBACK, 'disk is full'); END";
+      let alone x = Db.run db (Printf.sprintf "INSERT INTO items VALUES (%d)" x) [] in
+      let nested x = Db.transaction db (fun () -> alone x) in
+      List.iter
+        (fun (name, store) ->
+          let store x = ignore (Sample.refused (fun () -> store x)) in
+          Hunt.Unit.check (name ^ " refused") (Sample.refused (fun () -> Db.transaction db (fun () -> List.iter store [ 1; 2; 3 ])) <> "");
+          Hunt.Unit.check name (count db "(SELECT COUNT(*) FROM items)" = 0))
+        [ ("alone", alone); ("nested", nested) ])
+
 exception Timeout
 
 (* A signal handler that raises while the rollback of [failure] runs. *)
@@ -147,6 +172,7 @@ let%test_unit "a timeout during a rollback comes out, and the rollback is done" 
         is_open := Text.starts_with sql "BEGIN" || Text.starts_with sql "SAVEPOINT"
       in
       let attempt () =
+        is_open := depth > 0;
         Nesting.attempt ~exec ~is_idle:(fun () -> not !is_open) ~is_patient:false ~depth ~set_depth:ignore (fun () -> raise failure)
       in
       Hunt.Unit.check "the timeout" (match attempt () with _ -> false | exception Timeout -> true | exception _ -> false);

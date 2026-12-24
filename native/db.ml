@@ -22,6 +22,7 @@ external int : row -> col -> int = "grimoire_col_int" [@@noalloc]
 external real : row -> (col[@untagged]) -> (float[@unboxed]) = "grimoire_no_bytecode" "grimoire_col_real" [@@noalloc]
 external text : row -> col -> string = "grimoire_col_text"
 external is_null : row -> col -> bool = "grimoire_col_null" [@@noalloc]
+external column_type : row -> col -> int = "grimoire_col_type" [@@noalloc]
 
 type cached = { mutable statement : statement; mutable busy : bool }
 
@@ -78,6 +79,15 @@ let of_text value = Text value
 let of_text_opt = function Some value -> Text value | None -> Null
 let of_real_opt = function Some value -> Real value | None -> Null
 let col index _name : col = index
+
+(** As in Node.js, an integer that a float does not hold exactly is an error: the npm package could
+    not read it either. *)
+let real row col =
+  let number = real row col in
+  if Float.abs number > 9007199254740991. && column_type row col = 1 then
+    Fault.other ("Value is too large to be represented as a JavaScript number: " ^ text row col);
+  number
+
 let real_opt row col = if is_null row col then None else Some (real row col)
 let text_opt row col = if is_null row col then None else Some (text row col)
 
@@ -150,6 +160,7 @@ let iter db sql params visit =
 let be_patient db = db.patient <- true
 
 let run db sql params =
+  if db.depth > 0 && sqlite_idle db.handle then Nesting.refuse_rest ();
   let work () = with_statement db sql params (fun row -> ignore (step row)) in
   if db.patient && db.depth = 0 then Patience.run (exec db) work else work ()
 

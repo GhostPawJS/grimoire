@@ -6,7 +6,7 @@ let exclusively (context : Git.context) body =
   let dir = Git_dir.of_context context in
   Lock.with_ dir (fun () ->
       let has_repository = Git_dir.has_repository dir in
-      if has_repository then Git_index.check_scope (Git_index.files dir);
+      if has_repository then Git_index.check_scope (Git_index.ask context dir);
       body dir has_repository)
 
 let is_tracked dir spell = Git_index.below (Git_index.files dir) spell <> []
@@ -58,6 +58,7 @@ let is_committed dir has_repository path content =
 (** Creates a spell and seals it; [force] replaces one that exists. *)
 let inscribe ?db ?now ?(strict = false) ?(force = false) ?(chapter = Defaults.chapter) (context : Git.context)
     ~name content =
+  Exact.demand_time ?db now;
   exclusively context (fun dir has_repository ->
       check_valid ~strict content;
       let description =

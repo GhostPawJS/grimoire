@@ -41,15 +41,13 @@ let migrate legacy destination root =
 
 (** The Git directory of a root, moving a legacy one into the root first. *)
 let resolve root = function
-  | Some given -> (
+  | Some given ->
       let explicit = Paths.absolute given in
       (* A store that was copied into this root leads to the copy, so that callers who name it and
          callers who do not keep writing to the same one. *)
       let destination = own root in
-      match Files.read_text (Paths.join explicit "MIGRATED_TO") with
-      | text when Text.trim text = destination -> destination
-      | _ -> explicit
-      | exception error when Fault.is_own error -> explicit)
+      let marker = Paths.join explicit "MIGRATED_TO" in
+      if Files.exists marker && Text.trim (Files.read_text marker) = destination then destination else explicit
   | None ->
       let destination = own root in
       let legacy = Paths.resolve root ("../" ^ name) in

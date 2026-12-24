@@ -3,12 +3,13 @@
 open Hunt.Unit
 open Grimoire_engine
 
-let median work = median_ms ~runs:5 work
+(* A busy machine slows most runs, slow code slows all. *)
+let fastest work = List.fold_left min infinity (List.init 5 (fun _ -> median_ms ~runs:1 work))
 
 (** Eight times the data may take [limit] times as long, where quadratic work would take 64 times.
     Another program can disturb a measurement but not several, so a bad one is repeated. *)
 let rec is_linear ?(limit = 20.) ?(attempts = 4) name small large =
-  let before = Float.max 0.05 (median small) and after = median large in
+  let before = Float.max 0.05 (fastest small) and after = fastest large in
   if after > limit *. before then
     if attempts > 1 then is_linear ~limit ~attempts:(attempts - 1) name small large
     else fail (Printf.sprintf "%s: %.2f ms, then %.2f ms" name before after)

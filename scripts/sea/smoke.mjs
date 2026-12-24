@@ -24,8 +24,13 @@ const dir = mkdtempSync(join(tmpdir(), 'sea-smoke-'));
 const db = join(dir, 'grimoire.db');
 // The spell root is created with `git init`, which prints a branch-name hint to
 // stderr when init.defaultBranch is unset. Pin git's own default to keep stderr empty.
+// Nothing here may lead to the spells of whoever runs it.
 const env = {
 	...process.env,
+	HOME: dir,
+	USERPROFILE: dir,
+	GHOSTPAW_GRIMOIRE_DB: db,
+	GHOSTPAW_GRIMOIRE_GIT_DIR: '',
 	GHOSTPAW_GRIMOIRE_ROOT: join(dir, 'spells'),
 	GIT_CONFIG_COUNT: '1',
 	GIT_CONFIG_KEY_0: 'init.defaultBranch',

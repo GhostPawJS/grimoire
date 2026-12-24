@@ -168,6 +168,10 @@ value grimoire_col_null(value stmt, value col) {
   return Val_bool(sqlite3_column_type(STMT(stmt), Int_val(col)) == SQLITE_NULL);
 }
 
+value grimoire_col_type(value stmt, value col) {
+  return Val_int(sqlite3_column_type(STMT(stmt), Int_val(col)));
+}
+
 value grimoire_col_text(value stmt, value col) {
   const char *text = (const char *)sqlite3_column_text(STMT(stmt), Int_val(col));
   /* Like node:sqlite, text ends at its first NUL. */

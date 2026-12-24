@@ -91,6 +91,11 @@ let files dir =
         | None -> ask_git dir
         | exception error when Fault.is_own error -> ask_git dir)
 
+(** All tracked files, asked of Git itself: that also tells whether it can use the repository, before
+    a write changes files whose old content only the history could bring back. *)
+let ask context dir =
+  List.filter (( <> ) "") (Text.split (Git.work context dir [ "ls-files"; "-z" ]) "\000")
+
 (** The files among [files] below the folder [path]. *)
 let below files path = List.filter (fun file -> Text.starts_with file (path ^ "/")) files
 

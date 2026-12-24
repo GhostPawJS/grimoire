@@ -60,7 +60,7 @@ let dismissDraft db id = Drafts.dismiss db id
 
 let submitDraft db input =
   let now = Given.now_or_clock input and field name = to_text (get input name) and notes = get input "noteIds" in
-  if Json.is_undefined notes then Fault.raise_ Validation "noteIds must be a list of note ids";
+  if List.mem (Js.typeof notes) [ "undefined"; "function"; "symbol" ] then Fault.raise_ Validation "noteIds must be a list of note ids";
   id_record
     (Drafts.submit db ~now ~title:(field "title") ~rationale:(field "rationale") ~notes
        ~chapter:(field "chapter"))
@@ -111,22 +111,22 @@ let initHealthTables db = Health.install db
 
 let snapshot input : Health.snapshot =
   let field = get input in
-  let count name = Json.to_int (field name) in
+  let json name = Given.encodable name (field name) and count name = Json.to_int (field name) in
   {
     computed_at = to_text (field "computedAt");
     spells = count "totalSpells";
-    chapters = field "chapterDistribution";
-    ranks = field "rankDistribution";
-    stale = field "staleSpells";
-    dormant = field "dormantSpells";
-    oversized = field "oversizedSpells";
+    chapters = json "chapterDistribution";
+    ranks = json "rankDistribution";
+    stale = json "staleSpells";
+    dormant = json "dormantSpells";
+    oversized = json "oversizedSpells";
     pending_notes = count "pendingNotes";
     routed_notes = count "notesRouted";
-    clusters = field "orphanClusters";
+    clusters = json "orphanClusters";
     drafts = count "draftsQueued";
-    balance = field "chapterBalance";
-    health = field "spellHealth";
-    velocity = field "sealVelocity";
+    balance = json "chapterBalance";
+    health = json "spellHealth";
+    velocity = json "sealVelocity";
   }
 
 let mapHealthRow row = Codec.snapshot (Db.int row Health.c_id, Health.read row)

@@ -1,4 +1,5 @@
 /** The published package with its namespaces flattened, as the tests use them. */
+import './sandbox.ts';
 import {
 	catalogue as catalogues,
 	drafts,

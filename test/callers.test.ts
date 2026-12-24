@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { catalogue, init, network, read, tools, write } from '@ghostpaw/grimoire';
+import { catalogue, health, init, network, read, registry, tools, write } from '@ghostpaw/grimoire';
 import { createGrimoireMcpServer } from '@ghostpaw/grimoire/mcp';
 import { createTestRoot } from './support/test-root.ts';
 
@@ -196,6 +196,20 @@ describe('callers', () => {
 		);
 	});
 
+	it('get the default history where any empty value has always meant it', async () => {
+		for (const gitDir of [null, false, 0, ''].map(wrong)) {
+			const { rankDistribution } = write.catalogue(root, db, { gitDir });
+			assert.deepEqual(rankDistribution, { 'general/one': 1 });
+			assert.deepEqual(await network.checkUpdates(root, db, { gitDir }), []);
+			const inspect = tools.getGrimoireToolByName('inspect_grimoire_item');
+			const answer = inspect?.handler(
+				{ root, db, gitDir },
+				wrong({ kind: 'spell', path: 'general/one' }),
+			);
+			assert.match((answer as { summary: string }).summary, /rank 1/);
+		}
+	});
+
 	it('do not get more than they asked for by passing null or no list', async () => {
 		write.dropNote(db, { source: 's', content: 'c' });
 		const nothing = wrong(null);
@@ -221,6 +235,148 @@ describe('callers', () => {
 		const adopted = write.adoptSpell(root, db, upstream, { provenance: wrong(false) });
 		assert.equal(adopted.provenance, undefined);
 		assert.equal(adopted.spell.frontmatter.metadata, undefined);
+	});
+
+	it('get an error for a value without a JSON form, and all results for a huge limit', async (t) => {
+		for (const noteIds of [() => 1, Symbol('x')])
+			assert.throws(
+				() =>
+					write.submitDraft(db, {
+						title: 't',
+						rationale: 'r',
+						chapter: 'ops',
+						noteIds: wrong(noteIds),
+					}),
+				{ code: 'GRIMOIRE_VALIDATION' },
+			);
+		assert.throws(() => catalogue.computeSealVelocity(wrong({ length: 1, 0: 1 }), 2), TypeError);
+		const found = ['a', 'b', 'c'].map((name) => ({
+			...{ slug: name, name, description: 'd', adoptionCount: 1 },
+			...{ sourceRepo: `owner/${name}`, sourcePath: `${name}/SKILL.md` },
+			fetchUrl: `https://example.invalid/${name}`,
+		}));
+		t.mock.method(globalThis, 'fetch', async () => Response.json(found));
+		for (const limit of [Number.MAX_SAFE_INTEGER, 2 ** 53 + 2, Number.POSITIVE_INFINITY]) {
+			const results = await network.searchSkills('q', { limit, sources: ['agentskillhub'] });
+			assert.equal(results.length, 3, String(limit));
+		}
+	});
+
+	it('get a result, not an exception, if the history is a link', () => {
+		const elsewhere = join(root, '../elsewhere');
+		renameSync(join(root, '.grimoire-git'), elsewhere);
+		symlinkSync(elsewhere, join(root, '.grimoire-git'), 'junction');
+		try {
+			for (const [name, input] of [
+				['hone_spell', {}],
+				['inscribe_spell', { name: 'two', content: skill('two') }],
+				['update_spell', { path: 'general/one', content: skill('one') }],
+				['manage_spell', { action: 'shelve', path: 'general/one' }],
+			] as const)
+				assert.equal(tool(name, input).ok, false, name);
+			assert.equal(tool('run_catalogue', {}).ok, true);
+			assert.equal(read.listSpells(root)[0]?.rank, 0);
+			assert.deepEqual(read.history({ root }), []);
+			assert.equal(read.rank({ root }, 'general/one'), 0);
+		} finally {
+			rmSync(elsewhere, { recursive: true });
+		}
+	});
+
+	it('can read the index after an answer with an impossible number', async () => {
+		const { fetch } = globalThis;
+		const item = { source: 'github', slug: 'a/b', name: 'found', adoptionCount: 1e16 };
+		globalThis.fetch = async () => Response.json([item]);
+		try {
+			await network.refreshIndex(db, { searchTerms: ['x'] });
+		} finally {
+			globalThis.fetch = fetch;
+		}
+		const [found] = registry.searchIndex(db, 'found');
+		assert.equal(found?.name, 'found');
+		assert.equal(found?.adoptionCount ?? null, null);
+	});
+
+	it('change nothing with a time or count that could not be read back', () => {
+		registry.initRegistryTables(db);
+		write.dropNote(db, { source: 's', content: 'known' });
+		const now = 1.7e18; // in nanoseconds
+		const folder = join(root, 'general', 'one');
+		const item = { source: 'github' as const, slug: 'a', name: 'a', adoptionCount: now };
+		const snapshot = write.catalogue(root, db);
+		const tables = [
+			'spell_notes',
+			'spell_events',
+			'spell_drafts',
+			'scout_index',
+			'grimoire_health',
+		];
+		const stored = () => [
+			...tables.map((name) => db.prepare(`SELECT * FROM ${name}`).all()),
+			read.history({ root }),
+			read.listSpells(root).map(({ path }) => path),
+		];
+		const before = stored();
+		for (const late of [
+			() => write.dropNote(db, { source: 's', content: 'c', now }),
+			() =>
+				write.dropNotes(db, [
+					{ source: 's', content: 'c' },
+					{ source: 's', content: 'c', now },
+				]),
+			() => write.logEvent(db, { spell: 'general/one', event: 'read', now }),
+			() => write.submitDraft(db, { title: 't', rationale: 'r', chapter: 'c', noteIds: [1], now }),
+			() => write.inscribe(root, db, { name: 'two', content: skill('two'), now }),
+			() => write.adoptSpell(root, db, folder, { chapter: 'ops', now }),
+			() => registry.upsertIndexEntry(db, item),
+			() => health.saveCatalogue(db, { ...snapshot, totalSpells: now }),
+		]) {
+			assert.throws(
+				late,
+				/^Error: Value is too large to be represented as a JavaScript number: 17/,
+			);
+			assert.deepEqual(stored(), before);
+		}
+		const { errors } = write.adoptSpells(root, db, [folder], { chapter: 'ops', now });
+		assert.match(errors[0]?.error ?? '', /too large/);
+		assert.deepEqual(stored(), before);
+		assert.equal(write.enforceNoteCap(db, now).expired, 0);
+	});
+
+	it('get the errors of the system as they are', (test) => {
+		if (process.platform === 'win32' || process.getuid?.() === 0) return test.skip();
+		const store = join(root, '.grimoire-git');
+		db.function('close_store', () => {
+			chmodSync(store, 0o555);
+			return 1;
+		});
+		db.exec(
+			'CREATE TEMP TRIGGER closing BEFORE DELETE ON spell_events BEGIN SELECT close_store(); END',
+		);
+		try {
+			assert.throws(
+				() => write.deleteSpell(root, 'general/one', db),
+				(error: NodeJS.ErrnoException) =>
+					error instanceof Error &&
+					error.name === 'Error' &&
+					error.code === 'EACCES' &&
+					/^EACCES.*grimoire\.lock/.test(error.message),
+			);
+		} finally {
+			chmodSync(store, 0o755);
+		}
+	});
+
+	it('cannot store anything alone after SQLite has ended a transaction', () => {
+		db.exec(`CREATE TEMP TRIGGER full BEFORE INSERT ON spell_notes WHEN NEW.content = 'second'
+			BEGIN SELECT RAISE(ROLLBACK, 'disk is full'); END`);
+		const note = (content: string) => ({ source: 's', content });
+		assert.throws(
+			() => write.dropNotes(db, ['first', 'second', 'third'].map(note)),
+			/disk is full/,
+		);
+		assert.equal(read.listNotes(db).length, 0);
+		assert.equal(db.isTransaction, false);
 	});
 
 	it('keep both spells if the one that should replace another cannot be read', (test) => {

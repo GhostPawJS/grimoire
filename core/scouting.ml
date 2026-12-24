@@ -183,6 +183,7 @@ let is_wanted name kind = kind <> Files.Link && name <> ".git" && name <> Git_di
 (** Copies a skill from a local folder and seals it as a new spell. *)
 let adopt ?db ?now ?origin ?(strict = false) ?(chapter = Defaults.chapter) (context : Git.context) folder =
   let root = context.root in
+  Exact.demand_time ?db now;
   Keeper.exclusively context (fun _ _ ->
       let file = Safe_path.inside folder "SKILL.md" in
       if not (Files.exists file) then Safe_path.invalid ("No SKILL.md found at " ^ folder);
@@ -220,7 +221,7 @@ type refusal = { folder : string; error : string; is_seal : bool }
 let adopt_all ?db ?now ?origin ?strict ?chapter (context : Git.context) folders =
   let check () =
     let dir = Git_dir.of_context context in
-    if Git_dir.has_repository dir then Git_index.check_scope (Git_index.files dir)
+    if Git_dir.has_repository dir then Git_index.check_scope (Git_index.ask context dir)
   in
   match check () with
   | exception error when Fault.is_own error ->

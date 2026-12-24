@@ -44,7 +44,7 @@ if (stageOnly) {
 			},
 			{ jsonrpc: '2.0', id: 2, method: 'tools/list' },
 		],
-		{ cwd: stage },
+		{ cwd: stage, env: { ...process.env, GHOSTPAW_GRIMOIRE_ROOT: join(stage, 'root') } },
 	);
 	assert.ok(replies.find((reply) => reply.id === 1)?.result.serverInfo);
 	assert.equal(replies.find((reply) => reply.id === 2)?.result.tools.length, manifest.tools.length);

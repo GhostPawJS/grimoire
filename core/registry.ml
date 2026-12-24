@@ -79,7 +79,7 @@ let remember db entry =
       Db.of_text entry.slug;
       Db.of_text entry.name;
       Db.of_text_opt entry.description;
-      Db.of_real_opt entry.adoptions;
+      (match entry.adoptions with Some count -> Exact.real count | None -> Db.of_real_opt None);
       Db.of_text_opt entry.repo;
       Db.of_text_opt entry.path;
       Db.of_text_opt entry.url;
@@ -116,7 +116,9 @@ let refresh ?(terms = default_terms) db =
   let learn (added, updated) item =
     let entry = entry_of_json item in
     let known = is_known db entry in
-    ignore (remember db entry);
+    (* Node.js could not read a larger number back, and then none of the entries. *)
+    let adoptions = match entry.adoptions with Some count when Exact.is_lost count -> None | known -> known in
+    ignore (remember db { entry with adoptions });
     if known then (added, updated + 1) else (added + 1, updated)
   in
   let rec go counts = function
@@ -352,4 +354,4 @@ let search ?(sources = [ Agentskillhub; Github ]) ?(limit = 10) ?(warn = ignore)
     in
     let* from_github = if List.mem Github sources then search_github query warn else Done [] in
     let* () = locate (List.filter_map (fun (result, is_lost) -> if is_lost then Some result else None) from_hub) warn in
-    Done (Slice.first limit (unique (List.map fst from_hub @ from_github)))
+    Done (Slice.first (Slice.whole (float_of_int limit)) (unique (List.map fst from_hub @ from_github)))
