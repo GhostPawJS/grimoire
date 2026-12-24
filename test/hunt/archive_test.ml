@@ -202,6 +202,12 @@ let%prop "extended headers are read or refused [budget 20s: 500 archives]" =
       ignore (beside_secrets (Tar.unpack (gzip archive)));
       true)
 
+let%test_unit "so is one that ends within the padding of its last file" =
+  let whole = tar [ { name = "a/b"; body = File "text" } ] in
+  match Tar.entries (String.sub whole 0 700) with
+  | _ -> Hunt.Unit.fail "it was read"
+  | exception Fault.Other message -> Hunt.Unit.check message (message = "The archive is incomplete")
+
 let%test "an archive that ends early is refused [budget 2s: files]" =
   let ends = [ 1; 100; 511; 512; 600; 1024 ] in
   List.for_all (fun size -> fst (beside_secrets (Tar.unpack (gzip (String.sub sound 0 size)))) <> None) (List.filter (fun size -> size mod 512 <> 0) ends)

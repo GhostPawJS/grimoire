@@ -84,7 +84,7 @@ let closing db run =
   match run () with
   | value -> value
   | exception error ->
-      (try Db.close db with _ -> ());
+      (try Db.close db with error when Fault.is_own error -> ());
       Fault.rethrow error
 
 let open_database path =

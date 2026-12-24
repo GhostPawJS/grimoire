@@ -138,7 +138,7 @@ let fetch_skills ?strict source =
   | Local folder -> Done { repository = None; skills = find_skills ?strict folder; clean_up = ignore }
   | place ->
       let staging = Files.make_temporary "grimoire-scout-" in
-      let clean_up () = try Files.remove staging with _ -> () in
+      let clean_up () = try Files.remove staging with error when Fault.is_own error -> () in
       catch
         (fun () ->
           let* repository = fetch_into staging place in

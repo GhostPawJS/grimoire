@@ -150,11 +150,12 @@ let move ?db ?(force = false) (context : Git.context) source target =
       Safe_path.check_files root [ source; target ];
       Spell.check_exists root source;
       let from = Safe_path.spell root source and into = Safe_path.spell ~strict:true root target in
+      (* A file that cannot be read stops the move before anything makes room for it. *)
+      let content = Files.read_text (Spell.file from) in
       clear ~force from into target;
       Folder.move from into;
       let name = Safe_path.name target in
       let file = Spell.file into in
-      let content = Files.read_text file in
       if Result.is_ok (Skill_md.parse content) && Safe_path.name source <> name then
         Files.write_text file (rename_field content name);
       checkpoint context dir has_repository [ source; target ] ("move " ^ source ^ " -> " ^ target);

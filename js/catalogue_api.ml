@@ -42,7 +42,10 @@ let computeSealVelocity times now = Catalogue.seal_velocity (List.map Json.to_nu
 let computeSpellHealth staleness oversize weight = Catalogue.health ~staleness ~oversize ~weight
 
 let computeStaleness last_seal last_read now stale_days dormant_days =
-  let last_read = if Json.is_nullish last_read then None else Some (Json.to_number last_read) in
+  let last_read =
+    if Json.is_null last_read then None
+    else Some (if Json.is_undefined last_read then Num.nan else Json.to_number last_read)
+  in
   let found = Catalogue.staleness ~last_seal ~last_read ~now ~stale_days ~dormant_days in
   Json.record
     [

@@ -22,7 +22,7 @@ let dropNote db input = id_record (drop db input)
 
 let dropNotes db inputs =
   Db.transaction db (fun () ->
-      let ids = List.map (drop db) (Json.items inputs) in
+      let ids = List.map (drop db) (Given.items "inputs" inputs) in
       Json.record [ ("ids", Json.list Json.int ids) ])
 
 let distill db id path = Notes.distill db id path
@@ -38,6 +38,7 @@ let filter options name =
   if Json.is_undefined value then None else Some (to_text value)
 
 let listNotes db options =
+  if Json.is_null options then Given.wrong_type "options must be an object";
   Notes.query ?status:(filter options "status") ?domain:(filter options "domain")
     ?limit:(Codec.number_field options "limit") ?offset:(Codec.number_field options "offset") ()
   |> Rows.all Rows.note db

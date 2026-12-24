@@ -134,3 +134,22 @@ let%test_unit "queries use the indexes made for them" =
       uses "idx_events_spell" "SELECT ts FROM spell_events WHERE spell = ? AND event = 'read' AND ts > ? ORDER BY id";
       uses "COVERING INDEX idx_events_spell" "SELECT DISTINCT spell FROM spell_events";
       uses "COVERING INDEX idx_notes_status" "SELECT COUNT(*) as count FROM spell_notes WHERE status = 'pending'")
+
+exception Timeout
+
+(* A signal handler that raises while the rollback of [failure] runs. *)
+let%test_unit "a timeout during a rollback comes out, and the rollback is done" =
+  List.iter
+    (fun (depth, failure) ->
+      let is_open = ref false and left = ref 2 in
+      let exec sql =
+        if Text.starts_with sql "ROLLBACK" && !left > 0 then (decr left; raise Timeout);
+        is_open := Text.starts_with sql "BEGIN" || Text.starts_with sql "SAVEPOINT"
+      in
+      let attempt () =
+        Nesting.attempt ~exec ~is_idle:(fun () -> not !is_open) ~is_patient:false ~depth ~set_depth:ignore (fun () -> raise failure)
+      in
+      Hunt.Unit.check "the timeout" (match attempt () with _ -> false | exception Timeout -> true | exception _ -> false);
+      Hunt.Unit.check "rolled back" (not !is_open);
+      Hunt.Unit.check "else the failure" (match attempt () with _ -> false | exception error -> error == failure))
+    [ (0, Fault.Other "x"); (1, Fault.Other "x") ]

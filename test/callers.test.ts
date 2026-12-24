@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { init, network, read, tools, write } from '@ghostpaw/grimoire';
+import { catalogue, init, network, read, tools, write } from '@ghostpaw/grimoire';
 import { createGrimoireMcpServer } from '@ghostpaw/grimoire/mcp';
 import { createTestRoot } from './support/test-root.ts';
 
@@ -164,5 +164,81 @@ describe('callers', () => {
 		}
 		write.dropNote(db, new Note());
 		assert.equal(read.pendingNotes(db)[0]?.source, 'getter');
+	});
+
+	it('cannot change the default library by passing null as the Git directory', async () => {
+		const options = wrong({ gitDir: null }) as object;
+		const one = 'general/one';
+		const input = { name: 'two', chapter: 'general', content: skill('two') };
+		const upstream = join(root, '.upstream');
+		mkdirSync(upstream, { recursive: true });
+		writeFileSync(join(upstream, 'SKILL.md'), skill('three'));
+		const calls: Array<() => unknown> = [
+			() => write.deleteSpell(root, one, db, options),
+			() => write.shelve(root, one, db, options),
+			() => write.unshelve(root, one, db, options),
+			() => write.moveSpell(root, one, 'general/two', db, options),
+			() => write.updateSpell(root, one, skill('one', '', 'Other'), options),
+			() => write.repair(root, one, options),
+			() => write.repairAll(root, options),
+			() => write.inscribe(root, db, { ...input, ...options }),
+			() => write.adoptSpell(root, db, upstream, options),
+			() => write.adoptSpells(root, db, [upstream], options),
+			() => write.seal(wrong({ root, gitDir: null }), db, [one]),
+			() => write.rollback(wrong({ root, gitDir: null }), one, 'HEAD'),
+			() => init(root, db, options),
+		];
+		for (const call of calls) assert.throws(call, TypeError, String(call));
+		await assert.rejects(network.applyUpdate(root, db, one, options), TypeError);
+		assert.deepEqual(
+			read.listSpells(root).map((spell) => [spell.path, spell.body, spell.rank]),
+			[[one, 'Body\n', 1]],
+		);
+	});
+
+	it('do not get more than they asked for by passing null or no list', async () => {
+		write.dropNote(db, { source: 's', content: 'c' });
+		const nothing = wrong(null);
+		assert.throws(() => read.listNotes(db, nothing), TypeError);
+		assert.throws(() => write.dropNotes(db, nothing), TypeError);
+		assert.throws(() => write.adoptSpells(root, db, nothing), TypeError);
+		assert.throws(() => read.serializeSkillMd(nothing, ''), TypeError);
+		const undated = catalogue.computeStaleness(0, wrong(undefined), 0, 1, 1);
+		assert.equal(undated.isDormant, false);
+		assert.equal(
+			read.serializeSkillMd({ name: 'a', description: 'b' }, nothing),
+			read.serializeSkillMd({ name: 'a', description: 'b' }, ''),
+		);
+		await assert.rejects(network.searchSkills('q', { sources: wrong(1) }), TypeError);
+		await assert.rejects(network.refreshIndex(db, { searchTerms: wrong(1) }), TypeError);
+		const upstream = join(root, '.upstream');
+		mkdirSync(upstream, { recursive: true });
+		writeFileSync(join(upstream, 'SKILL.md'), skill('three'));
+		await assert.rejects(network.scout(root, db, upstream, { chapter: nothing }), {
+			code: 'GRIMOIRE_VALIDATION',
+		});
+		assert.equal(read.listSpells(root).length, 1);
+		const adopted = write.adoptSpell(root, db, upstream, { provenance: wrong(false) });
+		assert.equal(adopted.provenance, undefined);
+		assert.equal(adopted.spell.frontmatter.metadata, undefined);
+	});
+
+	it('keep both spells if the one that should replace another cannot be read', (test) => {
+		if (process.platform === 'win32' || process.getuid?.() === 0) return test.skip();
+		write.inscribe(root, db, { name: 'two', chapter: 'general', content: skill('two') });
+		const file = join(root, 'general/one/SKILL.md');
+		chmodSync(file, 0);
+		assert.throws(
+			() => write.moveSpell(root, 'general/one', 'general/two', db, { force: true }),
+			/EACCES/,
+		);
+		chmodSync(file, 0o644);
+		assert.deepEqual(
+			read
+				.listSpells(root)
+				.map((spell) => spell.path)
+				.sort(),
+			['general/one', 'general/two'],
+		);
 	});
 });

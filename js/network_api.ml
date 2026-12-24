@@ -15,17 +15,17 @@ let analyzeRepo url = promise (fun () -> Registry.analyze url)
 
 let refreshIndex db options =
   promise (fun () ->
-      map (Registry.refresh ?terms:(Codec.texts_field options "searchTerms") db) (fun (added, updated) ->
+      map (Registry.refresh ?terms:(Given.texts options "searchTerms") db) (fun (added, updated) ->
           Json.record [ ("added", Json.int added); ("updated", Json.int updated) ]))
 
 let source_of value =
   List.find_opt (fun source -> Registry.source_name source = Json.to_text value) [ Registry.Agentskillhub; Github ]
 
 let searchSkills query options =
-  let sources = Codec.field options "sources" (fun value -> List.filter_map source_of (Json.items value)) in
   let tell : Json.t -> Json.t -> unit = [%mel.raw "(options, warning) => { options?.onWarning?.(warning); }"] in
   let warn ({ code; message } : Registry.warning) = tell options (Tool.warning_json { code; text = message }) in
   promise (fun () ->
+      let sources = Codec.field options "sources" (fun value -> List.filter_map source_of (Given.items "sources" value)) in
       map
         (Registry.search ?sources ?limit:(Codec.field options "limit" Json.to_int) ~warn query)
         (Json.list Codec.registry_result))
@@ -57,12 +57,16 @@ let fetchSkills source options =
             @ Codec.optional "resolvedRepo" Json.text fetched.repository
             @ [ ("skills", Json.list Codec.skill fetched.skills); ("cleanup", of_action fetched.clean_up) ])))
 
-let origin options = Codec.field options "provenance" State_api.source
+let origin options =
+  let given = get options "provenance" in
+  if Json.is_truthy given then Some (State_api.source given) else None
+
+let chapter options = Codec.field options "chapter" Given.text
 
 let adoptSpell root db folder options =
   Codec.adoption
     (Scouting.adopt ?db:(Given.db db) ?now:(Given.now options) ?origin:(origin options) ?strict:(Given.strict options)
-       ?chapter:(Codec.text_field options "chapter") (Given.at root options) folder)
+       ?chapter:(chapter options) (Given.to_change root options) folder)
 
 (* No release ever skipped anything. *)
 let adopted name (adoptions, refusals) =
@@ -76,17 +80,20 @@ let adopted name (adoptions, refusals) =
 let adoptSpells root db folders options =
   adopted "adopted"
     (Scouting.adopt_all ?db:(Given.db db) ?now:(Given.now options) ?origin:(origin options)
-       ?strict:(Given.strict options) ?chapter:(Codec.text_field options "chapter") (Given.at root options)
-       (List.map Json.to_text (Json.items folders)))
+       ?strict:(Given.strict options) ?chapter:(chapter options) (Given.to_change root options)
+       (List.map Json.to_text (Given.items "localPaths" folders)))
 
 let scout root db source options =
   let filter =
     let holds : Json.t -> Json.t -> bool = [%mel.raw "(options, skill) => Boolean(options.filter(skill))"] in
     Codec.field options "filter" (fun _ skill -> holds options (Codec.skill skill))
   in
+  (* Unlike in [adoptSpell], [null] is no chapter here. *)
+  let given = get options "chapter" in
+  let chapter = if Json.is_undefined given then None else Some (Given.text given) in
   promise (fun () ->
       map
-        (Scouting.scout ?db:(Given.db db) ?strict:(Given.strict options) ?chapter:(Codec.text_field options "chapter")
+        (Scouting.scout ?db:(Given.db db) ?strict:(Given.strict options) ?chapter
            ?filter (Given.at root options) source)
         (adopted "imported"))
 
@@ -96,7 +103,7 @@ let checkUpdates root db options =
 let applyUpdate root db path options =
   promise (fun () ->
       map
-        (Scouting.apply_update ?strict:(Given.strict options) (Given.at root options) db path)
+        (Scouting.apply_update ?strict:(Given.strict options) (Given.to_change root options) db path)
         (fun update ->
           Json.record
             (match update with

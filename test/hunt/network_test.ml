@@ -90,3 +90,24 @@ let%test_unit "a download becomes files, and a page that is no archive an error 
       Hunt.Unit.check "page" (Sample.refused (fun () -> download "/page" "b") <> "");
       Hunt.Unit.check "missing" (Sample.refused (fun () -> download "/missing" "c") <> "");
       Hunt.Unit.check "nothing" (Sample.tree (folder ^ "/b") = [] && Sample.tree (folder ^ "/c") = []))
+
+(* What [new URL(url).href] says in Node.js 24, without the fragment. *)
+let%test_unit "a URL is sent as fetch sends it" =
+  List.iter
+    (fun (given, expected) -> Hunt.Unit.check_eq given ~show:String.escaped ~expected ~got:(Http.normalize given))
+    [
+      ("https://a.b/r/ok%00b", "https://a.b/r/ok%00b");
+      ("https://a.b/ok\000b/c", "https://a.b/ok%00b/c");
+      ("https://a.b/some name", "https://a.b/some%20name");
+      ("  https://a.b/x\010", "https://a.b/x");
+      ("https://a.b/x\013\010y\009z", "https://a.b/xyz");
+      ("https://a.b/\034<>`{}^|[]'\092d", "https://a.b/%22%3C%3E%60%7B%7D%5E|[]'/d");
+      ("https://a.b/x?q=\034<>`{}^|'\092 e", "https://a.b/x?q=%22%3C%3E`{}^|%27\092%20e");
+      ("https://a.b/\195\169?q=\195\169", "https://a.b/%C3%A9?q=%C3%A9");
+      ("https://a.b/x#y z", "https://a.b/x");
+      ("https://a.b/%c3%a9/%zz", "https://a.b/%c3%a9/%zz");
+      ("https://a.b?x=/y\092z", "https://a.b?x=/y\092z");
+      ("https://a.b/x?y?z#", "https://a.b/x?y?z");
+      ("https://a.b/\127\031~!$&()*+,;=:@", "https://a.b/%7F%1F~!$&()*+,;=:@");
+      ("http://127.0.0.1:80/a:b", "http://127.0.0.1:80/a:b");
+    ]

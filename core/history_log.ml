@@ -88,7 +88,7 @@ let replace path content =
     Files.write_blob draft content;
     Files.rename draft path
   with error ->
-    (try Files.remove draft with _ -> ());
+    (try Files.remove draft with error when Fault.is_own error -> ());
     if not (Fault.is_own error) then Fault.rethrow error
 
 (* Whether a file still starts with these answers. Another process may have put other ones there, even

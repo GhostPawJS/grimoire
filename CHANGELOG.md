@@ -26,6 +26,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 - Moving a spell onto itself under another case with `--force` no longer deletes it on case-insensitive file systems.
 - Several processes no longer remove each other's lock after a crash, a program killed while it takes the lock does not block others for a minute, and a Git process that outlives its killed program is waited for.
 - `submitDraft` without `noteIds` fails with a validation error instead of one of SQLite.
+- Moving a spell whose `SKILL.md` cannot be read fails before anything is moved, and before `--force` removes the spell at the target.
 - `install.sh` says which option lacks its value instead of ending silently.
 - The Docker image contains `git`; without it, spells had neither history nor rank there.
 - Several processes that write to the database at once wait for each other instead of failing early with "database is locked".
