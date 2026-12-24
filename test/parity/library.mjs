@@ -617,6 +617,29 @@ const repaired = (name, args) =>
 	(name === 'tools.handler' && args[0] === 'manage_spell' && args[1].action in Object.prototype) ||
 	(name === 'spells.moveSpell' && (args[1] === args[2] || args[1] === '' || args[2] === ''));
 
+// 0.7.4 cannot seal a spell whose removal is already staged, see CHANGELOG. Once the removal is only
+// in the folder, which is what it can seal, it must come to the same commit as the new build.
+const blocked = /add -A -- (.+?)\\n.*?fatal: pathspec '.+?' did not match any files/;
+const unblock = (side, result) => {
+	const paths = blocked.exec(plain(result))?.[1].split(' ');
+	if (!paths) return false;
+	const git = ['--git-dir', join(side.root, '.grimoire-git'), '--work-tree', side.root];
+	const run = (...args) =>
+		execFileSync('git', [...git, ...args], { cwd: side.root, encoding: 'utf8' });
+	const gone = run(
+		'diff',
+		'--cached',
+		'--no-renames',
+		'--diff-filter=D',
+		'--name-only',
+		'--',
+		...paths,
+	);
+	if (!gone) return false;
+	run('reset', '-q', '--', ...gone.trim().split('\n'));
+	return true;
+};
+
 const scrub = (text, side) =>
 	countable(text)
 		.replaceAll(side.home, '<home>')
@@ -742,6 +765,7 @@ const meddle = () => {
 
 let failed = 0;
 let raised = 0;
+let repeated = 0;
 const seen = new Map();
 const log = [];
 const compare = (label, [next, before]) => {
@@ -785,6 +809,10 @@ for (let call = 0; call < Number(calls); call++) {
 	dated();
 	const results = [];
 	for (const side of sides) results.push(await run(side, name, args));
+	if (!blocked.test(plain(results[0])) && unblock(sides[1], results[1])) {
+		results[1] = await run(sides[1], name, args);
+		repeated++;
+	}
 	const label = `${name}(${plain(args)})`;
 	log.push(label.slice(0, 300));
 	if (results[1].error) raised++;
@@ -834,5 +862,6 @@ if (process.env.COUNTS)
 for (const { db } of sides) db.close();
 if (process.env.KEEP) console.log(base);
 else rmSync(base, { recursive: true });
-console.log(`seed ${seed}: ${calls} calls (${raised} raised), ${failed} differences`);
+const again = repeated ? `, ${repeated} unblocked` : '';
+console.log(`seed ${seed}: ${calls} calls (${raised} raised${again}), ${failed} differences`);
 process.exitCode = failed ? 1 : 0;

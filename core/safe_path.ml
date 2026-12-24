@@ -94,22 +94,44 @@ let spell ?strict root path =
   inside root path
 
 (** The files below the paths, themselves relative to the root. Refuses anything but regular files
-    and directories, before Git gets to see them. *)
+    and directories, before Git gets to see them. The empty path leads to the root, but the names in it
+    then start with a slash and are refused. *)
 let files root paths =
   let rec visit found shown absolute = function
     | Files.Missing -> found
     | File -> shown :: found
+    | Directory when shown = "" ->
+        List.fold_left (fun found (name, _) -> start found ("/" ^ name)) found (Files.entries absolute)
     | Directory ->
         List.fold_left
           (fun found (name, kind) -> visit found (shown ^ "/" ^ name) (Paths.child absolute name) kind)
           found (Files.entries absolute)
     | Link -> invalid ("path " ^ absolute ^ " resolves through a symbolic link")
     | Other -> invalid ("path " ^ absolute ^ " must be a regular file or directory")
+  and start found path =
+    let absolute = inside root path in
+    visit found path absolute (Files.kind absolute)
   in
   List.fold_left
-    (fun found path ->
-      let absolute = inside root path in
-      visit found path absolute (Files.kind absolute))
+    (fun found path -> start found (if Text.ends_with path "/" then Text.sub path 0 (Text.length path - 1) else path))
     [] paths
 
 let check_files root paths = ignore (files root paths)
+
+(* Whether the folder [here] is [folder] or lies somewhere in it. *)
+let rec is_in folder here =
+  (match Files.is_same here folder with same -> same | exception error when Fault.is_own error -> false)
+  ||
+  let above = Paths.dirname here in
+  above <> here && is_in folder above
+
+(** Refuses to replace folders of the root while the program itself is in one of them: without a current
+    directory Git fails, and that would be halfway, when the files are gone but nothing is committed. *)
+let check_elsewhere root paths =
+  let refuse reason = Fault.raise_ State ("The current directory " ^ reason ^ ". Change to another directory and retry.") in
+  let here = match Paths.absolute "." with here -> here | exception error when Fault.is_own error -> refuse "cannot be read" in
+  (match Files.kind here with
+  | Missing -> refuse "no longer exists"
+  | _ -> ()
+  | exception error when Fault.is_own error -> ());
+  List.iter (fun path -> if is_in (Paths.join root path) here then refuse ("is inside " ^ path)) paths

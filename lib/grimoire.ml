@@ -106,6 +106,7 @@ type duplicate = Keeper.duplicate = { existing : string; similarity : float }
 type inscribed = Keeper.inscription = { spell : spell; warnings : duplicate list; no_op : bool }
 
 let inscribe library ?now ?strict ?force ?chapter ~name content =
+  check_open library;
   Option.iter check_moment now;
   Keeper.inscribe ~db:(db library) ?now ?strict ?force ?chapter (on library) ~name content
 
@@ -164,6 +165,7 @@ type note = Notes.t = {
 }
 
 let drop_note library ?now ?source_id ?domain ~source content =
+  check_open library;
   let now = given now in
   check_moment now;
   Notes.drop (db library) ?source_id ?domain ~now ~source content

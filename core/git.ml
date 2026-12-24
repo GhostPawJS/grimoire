@@ -78,6 +78,8 @@ let located () =
     (fun name ->
       match Host.env name with
       | None | Some "" -> None
+      (* Git reads quoted paths by rules of its own. *)
+      | Some value when Text.contains value "\"" -> None
       | Some value ->
           let paths = if name = "GIT_ALTERNATE_OBJECT_DIRECTORIES" then Text.split value separator else [ value ] in
           let fixed = Text.concat separator (List.map absolute paths) in

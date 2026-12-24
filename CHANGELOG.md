@@ -20,7 +20,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 - Histories whose log exceeds 1 MiB no longer lose all ranks or make writes fail.
 - Commit messages that contain `COMMIT:` or `FILES:` no longer confuse ranks and history.
-- Commands work when they are started from a folder inside the spell root.
+- Commands work when they are started from a folder inside the spell root. Only moving, shelving, unshelving, deleting or rolling back a spell is still refused from inside its own folder. The error now names that folder, where 0.7.4 reported an unrelated path.
 - Rolling back a spell that has files with non-ASCII names restores it instead of deleting it and failing.
 - A chapter named like a member of JavaScript objects, such as `constructor`, no longer breaks the catalogue and chapter counts, and such a tool action is a validation error.
 - Moving a spell onto itself under another case with `--force` no longer deletes it on case-insensitive file systems.
@@ -29,6 +29,7 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 - Writes refuse a time or count that could not be read back, before they change anything. `now: 1.7e18` made all notes or events unreadable.
 - `submitDraft` without `noteIds` fails with a validation error instead of one of SQLite.
 - Moving a spell whose `SKILL.md` cannot be read fails before anything is moved, and before `--force` removes the spell at the target.
+- Sealing all changes works again after a move or shelve was killed just before its commit. It failed every time with "pathspec did not match".
 - `install.sh` says which option lacks its value instead of ending silently.
 - The Docker image contains `git`; without it, spells had neither history nor rank there.
 - Several processes that write to the database at once wait for each other instead of failing early with "database is locked".

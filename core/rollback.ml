@@ -92,6 +92,7 @@ let run (context : Git.context) path reference =
       && (ignore (Safe_path.spell context.root path);
           Git_dir.has_repository dir)
       && (Git_index.check_scope (Git_index.ask context dir);
+          Safe_path.check_elsewhere context.root [ path ];
           match restore context dir path reference with
           | restored -> restored
           | exception error when Fault.is_own error -> false)

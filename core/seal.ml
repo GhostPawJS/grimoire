@@ -70,6 +70,13 @@ let diff (context : Git.context) path =
     | out -> Text.trim out
     | exception error when Fault.is_own error -> ""
 
+(* The files in the records of [git status -z]. A renamed file has two: the second is its old name alone. *)
+let rec changed_files = function
+  | record :: old :: rest when Text.contains (Text.sub record 0 2) "R" -> Text.from record 3 :: old :: changed_files rest
+  | record :: _ :: rest when Text.contains (Text.sub record 0 2) "C" -> Text.from record 3 :: changed_files rest
+  | record :: rest -> if Text.length record > 3 then Text.from record 3 :: changed_files rest else changed_files rest
+  | [] -> []
+
 (** The spells with something to commit. *)
 let pending context =
   let dir = Git_dir.of_context context in
@@ -78,12 +85,12 @@ let pending context =
     let out =
       Git.work context dir (("status" :: "--porcelain" :: "-uall" :: "-z" :: own_files) @ [ ":!.shelved" ])
     in
-    let spell line =
-      match if Text.length line > 3 then Text.split (Text.from line 3) "/" else [] with
+    let spell file =
+      match Text.split file "/" with
       | chapter :: name :: _ when Safe_path.is_valid (chapter ^ "/" ^ name) -> Some (chapter ^ "/" ^ name, ())
       | _ -> None
     in
-    List.map fst (group (List.filter_map spell (Text.split out "\000")))
+    List.map fst (group (List.filter_map spell (changed_files (Text.split out "\000"))))
 
 (* {1 Sealing} *)
 
@@ -135,8 +142,13 @@ let changed_among paths files =
 (* Commits the paths and answers those that had a change. *)
 let commit (context : Git.context) dir paths message =
   let scoped = List.map (fun path -> path ^ "/") paths in
-  let adding = needs_adding context.root (Git_index.files dir) paths in
-  if adding then add context dir scoped;
+  let tracked = Git_index.files dir in
+  (* A write that was stopped may have staged that a spell is gone. Git has nothing to add then. *)
+  let is_there path = Git_index.below tracked path <> [] || Files.exists (Paths.join context.root path) in
+  let there = List.filter is_there paths in
+  let add () = if there <> [] then add context dir (List.map (fun path -> path ^ "/") there) in
+  let adding = needs_adding context.root tracked there in
+  if adding then add ();
   match Git.commit context dir message ("--" :: scoped) with
   | () -> (
       match History.commits dir with
@@ -144,7 +156,7 @@ let commit (context : Git.context) dir paths message =
       | [] -> paths)
   | exception error when Fault.is_own error ->
       (* Git also refuses when there is nothing to commit. *)
-      if not adding then add context dir scoped;
+      if not adding then add ();
       let staged = Git.work context dir ("diff" :: "--cached" :: "--name-only" :: "-z" :: "--" :: scoped) in
       if changed_among paths (Text.split staged "\000") = [] then [] else Fault.rethrow error
 

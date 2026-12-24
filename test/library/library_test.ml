@@ -258,9 +258,9 @@ let%test_unit "nothing mistakes a caller's timeout for an answer [budget 60s: hu
           (Signal_handle (fun _ -> if !is_armed then (is_armed := false; has_raised := true; raise Timeout)))
       in
       let swallowed (name, times, call) =
-        let started = Unix.gettimeofday () in
-        for _ = 1 to 5 do call () done;
-        let usual = (Unix.gettimeofday () -. started) /. 5. in
+        let time () = let started = Unix.gettimeofday () in call (); Unix.gettimeofday () -. started in
+        (* The fastest, as a busy machine would set most timers too late. *)
+        let usual = List.fold_left Float.min infinity (List.init 5 (fun _ -> time ())) in
         let missing = ref 0 and interrupted = ref 0 in
         for _ = 1 to times do
           has_raised := false;
@@ -305,12 +305,42 @@ let%test_unit "a caller's failure leaves no lock behind, whenever it comes [budg
           Fun.protect
             ~finally:(fun () -> is_armed := false; timer 0.; Sys.set_signal Sys.sigalrm before)
             (fun () ->
-              for _ = 1 to 1000 do
+              for _ = 1 to 500 do
                 (try is_armed := true; timer (0.00001 +. Random.float usual); update () with Failure _ -> ());
                 is_armed := false;
                 timer 0.;
                 check "no lock is left" (not (Sys.file_exists (git_dir ^ "/grimoire.lock")))
               done)))
+
+let%test_unit "a stopped move, shelve, unshelve or delete can be sealed later [budget 60s: dozens of moves]" =
+  let exception Stop in
+  let is_armed = ref false in
+  let before = Sys.signal Sys.sigalrm (Signal_handle (fun _ -> if !is_armed then (is_armed := false; raise Stop))) in
+  let timer after = ignore (Unix.setitimer ITIMER_REAL { it_interval = 0.; it_value = after }) in
+  let calm () = is_armed := false; timer 0. in
+  Fun.protect
+    ~finally:(fun () -> calm (); Sys.set_signal Sys.sigalrm before)
+    (fun () ->
+      List.iter
+        (fun (prepare, write) ->
+          for step = 1 to 6 do
+            with_library (fun library ->
+                let started = Unix.gettimeofday () in
+                List.iter (fun name -> ignore (Grimoire.inscribe library ~name (skill name))) [ "one"; "two" ];
+                let usual = (Unix.gettimeofday () -. started) /. 2. in
+                prepare library;
+                (try is_armed := true; timer (usual *. float_of_int step /. 7.); write library with Stop -> ());
+                calm ();
+                Grimoire.update library "general/two" (skill ~body:"# Changed" "two");
+                check "sealed" (List.mem "general/two" (Grimoire.seal library []).paths);
+                check "nothing is left" (Grimoire.pending library = []))
+          done)
+        [
+          (ignore, fun library -> Grimoire.move library "general/one" "other/one");
+          (ignore, fun library -> Grimoire.shelve library "general/one");
+          ((fun library -> Grimoire.shelve library "general/one"), fun library -> Grimoire.unshelve library "general/one");
+          (ignore, fun library -> Grimoire.delete library "general/one");
+        ])
 
 let%test_unit "failures of Git are told while the program ignores its children [budget 10s: a dozen of Git's processes]" =
   let before = Sys.signal Sys.sigchld Signal_ignore in

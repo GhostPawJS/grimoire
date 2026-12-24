@@ -4,10 +4,12 @@ import {
 	appendFileSync,
 	chmodSync,
 	cpSync,
+	existsSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	realpathSync,
+	renameSync,
 	rmSync,
 	writeFileSync,
 } from 'node:fs';
@@ -138,6 +140,152 @@ test('no write touches a spell inside a hook of another repository', async () =>
 			for (const name of ['one', 'two'])
 				assert.equal(readFileSync(f.file(name), 'utf8'), skill(name, 'Not sealed yet'));
 		}
+	} finally {
+		f.close();
+	}
+});
+
+test('a move or shelve that stopped before its commit can be sealed', async () => {
+	for (const to of ['other', '.shelved/general']) {
+		const f = fixture();
+		try {
+			await f.inscribe('one');
+			await f.inscribe('two');
+			// What a killed command leaves behind.
+			mkdirSync(join(f.state.root, to), { recursive: true });
+			renameSync(join(f.state.root, 'general', 'one'), join(f.state.root, to, 'one'));
+			const git = (...args: string[]) =>
+				execFileSync('git', ['--git-dir', f.store, '--work-tree', f.state.root, ...args], {
+					cwd: f.state.root,
+					encoding: 'utf8',
+				});
+			git('add', '-A', '--', 'general/one/', `${to}/one/`);
+			writeFileSync(f.file('two'), skill('two', 'Changed'));
+			const sealed = await f.run('spell', 'hone', '--all', '--json');
+			assert.equal(sealed.code, 0, sealed.out + sealed.err);
+			const last = git('show', '--no-renames', '--name-status', '--format=', 'HEAD').trim();
+			const expected = ['D\tgeneral/one/SKILL.md', 'M\tgeneral/two/SKILL.md'];
+			if (to === 'other') expected.push('A\tother/one/SKILL.md');
+			assert.deepEqual(last.split('\n').sort(), expected.sort());
+			assert.equal((await f.run('spell', 'hone', '--all')).code, 0);
+		} finally {
+			f.close();
+		}
+	}
+});
+
+const replacing = [
+	['rollback', 'general/one', 'HASH'],
+	['move', 'general/one', 'other/one'],
+	['shelve', 'general/one'],
+	['delete', 'general/one'],
+];
+
+/** Runs a write inside the folder of its spell, and tells what is left of text that is not sealed. */
+async function writeInside(args: string[], env: (f: ReturnType<typeof fixture>) => object) {
+	const f = fixture();
+	try {
+		await f.inscribe('one');
+		await f.inscribe('two');
+		const seals = ['--git-dir', f.store, 'log', '--format=%H', '--grep=inscribe general/one'];
+		const sealed = execFileSync('git', seals, { encoding: 'utf8' }).trim();
+		writeFileSync(f.file('one'), skill('one', 'Not sealed yet'));
+		const cwd = join(f.state.root, 'general', 'one');
+		const options = { cwd, env: env(f) as Record<string, string> };
+		const result = await f.runIn(
+			options,
+			'spell',
+			...args.map((arg) => (arg === 'HASH' ? sealed : arg)),
+		);
+		const places = ['general', 'other', '.shelved/general'].filter((place) => {
+			const file = join(f.state.root, place, 'one', 'SKILL.md');
+			return existsSync(file) && readFileSync(file, 'utf8').includes('Not sealed yet');
+		});
+		return { code: result.code, text: result.out + result.err, places };
+	} finally {
+		f.close();
+	}
+}
+
+const copied = (f: ReturnType<typeof fixture>, to: string) => {
+	cpSync(join(f.store, 'index'), to);
+	return to;
+};
+const surroundings: [string, (f: ReturnType<typeof fixture>) => object][] = [
+	['nothing', () => ({})],
+	['an absolute index', (f) => ({ GIT_INDEX_FILE: copied(f, join(f.dir, 'index')) })],
+	['no index', () => ({ GIT_INDEX_FILE: join('.git', 'index') })],
+	[
+		'an index beside the spell',
+		(f) => {
+			copied(f, join(f.dir, 'index'));
+			return { GIT_INDEX_FILE: join('..', '..', '..', 'index') };
+		},
+	],
+	[
+		'an index in the spell',
+		(f) => {
+			copied(f, join(f.state.root, 'general', 'one', 'index'));
+			return { GIT_INDEX_FILE: 'index' };
+		},
+	],
+];
+
+test('a rollback inside the folder of its spell never loses text', async () => {
+	for (const [name, env] of surroundings) {
+		const { code, places } = await writeInside(['rollback', 'general/one', 'HASH'], env);
+		assert.notEqual(code, 0, name);
+		assert.deepEqual(places, ['general'], name);
+	}
+});
+
+test('no write replaces the folder it was started in', async () => {
+	for (const [name, env] of surroundings)
+		for (const args of replacing) {
+			const { code, text, places } = await writeInside(args, env);
+			assert.equal(code, 1, `${args[0]} with ${name}: ${text}`);
+			assert.match(text, /The current directory is inside general\/one/);
+			assert.deepEqual(places, ['general'], `${args[0]} with ${name}`);
+		}
+});
+
+test('no unshelve replaces the folder it was started in', async () => {
+	for (const [name, env] of surroundings.slice(0, 4)) {
+		const f = fixture();
+		try {
+			await f.inscribe('one');
+			await f.inscribe('two');
+			assert.equal((await f.run('spell', 'shelve', 'general/one')).code, 0);
+			const folder = join(f.state.root, '.shelved', 'general', 'one');
+			const file = join(folder, 'SKILL.md');
+			writeFileSync(file, skill('one', 'Not sealed yet'));
+			// One folder deeper than the others, so the index beside the root is one step further up.
+			const variables = env(f) as Record<string, string>;
+			if (name === 'an index beside the spell')
+				variables.GIT_INDEX_FILE = join('..', variables.GIT_INDEX_FILE as string);
+			const options = { cwd: folder, env: variables };
+			const result = await f.runIn(options, 'spell', 'unshelve', 'general/one');
+			assert.equal(result.code, 1, `${name}: ${result.out}${result.err}`);
+			assert.match(
+				result.out + result.err,
+				/The current directory is inside \.shelved\/general\/one/,
+			);
+			assert.equal(readFileSync(file, 'utf8'), skill('one', 'Not sealed yet'), name);
+			assert.equal(existsSync(f.file('one')), false, name);
+		} finally {
+			f.close();
+		}
+	}
+});
+
+test('the root itself is no spell', async () => {
+	const f = fixture();
+	try {
+		await f.inscribe('one');
+		const result = await f.run('spell', 'shelve', '/');
+		assert.equal(result.code, 2, result.out + result.err);
+		assert.match(result.out + result.err, /path \/\S+ must stay inside the root/);
+		assert.equal(readFileSync(f.file('one'), 'utf8'), skill('one', 'Sealed'));
 	} finally {
 		f.close();
 	}

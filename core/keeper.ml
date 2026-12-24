@@ -139,6 +139,8 @@ let rename_field content name =
 (* Whether both paths lead to one folder, as [Ops/x] and [ops/x] do on some file systems. *)
 let is_same_folder a b = a = b || (Files.exists b && Files.is_same a b)
 
+let check_elsewhere root has_repository paths = if has_repository then Safe_path.check_elsewhere root paths
+
 (* Makes room for a spell. *)
 let clear ~force source target path =
   if Files.exists target then (
@@ -153,6 +155,7 @@ let move ?db ?(force = false) (context : Git.context) source target =
       let from = Safe_path.spell root source and into = Safe_path.spell ~strict:true root target in
       (* A file that cannot be read stops the move before anything makes room for it. *)
       let content = Files.read_text (Spell.file from) in
+      check_elsewhere root has_repository [ source; target ];
       clear ~force from into target;
       Folder.move from into;
       let name = Safe_path.name target in
@@ -170,6 +173,7 @@ let shelve ?db (context : Git.context) path =
   exclusively context (fun dir has_repository ->
       Safe_path.check_files root [ path ];
       Spell.check_exists root path;
+      check_elsewhere root has_repository [ path ];
       Folder.move (Safe_path.spell root path) (Safe_path.inside root (shelved path));
       checkpoint context dir has_repository [ path; shelved path ] ("shelve " ^ path);
       log db path Events.Shelve;
@@ -183,6 +187,7 @@ let unshelve ?db ?(force = false) (context : Git.context) path =
       let source = Safe_path.inside root (shelved path) in
       if not (Files.exists source) then
         Fault.raise_ Not_found ("Shelved spell not found: " ^ shelved path);
+      check_elsewhere root has_repository [ shelved path; path ];
       clear ~force source target path;
       Folder.move source target;
       checkpoint context dir has_repository [ path; shelved path ] ("unshelve " ^ path);
@@ -196,6 +201,7 @@ let delete ?db (context : Git.context) path =
       let folder = Safe_path.spell root path in
       Safe_path.check_files root [ path ];
       if Files.exists folder || not (has_repository && is_tracked dir path) then Spell.check_exists root path;
+      check_elsewhere root has_repository [ path ];
       Files.remove folder;
       checkpoint context dir has_repository [ path ] ("delete " ^ path);
       Option.iter
