@@ -86,7 +86,7 @@ let located () =
           if fixed = value then None else Some (name ^ "=" ^ fixed))
     [
       "GIT_INDEX_FILE"; "GIT_OBJECT_DIRECTORY"; "GIT_ALTERNATE_OBJECT_DIRECTORIES"; "GIT_COMMON_DIR";
-      "GIT_CONFIG_GLOBAL"; "GIT_CONFIG_SYSTEM"; "GIT_TEMPLATE_DIR";
+      "GIT_CONFIG_GLOBAL"; "GIT_CONFIG_SYSTEM"; "GIT_TEMPLATE_DIR"; "HOME"; "XDG_CONFIG_HOME";
     ]
 
 (** Runs a command that works with the files of the root. It starts there: Git takes paths relative
@@ -136,19 +136,22 @@ let nobody = [ "-c"; "user.name=grimoire"; "-c"; "user.email=grimoire@localhost"
 
 (** What a commit needs if nobody has told Git who is writing. *)
 let identity dir =
-  let home = Host.home () in
   let ask () =
     match query dir [ "config"; "user.email" ] with
     | out when Text.trim (Blob.text out) <> "" -> []
     | _ -> nobody
     | exception error when Fault.is_own error -> nobody
   in
-  if List.exists is_set [ "GIT_CONFIG_COUNT"; "GIT_CONFIG_PARAMETERS"; "GIT_CONFIG_GLOBAL"; "XDG_CONFIG_HOME" ] then ask ()
+  if List.exists is_set [ "GIT_CONFIG_COUNT"; "GIT_CONFIG_PARAMETERS"; "GIT_CONFIG_GLOBAL"; "GIT_CONFIG"; "XDG_CONFIG_HOME" ] then ask ()
   else
     match has_address (Paths.join dir "config") with
     | `Set -> []
     | `Unknown -> ask ()
-    | `Unset -> ( match has_address (Paths.join home ".gitconfig") with `Set -> [] | `Unknown | `Unset -> ask ())
+    | `Unset -> (
+        (* Git goes by this variable alone, and does not look up the home of the account without it. *)
+        match Host.env "HOME" with
+        | Some home when Paths.is_absolute home && has_address (Paths.join home ".gitconfig") = `Set -> []
+        | _ -> ask ())
 
 (* After every commit, Git starts another process that looks whether it is time to tidy up. These are
    its own signs for that, so the process is only needed when they show. *)

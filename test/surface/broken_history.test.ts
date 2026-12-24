@@ -290,3 +290,45 @@ test('the root itself is no spell', async () => {
 		f.close();
 	}
 });
+
+test('commits carry the identity Git itself would find', async () => {
+	const f = fixture();
+	try {
+		const home = join(f.dir, 'home');
+		mkdirSync(home);
+		writeFileSync(
+			join(home, '.gitconfig'),
+			'[user]\n\tname = Known\n\temail = known@example.com\n',
+		);
+		writeFileSync(join(f.dir, 'empty'), '');
+		// Git may guess who somebody is, or fail to; now it always fails.
+		writeFileSync(join(f.dir, 'system'), '[user]\n\tuseConfigOnly = true\n');
+		const base = {
+			GIT_CONFIG_GLOBAL: undefined,
+			GIT_CONFIG_NOSYSTEM: undefined,
+			XDG_CONFIG_HOME: undefined,
+			GIT_CONFIG_SYSTEM: join(f.dir, 'system'),
+		};
+		const cases: [string, Record<string, string | undefined>, string][] = [
+			['a home', { HOME: home }, 'Known'],
+			['no home', { HOME: undefined }, 'grimoire'],
+			['an empty home', { HOME: '' }, 'grimoire'],
+			['another file for git config', { HOME: home, GIT_CONFIG: join(f.dir, 'empty') }, 'grimoire'],
+			['a relative home', { HOME: '.' }, 'Known'],
+		];
+		for (const [at, [name, env, author]] of cases.entries()) {
+			const options = { cwd: home, env: { ...base, ...env } };
+			const run = (...args: string[]) => f.runIn(options, 'spell', ...args);
+			const path = `s${at}`;
+			const made = await run('inscribe', path, '--content', skill(path, 'Text'));
+			assert.equal(made.code, 0, `${name}: ${made.out}${made.err}`);
+			const moved = await run('move', `general/${path}`, `other/${path}`);
+			assert.equal(moved.code, 0, `${name}: ${moved.out}${moved.err}`);
+			const log = ['--git-dir', f.store, 'log', '-2', '--format=%an'];
+			const authors = execFileSync('git', log, { encoding: 'utf8' }).trim().split('\n');
+			assert.deepEqual(authors, [author, author], name);
+		}
+	} finally {
+		f.close();
+	}
+});
