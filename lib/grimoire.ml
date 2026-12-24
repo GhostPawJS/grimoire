@@ -86,10 +86,8 @@ let tier_name = Tool.tier_name
 let get library path = Spell.get ~db:(db library) (on library) path
 
 let list ?chapters library =
-  let ranks = Spell.ranks (on library) in
-  List.map
-    (fun (spell : spell) -> { spell with rank = History.rank ranks spell.place.path })
-    (Spell.list ?chapters (on library).root)
+  let context = on library in
+  Spell.list_with (Spell.ranks context) ?chapters context.root
 
 let chapters library = Spell.chapters (on library).root
 let content library path = Spell.get_content ~db:(db library) (on library).root path

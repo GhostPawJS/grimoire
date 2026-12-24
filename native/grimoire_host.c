@@ -166,6 +166,17 @@ static int is_replaced(const char *variable, value list) {
   return 0;
 }
 
+/* Whether the list of names has the one of the variable. */
+static int is_named(const char *variable, value names) {
+  const char *end = strchr(variable, '=');
+  size_t length = end == NULL ? strlen(variable) : (size_t)(end - variable);
+  for (mlsize_t i = 0; i < Wosize_val(names); i++) {
+    const char *name = String_val(Field(names, i));
+    if (strlen(name) == length && memcmp(name, variable, length) == 0) return 1;
+  }
+  return 0;
+}
+
 static void free_strings(char **strings, size_t kept) {
   for (size_t i = kept; strings[i] != NULL; i++) caml_stat_free(strings[i]);
   caml_stat_free(strings);
@@ -314,8 +325,8 @@ static int converse(pid_t child, int ends[3], const char *input, size_t size, do
 
 /* Runs a program to its end: exit code (128 and more for a signal, -1 out of time, -2 not started),
    standard output and standard error. */
-value grimoire_run(value arguments, value extra, value input, value timeout) {
-  CAMLparam4(arguments, extra, input, timeout);
+value grimoire_run(value arguments, value extra, value without, value input, value timeout) {
+  CAMLparam5(arguments, extra, without, input, timeout);
   CAMLlocal1(result);
   size_t variables = 0, size = caml_string_length(input);
   text out[2] = {{NULL, 0, 0}, {NULL, 0, 0}};
@@ -325,7 +336,7 @@ value grimoire_run(value arguments, value extra, value input, value timeout) {
   char **inherited = caml_stat_alloc((variables + 1) * sizeof *inherited);
   size_t kept = 0;
   for (size_t i = 0; i < variables; i++)
-    if (!is_replaced(environ[i], extra)) inherited[kept++] = environ[i];
+    if (!is_replaced(environ[i], extra) && !is_named(environ[i], without)) inherited[kept++] = environ[i];
   char **program = copy_strings(arguments, NULL, 0);
   char **environment = copy_strings(extra, inherited, kept);
   caml_stat_free(inherited);

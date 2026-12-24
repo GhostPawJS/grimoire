@@ -88,6 +88,18 @@ let%test_unit "spells are checked and mended [budget 5s: programs]" =
           Out_channel.with_open_bin (folder ^ "/spells/general/one/SKILL.md") (fun file -> output_string file "no front matter");
           check "mended" (Grimoire.repair library "general/one" <> [] && (Grimoire.get library "general/one").frontmatter.name = "one")))
 
+let%test_unit "a chosen history stays where it is [budget 5s: programs]" =
+  with_folder (fun folder ->
+      (* Where old releases kept the history; without a choice, it is moved into the spells' folder. *)
+      let git_dir = folder ^ "/.grimoire-git" and root = folder ^ "/spells" in
+      Grimoire.with_open ~git_dir root (fun library ->
+          ignore (Grimoire.inscribe library ~name:"one" (skill "one"));
+          let ranks () = List.map (fun (spell : Grimoire.spell) -> spell.rank) (Grimoire.list library) in
+          check "one" (ranks () = [ 1 ]);
+          ignore (Grimoire.inscribe library ~force:true ~name:"one" (skill ~body:"Again" "one"));
+          check "two" (ranks () = [ 2 ]);
+          check "not copied" (not (Sys.file_exists (root ^ "/.grimoire-git") || Sys.file_exists (git_dir ^ "/MIGRATED_TO")))))
+
 let%test_unit "evidence is gathered [budget 5s: programs]" =
   with_library (fun library ->
       ignore (Grimoire.inscribe library ~name:"one" (skill "one"));

@@ -73,15 +73,13 @@ let uses_other_hash dir =
   | config -> Text.contains (Text.lowercase config) "objectformat"
   | exception error when Fault.is_own error -> true
 
-let is_set name = match Host.env name with Some value -> value <> "" | None -> false
-
 let ask_git dir =
   List.filter (( <> ) "") (Text.split (Blob.text (Git.query dir [ "ls-files"; "-z" ])) "\000")
 
 (** All tracked files. *)
 let files dir =
   let path = Paths.join dir "index" in
-  if is_set "GIT_INDEX_FILE" || uses_other_hash dir then ask_git dir
+  if uses_other_hash dir then ask_git dir
   else
     match Files.read_blob path with
     | exception error when Fault.is_own error -> if Fault.system error = "ENOENT" then [] else ask_git dir
@@ -91,9 +89,33 @@ let files dir =
         | None -> ask_git dir
         | exception error when Fault.is_own error -> ask_git dir)
 
+let is_set name = match Host.env name with Some value -> value <> "" | None -> false
+
+(* Somebody may have meant one of the variables that we do not pass on for this repository. Without
+   what it named, a write would change files and then fail to record that. *)
+let check_complete dir =
+  let query arguments = Text.trim (Blob.text (Git.query dir arguments)) in
+  let is_complete () =
+    match Git_refs.head dir with
+    | None -> not (is_set "GIT_COMMON_DIR")
+    | Some _ -> (
+        match query [ "rev-list"; "--objects"; "--quiet"; "--no-walk"; "HEAD" ] with
+        | _ -> Files.exists (Paths.join dir "index") || query [ "ls-tree"; "HEAD" ] = ""
+        | exception error when Fault.is_own error -> false)
+  in
+  let named =
+    List.filter is_set
+      [ "GIT_INDEX_FILE"; "GIT_OBJECT_DIRECTORY"; "GIT_ALTERNATE_OBJECT_DIRECTORIES"; "GIT_COMMON_DIR" ]
+  in
+  if named <> [] && not (is_complete ()) then
+    Fault.raise_ State
+      ("The history in " ^ dir ^ " is incomplete, and what " ^ Text.concat ", " named
+     ^ " names is not used for it. Unset it and repair the repository before retrying.")
+
 (** All tracked files, asked of Git itself: that also tells whether it can use the repository, before
     a write changes files whose old content only the history could bring back. *)
 let ask context dir =
+  check_complete dir;
   List.filter (( <> ) "") (Text.split (Git.work context dir [ "ls-files"; "-z" ]) "\000")
 
 (** The files among [files] below the folder [path]. *)

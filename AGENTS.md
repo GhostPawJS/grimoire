@@ -67,7 +67,7 @@ and with Melange for the npm package.
   binary, smoke test, startup benchmark; `scripts/guard/`: size, API, consumer and startup guards.
 
 Git always runs as a program with a list of arguments, never through a shell, and only in
-`core/git.ml`. What can be read from the repository without it is: refs, the index and the cached
+`core/git.ml`, which removes the variables that a hook of another repository passes on. What can be read from the repository without it is: refs, the index and the cached
 log. Core code never waits for the network: it returns a `Task`, which `Http.run` of either platform
 carries out. Paths from callers, archives and front matter pass through `core/safe_path.ml` or
 `core/tar.ml` before a file is touched.

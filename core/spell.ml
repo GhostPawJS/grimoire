@@ -107,8 +107,7 @@ let get ?db (context : Git.context) path =
   of_skill_md context.root (place path) ~rank parsed
 
 (** All spells with valid front matter, or those of some chapters. *)
-let list ?chapters root =
-  let ranks = ranks { root; git_dir = None } in
+let list_with ranks ?chapters root =
   let is_wanted place = match chapters with Some chapters -> List.mem place.chapter chapters | None -> true in
   List.filter_map
     (fun place ->
@@ -116,6 +115,9 @@ let list ?chapters root =
       | Ok parsed -> Some (of_skill_md root place ~rank:(History.rank ranks place.path) parsed)
       | Error _ -> None)
     (List.filter is_wanted (discover root))
+
+(** The same with the ranks from the history in its usual place. *)
+let list ?chapters root = list_with (ranks { root; git_dir = None }) ?chapters root
 
 let chapters root = List.sort_uniq compare (List.map (fun place -> place.chapter) (discover root))
 

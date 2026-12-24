@@ -25,7 +25,7 @@ let prepare_root (context : Git.context) =
   if Git.is_available () then
     let dir = Git_dir.of_context context in
     (* Without a commit, another process may still be creating the repository. *)
-    if Git_refs.head dir = None then
+    if Git_refs.head dir = None && Git.is_running () then
       Lock.with_ dir (fun () ->
           if not (Files.exists (Safe_path.inside dir "HEAD")) then (
             Git_dir.create dir;

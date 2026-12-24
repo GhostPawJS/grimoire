@@ -21,6 +21,22 @@ let is_placeholder path =
   && Files.exists "/usr/bin/xcode-select"
   && not (Files.exists "/Library/Developer/CommandLineTools/usr/bin/git" || Files.exists "/var/db/xcode_select_link")
 
+let running = ref None
+
+(** Whether [git] can do anything, which takes a process; found out once. It cannot if its
+    configuration is broken, or before the licence of Apple's tools is accepted. *)
+let is_running () =
+  match !running with
+  | Some known -> known
+  | None ->
+      let found =
+        match Program.start ~timeout:limit "git" [ "--version" ] with
+        | outcome -> outcome.code = 0
+        | exception error when Fault.is_own error -> false
+      in
+      running := Some found;
+      found
+
 let available = ref None
 
 (** Whether there is a [git] to run; found out once. *)
@@ -28,14 +44,13 @@ let is_available () =
   match !available with
   | Some known -> known
   | None ->
-      let answers () = (Program.start ~timeout:limit "git" [ "--version" ]).code = 0 in
       let found =
         match
           (* Windows has rules of its own for finding programs. *)
-          if Paths.is_windows () then answers ()
+          if Paths.is_windows () then is_running ()
           else match search_path () with
             | None -> false
-            | Some path -> (not (is_placeholder path)) || answers ()
+            | Some path -> (not (is_placeholder path)) || is_running ()
         with
         | found -> found
         | exception error when Fault.is_own error -> false
@@ -45,12 +60,23 @@ let is_available () =
 
 (* {1 Commands} *)
 
+(* Git tells its hooks and aliases with these which repository it is working on. It is not ours, which
+   is always named by [--git-dir]: with them, our files would end in its index, or in objects that it
+   throws away. Git removes them itself before it works on a submodule ([git rev-parse
+   --local-env-vars]); what configures it stays. *)
+let foreign =
+  [
+    "GIT_DIR"; "GIT_WORK_TREE"; "GIT_IMPLICIT_WORK_TREE"; "GIT_COMMON_DIR"; "GIT_INDEX_FILE"; "GIT_OBJECT_DIRECTORY";
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES"; "GIT_QUARANTINE_PATH"; "GIT_GRAFT_FILE"; "GIT_SHALLOW_FILE";
+    "GIT_NO_REPLACE_OBJECTS"; "GIT_REPLACE_REF_BASE"; "GIT_PREFIX"; "GIT_NAMESPACE";
+  ]
+
 let failure arguments (outcome : Program.outcome) =
   "Command failed: git " ^ Text.concat " " arguments ^ if outcome.err = "" then "" else "\n" ^ outcome.err
 
 (** Runs [git] and answers its raw output. [shown] is the command that an error names. *)
 let start ?environment ?input ?(timeout = limit) ?shown arguments =
-  let outcome = Program.start ?environment ?input ~timeout "git" arguments in
+  let outcome = Program.start ?environment ~without:foreign ?input ~timeout "git" arguments in
   if outcome.code <> 0 then
     Fault.other (failure (Option.value shown ~default:arguments) outcome);
   outcome.out
@@ -69,25 +95,14 @@ let rec unless_locked ?(attempts = 20) run =
       unless_locked ~attempts:(attempts - 1) run
   | exception error -> Fault.rethrow error
 
-(* Git runs its hooks with such paths, relative to where it was started. In another folder they would
-   name other files: with an index that seems to be missing, Git tracks nothing. *)
+(* Users set these on purpose. A relative path must not name another file because Git starts elsewhere. *)
 let located () =
-  let separator = if Paths.is_windows () then ";" else ":" in
-  let absolute path = if path = "" || Paths.is_absolute path then path else Paths.absolute path in
   List.filter_map
     (fun name ->
       match Host.env name with
       | None | Some "" -> None
-      (* Git reads quoted paths by rules of its own. *)
-      | Some value when Text.contains value "\"" -> None
-      | Some value ->
-          let paths = if name = "GIT_ALTERNATE_OBJECT_DIRECTORIES" then Text.split value separator else [ value ] in
-          let fixed = Text.concat separator (List.map absolute paths) in
-          if fixed = value then None else Some (name ^ "=" ^ fixed))
-    [
-      "GIT_INDEX_FILE"; "GIT_OBJECT_DIRECTORY"; "GIT_ALTERNATE_OBJECT_DIRECTORIES"; "GIT_COMMON_DIR";
-      "GIT_CONFIG_GLOBAL"; "GIT_CONFIG_SYSTEM"; "GIT_TEMPLATE_DIR"; "HOME"; "XDG_CONFIG_HOME";
-    ]
+      | Some value -> if Paths.is_absolute value then None else Some (name ^ "=" ^ Paths.absolute value))
+    [ "GIT_CONFIG_GLOBAL"; "GIT_CONFIG_SYSTEM"; "GIT_TEMPLATE_DIR"; "HOME"; "XDG_CONFIG_HOME" ]
 
 (** Runs a command that works with the files of the root. It starts there: Git takes paths relative
     to the current directory if that happens to be inside. *)
@@ -108,6 +123,8 @@ let work ?shown context dir arguments =
 let has_address path =
   match Files.read_text path with
   | exception error when Fault.is_own error -> `Unset
+  (* A value may go on in the next line. *)
+  | text when Text.contains text "\\\n" || Text.contains text "\\\r\n" -> `Unknown
   | text ->
       let lines = List.map Text.trim (Text.split text "\n") in
       let value line =

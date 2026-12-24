@@ -16,7 +16,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { type CliOptions, runOn } from '../support/cli.ts';
+import { pathToFileURL } from 'node:url';
+import { type CliOptions, command, runOn } from '../support/cli.ts';
 
 const skill = (name: string, body: string) =>
 	`---\nname: ${name}\ndescription: About ${name}\n---\n${body}\n`;
@@ -113,32 +114,269 @@ test('a history whose new place cannot be read is not used as if it had none', a
 	}
 });
 
-test('no write touches a spell inside a hook of another repository', async () => {
+test('a hook of another repository works with the index of the library alone', async () => {
+	const inOther = ['other.txt', 'skills/tea/SKILL.md', undefined];
+	for (const [at, tracked] of inOther.entries())
+		for (const isAbsolute of [false, true]) {
+			const f = fixture();
+			try {
+				await f.inscribe('one');
+				await f.inscribe('two');
+				for (const name of ['one', 'two'])
+					writeFileSync(f.file(name), skill(name, 'Not sealed yet'));
+				const other = join(f.dir, 'a=b');
+				mkdirSync(other);
+				const git = (...args: string[]) =>
+					execFileSync('git', args, { cwd: other, encoding: 'utf8' });
+				git('init', '-q');
+				if (tracked !== undefined) {
+					mkdirSync(join(other, tracked, '..'), { recursive: true });
+					writeFileSync(join(other, tracked), 'x');
+				}
+				git('add', '-A');
+				const index = join(other, '.git', 'index');
+				const before = existsSync(index) && readFileSync(index);
+				// Git gives its hooks the index like this, often relative to where they start.
+				const env = { GIT_INDEX_FILE: isAbsolute ? index : join('.git', 'index') };
+				const run = (...args: string[]) => f.runIn({ cwd: other, env }, 'spell', ...args);
+				const label = `${at} ${isAbsolute}`;
+				for (const args of [
+					['hone', 'general/one'],
+					['update', 'general/one', '--content', skill('one', 'Other')],
+					['shelve', 'general/one'],
+					['unshelve', 'general/one'],
+					['move', 'general/one', 'general/three'],
+					['inscribe', 'four', '--content', skill('four', 'New')],
+					['delete', 'general/three'],
+				]) {
+					const result = await run(...args);
+					assert.equal(result.code, 0, `${label} ${args[0]}: ${result.out}${result.err}`);
+				}
+				assert.equal(readFileSync(f.file('two'), 'utf8'), skill('two', 'Not sealed yet'));
+				const fresh = { root: join(f.dir, 'fresh'), db: join(f.dir, 'fresh.db') };
+				const args = ['spell', 'inscribe', 'new', '--content', skill('new', 'New')];
+				const made = await runOn(fresh, args, { cwd: other, env });
+				assert.equal(made.code, 0, `${label}: ${made.out}${made.err}`);
+				const files = (store: string) =>
+					git('--git-dir', store, 'ls-tree', '-r', '--name-only', 'HEAD').trim().split('\n');
+				assert.deepEqual(files(f.store), ['general/four/SKILL.md', 'general/two/SKILL.md'], label);
+				assert.deepEqual(files(join(fresh.root, '.grimoire-git')), ['general/new/SKILL.md'], label);
+				const sealed = git('--git-dir', f.store, 'log', '-p', '--format=%s', '--', 'general/one');
+				assert.match(sealed, /\+Not sealed yet/, label);
+				assert.deepEqual(existsSync(index) && readFileSync(index), before, label);
+				git('commit', '-q', '--allow-empty', '-m', 'It still works');
+			} finally {
+				f.close();
+			}
+		}
+});
+
+/** Another repository with one commit, and a hook that runs the command line on the library. */
+function hooked(f: ReturnType<typeof fixture>, hook: string, commands: string[][]) {
+	const other = join(f.dir, 'other');
+	const git = (...args: string[]) => {
+		const env = { ...process.env, GIT_INDEX_FILE: undefined };
+		return execFileSync('git', ['-C', other, ...args], { encoding: 'utf8', env });
+	};
+	mkdirSync(join(other, 'skills', 'tea'), { recursive: true });
+	git('init', '-q');
+	writeFileSync(join(other, 'skills', 'tea', 'SKILL.md'), 'x');
+	git('add', '-A');
+	git('commit', '-qm', 'First');
+	const target = hook === 'pre-receive' ? join(f.dir, 'bare') : join(other, '.git');
+	if (hook === 'pre-receive') git('init', '-q', '--bare', target);
+	const quote = (word: string) => `'${word.replaceAll("'", "'\\''")}'`;
+	const state = ['--root', f.state.root, '--db', f.state.db];
+	const lines = commands.map((args) =>
+		[command.program, ...command.prefix, 'spell', ...args, ...state].map(quote).join(' '),
+	);
+	const seen = join(f.dir, 'seen');
+	const script = `#!/bin/sh\nset -e\nenv > ${quote(seen)}\n${lines.join('\n')}\n`;
+	mkdirSync(join(target, 'hooks'), { recursive: true });
+	writeFileSync(join(target, 'hooks', hook), script, { mode: 0o755 });
+	return { other, git, target, seen: () => readFileSync(seen, 'utf8') };
+}
+
+const isWhole = (store: string) =>
+	assert.equal(
+		execFileSync('git', ['--git-dir', store, 'fsck', '--full', '--strict'], {
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'pipe'],
+		}),
+		'',
+	);
+
+const inHook = [
+	['hone', 'general/one'],
+	['move', 'general/one', 'general/two', '--force'],
+	['inscribe', 'three', '--content', skill('three', 'New')],
+];
+
+/** What the library must hold after the commands above, on its own and in its own repository. */
+function wasSealed(f: ReturnType<typeof fixture>) {
+	isWhole(f.store);
+	const git = (...args: string[]) =>
+		execFileSync('git', ['--git-dir', f.store, '--work-tree', f.state.root, ...args], {
+			encoding: 'utf8',
+		}).trim();
+	const files = ['general/three/SKILL.md', 'general/two/SKILL.md'];
+	assert.deepEqual(git('ls-tree', '-r', '--name-only', 'HEAD').split('\n'), files);
+	assert.deepEqual(git('ls-files').split('\n'), files);
+	assert.match(git('show', 'HEAD:general/two/SKILL.md'), /Not sealed yet/);
+	assert.equal(git('status', '--porcelain', '--', '.', ':!.grimoire-git'), '');
+}
+
+test('a temporary index stays with the repository it was made for', async (t) => {
+	if (process.platform === 'win32') return t.skip();
 	const f = fixture();
 	try {
 		await f.inscribe('one');
 		await f.inscribe('two');
-		for (const name of ['one', 'two']) writeFileSync(f.file(name), skill(name, 'Not sealed yet'));
-		const other = join(f.dir, 'a=b');
-		mkdirSync(other);
-		const git = (...args: string[]) => execFileSync('git', args, { cwd: other });
-		git('init', '-q');
-		writeFileSync(join(other, 'other.txt'), 'x');
-		git('add', '.');
-		// Git gives its hooks the index like this, relative to where they start.
-		const hook = { cwd: other, env: { GIT_INDEX_FILE: join('.git', 'index') } };
-		for (const args of [
-			['delete', 'general/one'],
-			['move', 'general/one', 'general/two', '--force'],
-			['shelve', 'general/one'],
-			['update', 'general/one', '--content', skill('one', 'Other')],
-			['hone', 'general/one'],
-		]) {
-			const result = await f.runIn(hook, 'spell', ...args);
-			assert.equal(result.code, 1, args.join(' '));
-			assert.match(result.out + result.err, /Git tracks an unrelated path: other\.txt/);
-			for (const name of ['one', 'two'])
-				assert.equal(readFileSync(f.file(name), 'utf8'), skill(name, 'Not sealed yet'));
+		writeFileSync(f.file('one'), skill('one', 'Not sealed yet'));
+		const { other, git, seen } = hooked(f, 'pre-commit', inHook);
+		const index = join(f.dir, 'temporary');
+		cpSync(join(other, '.git', 'index'), index);
+		writeFileSync(join(other, 'more'), 'y');
+		const own = readFileSync(join(other, '.git', 'index'));
+		const env = { ...process.env, GIT_INDEX_FILE: index };
+		const run = (...args: string[]) =>
+			execFileSync('git', args, { cwd: other, env, encoding: 'utf8', stdio: 'pipe' });
+		run('add', 'more');
+		run('commit', '-qm', 'Second');
+		assert.ok(seen().includes(`GIT_INDEX_FILE=${index}\n`));
+		const files = ['more', 'skills/tea/SKILL.md'];
+		assert.deepEqual(run('ls-files').trim().split('\n'), files);
+		assert.deepEqual(git('ls-tree', '-r', '--name-only', 'HEAD').trim().split('\n'), files);
+		assert.deepEqual(readFileSync(join(other, '.git', 'index')), own);
+		isWhole(join(other, '.git'));
+		wasSealed(f);
+	} finally {
+		f.close();
+	}
+});
+
+test('a push to another repository does not take the objects of the library', async (t) => {
+	if (process.platform === 'win32') return t.skip();
+	for (const isRefused of [false, true]) {
+		const f = fixture();
+		try {
+			await f.inscribe('one');
+			await f.inscribe('two');
+			writeFileSync(f.file('one'), skill('one', 'Not sealed yet'));
+			const { git, target, seen } = hooked(f, 'pre-receive', inHook);
+			if (isRefused) appendFileSync(join(target, 'hooks', 'pre-receive'), 'exit 1\n');
+			const push = () => git('push', '-q', target, 'HEAD:refs/heads/x');
+			if (isRefused) assert.throws(push, /pre-receive hook declined/);
+			else push();
+			assert.match(seen(), /^GIT_QUARANTINE_PATH=/m);
+			assert.match(seen(), /^GIT_OBJECT_DIRECTORY=/m);
+			wasSealed(f);
+			isWhole(target);
+			const objects = execFileSync(
+				'git',
+				['--git-dir', target, 'cat-file', '--batch-all-objects', '--batch-check=%(objecttype)'],
+				{ encoding: 'utf8' },
+			);
+			const expected = isRefused ? [] : ['blob', 'commit', 'tree', 'tree', 'tree'];
+			assert.deepEqual(objects.trim().split('\n').filter(Boolean).sort(), expected);
+		} finally {
+			f.close();
+		}
+	}
+});
+
+test('a source is cloned without the index of another repository', async (t) => {
+	if (process.platform === 'win32') return t.skip();
+	const f = fixture();
+	try {
+		await f.inscribe('one');
+		const { other, git } = hooked(f, 'unused', []);
+		const text = skill('tea', 'From a clone');
+		writeFileSync(join(other, 'skills', 'tea', 'SKILL.md'), text);
+		git('commit', '-qam', 'Second');
+		const index = join(f.dir, 'temporary');
+		cpSync(join(f.store, 'index'), index);
+		const before = readFileSync(index);
+		const env = { GIT_INDEX_FILE: index, GIT_DIR: join(f.dir, 'none') };
+		const source = pathToFileURL(other).href;
+		const result = await runOn(f.state, ['scout', 'adopt', source], { env });
+		assert.equal(result.code, 0, result.out + result.err);
+		assert.equal(readFileSync(f.file('tea'), 'utf8'), text);
+		assert.deepEqual(readFileSync(index), before);
+		isWhole(f.store);
+		isWhole(join(other, '.git'));
+	} finally {
+		f.close();
+	}
+});
+
+test('a history that needs such a variable is not written to', async () => {
+	const moved = [
+		['GIT_OBJECT_DIRECTORY', 'objects'],
+		['GIT_ALTERNATE_OBJECT_DIRECTORIES', 'objects'],
+		['GIT_INDEX_FILE', 'index'],
+	] as const;
+	for (const [name, part] of moved) {
+		const f = fixture();
+		try {
+			await f.inscribe('one');
+			await f.inscribe('two');
+			for (const spell of ['one', 'two'])
+				writeFileSync(f.file(spell), skill(spell, 'Not sealed yet'));
+			const to = join(f.dir, 'elsewhere');
+			renameSync(join(f.store, part), to);
+			if (part === 'objects') mkdirSync(join(f.store, 'objects', 'pack'), { recursive: true });
+			const options = { env: { [name]: to } };
+			for (const args of [
+				['delete', 'general/one'],
+				['move', 'general/one', 'general/two', '--force'],
+				['shelve', 'general/one'],
+				['update', 'general/one', '--content', skill('one', 'Other')],
+				['inscribe', 'two', '--force', '--content', skill('two', 'Other')],
+			]) {
+				const result = await f.runIn(options, 'spell', ...args);
+				const label = `${name}: ${args[0]}`;
+				assert.equal(result.code, 1, label);
+				assert.match(result.out + result.err, new RegExp(`is incomplete, and what ${name}`), label);
+				for (const spell of ['one', 'two'])
+					assert.equal(readFileSync(f.file(spell), 'utf8'), skill(spell, 'Not sealed yet'), label);
+			}
+		} finally {
+			f.close();
+		}
+	}
+});
+
+test('without a working git, a new library works without a history', async (t) => {
+	if (process.platform === 'win32') return t.skip();
+	const f = fixture();
+	try {
+		const programs = join(f.dir, 'programs');
+		mkdirSync(programs);
+		writeFileSync(join(programs, 'git'), '#!/bin/sh\nexit 69\n', { mode: 0o755 });
+		writeFileSync(join(f.dir, 'config'), '[user\n');
+		const cases: Record<string, string>[] = [
+			{ PATH: `${programs}:${process.env.PATH}` },
+			{ GIT_CONFIG_GLOBAL: join(f.dir, 'config') },
+		];
+		for (const [at, env] of cases.entries()) {
+			const state = { root: join(f.dir, `root${at}`), db: join(f.dir, `${at}.db`) };
+			const run = (...args: string[]) => runOn(state, args, { env });
+			for (const args of [
+				['spell', 'inscribe', 'one', '--content', skill('one', 'Text')],
+				['inspect', 'general/one'],
+				['note', 'drop', 'Something', '--source', 'practice'],
+				['spell', 'move', 'general/one', 'general/two'],
+			]) {
+				const result = await run(...args);
+				assert.equal(result.code, 0, `${at} ${args[1]}: ${result.out}${result.err}`);
+			}
+			assert.equal(existsSync(join(state.root, '.grimoire-git', 'HEAD')), false);
+			assert.match(readFileSync(join(state.root, 'general/two/SKILL.md'), 'utf8'), /Text/);
+			// Once it works, the history starts.
+			const later = await runOn(state, ['spell', 'hone', 'general/two']);
+			assert.equal(later.code, 0, later.out + later.err);
+			assert.equal(existsSync(join(state.root, '.grimoire-git', 'HEAD')), true);
 		}
 	} finally {
 		f.close();
@@ -301,6 +539,9 @@ test('commits carry the identity Git itself would find', async () => {
 			'[user]\n\tname = Known\n\temail = known@example.com\n',
 		);
 		writeFileSync(join(f.dir, 'empty'), '');
+		mkdirSync(join(f.dir, 'long'));
+		const long = '[user]\n\tname = Known \\\nemail = known@example.com\n';
+		writeFileSync(join(f.dir, 'long', '.gitconfig'), long);
 		// Git may guess who somebody is, or fail to; now it always fails.
 		writeFileSync(join(f.dir, 'system'), '[user]\n\tuseConfigOnly = true\n');
 		const base = {
@@ -314,6 +555,7 @@ test('commits carry the identity Git itself would find', async () => {
 			['no home', { HOME: undefined }, 'grimoire'],
 			['an empty home', { HOME: '' }, 'grimoire'],
 			['another file for git config', { HOME: home, GIT_CONFIG: join(f.dir, 'empty') }, 'grimoire'],
+			['a name of two lines', { HOME: join(f.dir, 'long') }, 'grimoire'],
 			['a relative home', { HOME: '.' }, 'Known'],
 		];
 		for (const [at, [name, env, author]] of cases.entries()) {

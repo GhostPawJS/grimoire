@@ -110,7 +110,7 @@ let repairAll root options = Json.list Codec.repair (Repair.all (Given.to_change
 
 (* {1 History} *)
 
-let isGitAvailable () = Git.is_available ()
+let isGitAvailable () = Git.is_available () && Git.is_running ()
 let tier rank = Tier.name (Tier.of_rank rank)
 let tierInfo rank = Codec.tier_info rank
 let allRanks context = Codec.all_ranks (Spell.ranks (Given.context context))
