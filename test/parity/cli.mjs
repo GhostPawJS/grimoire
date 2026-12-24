@@ -17,6 +17,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chapters, contentOf, names, words } from './content.mjs';
+import { deadProxy } from './offline.mjs';
 import { randomness } from './random.mjs';
 import { countable, differences, state } from './state.mjs';
 
@@ -30,8 +31,11 @@ const content = contentOf(chance);
 // Both processes see the same clock, which advances by a few hours per command.
 let clock = 1_780_000_000_000;
 const frozen = new URL('./frozen_clock.mjs', import.meta.url).pathname;
+const offline = new URL('./offline.mjs', import.meta.url).pathname;
 const command = (file) =>
-	file.endsWith('.js') ? [process.execPath, ['--import', frozen, file]] : [file, []];
+	file.endsWith('.js')
+		? [process.execPath, ['--import', frozen, '--import', offline, file]]
+		: [file, []];
 function run(file, name, args, input, env) {
 	const cwd = join(root, name);
 	const [bin, prefix] = command(file);
@@ -47,8 +51,7 @@ function run(file, name, args, input, env) {
 			GRIMOIRE_TEST_NOW: String(clock),
 			GIT_AUTHOR_DATE: date,
 			GIT_COMMITTER_DATE: date,
-			// Nothing here may reach the network.
-			HTTPS_PROXY: 'http://127.0.0.1:9',
+			HTTPS_PROXY: deadProxy,
 			DYLD_INSERT_LIBRARIES: file.endsWith('.js') ? '' : (process.env.FROZEN_CLOCK ?? ''),
 			LD_PRELOAD: file.endsWith('.js') ? '' : (process.env.FROZEN_CLOCK ?? ''),
 			...env,

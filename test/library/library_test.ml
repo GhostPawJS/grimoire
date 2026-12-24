@@ -162,7 +162,12 @@ let%test_unit "a library is shared, and closed for good [budget 5s: programs]" =
       Grimoire.close b;
       Out_channel.with_open_bin (folder ^ "/text") (fun file -> output_string file (String.make 5000 'x'));
       fails (function Grimoire.Storage _ -> true | _ -> false) (fun () -> Grimoire.open_ ~db:(folder ^ "/text") (folder ^ "/spells"));
-      fails (function Grimoire.Refused _ -> true | _ -> false) (fun () -> Grimoire.open_ ~db:(folder ^ "/text/x.db") (folder ^ "/spells")))
+      fails (function Grimoire.Refused _ -> true | _ -> false) (fun () -> Grimoire.open_ ~db:(folder ^ "/text/x.db") (folder ^ "/spells"));
+      let refused open_ = fails (function Grimoire.Refused _ -> true | _ -> false) open_ in
+      refused (fun () -> Grimoire.open_ "");
+      refused (fun () -> Grimoire.open_ ~git_dir:"" (folder ^ "/spells"));
+      refused (fun () -> Grimoire.open_ ~db:(folder ^ "/cut\000.db") (folder ^ "/spells"));
+      check "no cut name" (not (Sys.file_exists (folder ^ "/cut"))))
 
 let%test_unit "a day is a day [budget 5s: programs]" =
   with_library (fun library ->

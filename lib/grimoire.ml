@@ -28,7 +28,15 @@ let db (library : t) =
 
 (* {1 Libraries} *)
 
+(* An empty path would mean the current directory, and SQLite reads a path up to a null byte. *)
+let check_path name path =
+  if path = "" then raise (Refused (name ^ " must not be empty"));
+  if String.contains path '\000' then raise (Refused (name ^ " must not contain null bytes"))
+
 let open_ ?(db = Opening.memory) ?git_dir root =
+  check_path "root" root;
+  Option.iter (check_path "git_dir") git_dir;
+  if db <> "" then check_path "db" db;
   match Opening.open_ { db = Some db; root = Some root; git_dir } with
   | library -> library
   | exception Opening.Refused { message; _ } -> raise (Refused message)

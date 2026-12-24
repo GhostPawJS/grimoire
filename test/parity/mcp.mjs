@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { deadProxy } from './offline.mjs';
 import { randomness } from './random.mjs';
 import { countable, differences, state } from './state.mjs';
 import { toolInputs } from './tool_inputs.mjs';
@@ -14,6 +15,7 @@ const [seed = '1', messages = '150'] = process.argv.slice(4);
 const chance = randomness(seed);
 const { random, pick } = chance;
 const frozen = new URL('./frozen_clock.mjs', import.meta.url).pathname;
+const offline = new URL('./offline.mjs', import.meta.url).pathname;
 const clock = 1_780_000_000_000;
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'grimoire-mcp-')));
 
@@ -108,7 +110,9 @@ const sides = [candidate, reference].map((file, index) => {
 	skill('skills/bad', '# No frontmatter\n');
 	mkdirSync(join(cwd, 'empty'));
 	const script = file.endsWith('.js');
-	const [bin, prefix] = script ? [process.execPath, ['--import', frozen, file]] : [file, []];
+	const [bin, prefix] = script
+		? [process.execPath, ['--import', frozen, '--import', offline, file]]
+		: [file, []];
 	const date = `${clock / 1000} +0000`;
 	const result = spawnSync(bin, [...prefix, ...flags, 'mcp'], {
 		cwd,
@@ -119,6 +123,7 @@ const sides = [candidate, reference].map((file, index) => {
 			PATH: process.env.PATH,
 			HOME: cwd,
 			TZ: 'UTC',
+			HTTPS_PROXY: deadProxy,
 			GRIMOIRE_TEST_NOW: String(clock),
 			GIT_AUTHOR_DATE: date,
 			GIT_COMMITTER_DATE: date,
