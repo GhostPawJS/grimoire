@@ -67,9 +67,10 @@ let read_chunks blob =
     | Some stop -> (
         match Text.split (Blob.text (Blob.sub blob at (stop - at))) " " with
         | [ before; after; length ] when Text.is_digits length && before = known.head ->
-            let next = stop + 1 + int_of_float (Num.of_text length) in
-            if next > size then known
+            let length = Num.of_text length in
+            if length > float_of_int (size - stop - 1) then known
             else
+              let next = stop + 1 + int_of_float length in
               let text = Blob.text (Blob.sub blob (stop + 1) (next - stop - 1)) in
               let commits = List.rev_append (List.rev_map snd (parse text)) known.commits in
               go { head = after; size = next; last = (at, chunk_head before after (next - stop - 1)); commits } next

@@ -383,6 +383,26 @@ test('without a working git, a new library works without a history', async (t) =
 	}
 });
 
+test('a history that a broken git cannot read is said to be missing', async () => {
+	const f = fixture();
+	try {
+		await f.inscribe('one');
+		rmSync(join(f.state.root, '.grimoire-git', 'grimoire-log'), { force: true });
+		writeFileSync(join(f.dir, 'config'), '[user\n');
+		const inspect = async (env: Record<string, string>) => {
+			const result = await runOn(f.state, ['inspect', 'general/one', '--json'], { env });
+			assert.equal(result.code, 0, result.out + result.err);
+			return (JSON.parse(result.out).warnings ?? []).map(({ code }: { code: string }) => code);
+		};
+		assert.deepEqual(await inspect({ GIT_CONFIG_GLOBAL: join(f.dir, 'config') }), [
+			'degraded_no_git',
+		]);
+		assert.deepEqual(await inspect({}), []);
+	} finally {
+		f.close();
+	}
+});
+
 test('a move or shelve that stopped before its commit can be sealed', async () => {
 	for (const to of ['other', '.shelved/general']) {
 		const f = fixture();

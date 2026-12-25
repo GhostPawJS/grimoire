@@ -116,6 +116,20 @@ let%prop "a damaged log of its own is noticed or harmless [budget 1m: 150 logs t
       forget ();
       History.commits dir = commits)
 
+let%test_unit "a kept answer of impossible length does not count [budget 5s: programs]" =
+  Sample.with_root (fun context ->
+      let dir = Git_dir.of_context context in
+      ignore (Sample.inscribe context "one" (Sample.skill "one"));
+      let commits = History.commits dir in
+      Hunt.Unit.check "some" (commits <> []);
+      List.iter
+        (fun length ->
+          Files.write_text (dir ^ "/" ^ History_log.file_name)
+            (History_log.header ^ " " ^ String.make 40 'a' ^ " " ^ length ^ "\nabc");
+          forget ();
+          Hunt.Unit.check length (History.commits dir = commits))
+        [ "4"; "9007199254740993"; "4611686018427387904"; String.make 26 '9'; String.make 400 '9' ])
+
 let%test_unit "history that was rewritten is read anew [budget 5s: programs]" =
   Sample.with_root (fun context ->
       let dir = Git_dir.of_context context in

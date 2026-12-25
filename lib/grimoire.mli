@@ -172,7 +172,8 @@ type commit = Grimoire_engine.History.entry = {
   files : string list;
 }
 
-(** The commits, or those that one spell went through under any of its names; newest first. *)
+(** The commits, or those that wrote to the folder of one spell under any of its names or moved it;
+    newest first. The commit that shelves a spell is not among them. *)
 val history : ?path:string -> t -> commit list
 
 (** Restores a spell from a commit, as a new one; [false] if it was not there, or if its files could not
@@ -213,7 +214,7 @@ type note = Grimoire_engine.Notes.t = {
 (** Records an observation that may improve a spell some day; answers its number. *)
 val drop_note : t -> ?now:float -> ?source_id:string -> ?domain:string -> source:string -> string -> int
 
-(** Notes that wait, the latest first. *)
+(** Notes that wait, the one recorded last first, whatever its [now]. *)
 val pending_notes : ?domain:string -> t -> note list
 
 (** Marks a note as taken in by a spell. *)

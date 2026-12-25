@@ -345,6 +345,7 @@ let inspect_grimoire_item =
     let dir = Git_dir.of_context context.repository in
     let has_git = Files.exists dir && Git.is_available () in
     let commits = if has_git then History.entries ~path dir else [] in
+    let has_git = has_git && (commits <> [] || Git.is_running ()) in
     let warn condition code text = if condition then [ { code; text } ] else [] in
     success
       ("Inspected spell `" ^ path ^ "` (" ^ tier_name spell.rank ^ ", rank " ^ string_of_int spell.rank ^ ").")
