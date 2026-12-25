@@ -173,7 +173,8 @@ type commit = Grimoire_engine.History.entry = {
 }
 
 (** The commits, or those that wrote to the folder of one spell under any of its names or moved it;
-    newest first. The commit that shelves a spell is not among them. *)
+    newest first. One that shelves the spell is only among them if Git sees
+    more in it than renamed files. *)
 val history : ?path:string -> t -> commit list
 
 (** Restores a spell from a commit, as a new one; [false] if it was not there, or if its files could not
