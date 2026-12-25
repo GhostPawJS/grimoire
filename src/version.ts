@@ -1,1 +1,1 @@
-export const grimoireVersion = '0.7.4';
+export const grimoireVersion = '0.7.5';
