@@ -4,6 +4,8 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-25
+
 ### Added
 
 - Route, distill or expire individual pending notes from the CLI and write API. Distillation and expiry can record reasons.
@@ -303,7 +305,8 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 - Initial procedural knowledge library, tool facade, documentation, and browser demo. Early setup and demo improvements are grouped here.
 
-[Unreleased]: https://github.com/GhostPawJS/grimoire/compare/v0.7.4...HEAD
+[Unreleased]: https://github.com/GhostPawJS/grimoire/compare/v0.7.5...HEAD
+[0.7.5]: https://github.com/GhostPawJS/grimoire/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/GhostPawJS/grimoire/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/GhostPawJS/grimoire/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/GhostPawJS/grimoire/compare/v0.7.1...v0.7.2
