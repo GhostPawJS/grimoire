@@ -21,9 +21,13 @@ modified.
 3. `write.catalogue(root, db)` — auto-routes unrouted notes by trigram
    Jaccard
 4. `read.pendingNotes(db, { domain: path })` — gather evidence for honing
-5. `write.distill(db, noteId, spellPath)` — mark consumed after honing
+5. `write.distill(db, noteId, spellPath?, reason?)` — mark consumed after honing
 6. `write.expireNotes(db, days?)` — expire old pending notes
 7. `write.enforceNoteCap(db, cap?)` — enforce the soft cap
+8. `write.routeNote(db, noteId, domain)` — assign one pending note to a `<chapter>/<spell>` path (CLI `note route <id> --domain <chapter>/<spell>`)
+9. `write.expireNote(db, noteId, reason)` — expire one pending note with a non-empty reason (CLI `note expire <id> --reason <text>`)
+
+`note distill <id>` closes one pending note from the CLI with `--reason <text>`, `--spell <chapter>/<spell>`, or both; at least one is required. Route, distill and expire only change notes whose status is `pending`; any other ID returns `not_found`.
 
 ## Good Uses
 
@@ -55,6 +59,7 @@ modified.
 | `domain` | text or null | Optional spell-path hint for routing |
 | `status` | enum | `pending`, `distilled`, `expired` |
 | `distilledBy` | text or null | Spell path that absorbed this note |
+| `reason` | text or null | Reason recorded when a note is distilled or expired individually; omitted from results when unset |
 
 ## Limits
 
@@ -67,6 +72,11 @@ During `catalogue()`, unrouted pending notes (no domain) are matched by
 trigram Jaccard against spell descriptions. Notes scoring above
 `routingThreshold` (default: 0.3) get their domain auto-set. Notes below
 the threshold stay unrouted.
+
+A note dropped with a chapter-only domain (`--domain <chapter>`) is matched
+only against spells in that chapter. Catalogue reports every pending note
+that is still unrouted or still chapter-only with a `notes_unrouted`
+warning that lists the chapter-only notes.
 
 ## Orphan Clustering
 
@@ -86,9 +96,11 @@ with 3+ members from 2+ sources are surfaced as draft candidates.
 
 - `write.dropNote(db, input)`
 - `write.dropNotes(db, inputs)`
-- `write.distill(db, noteId, spellPath)` — also triggered by `hone_spell` when `note_ids` is provided
+- `write.distill(db, noteId, spellPath?, reason?)` — also triggered by `hone_spell` when `note_ids` is provided
 - `write.expireNotes(db, days?)`
 - `write.enforceNoteCap(db, cap?)`
+- `write.routeNote(db, noteId, domain)`
+- `write.expireNote(db, noteId, reason)`
 
 ### Reads
 
@@ -102,3 +114,5 @@ Empty or whitespace-only note content is invalid. Catalogue expires pending note
 Catalogue returns a `notes_expired` warning with the count when the pending-note cap
 expires notes. A `now` value more than one minute ahead returns a health projection
 with a `projected` warning, preserving stored health snapshots and note state.
+
+`review notes` accepts `--limit` and `--offset`. Its JSON data reports `total`, `offset`, `returned`, `nextCursor` and `truncated`; pass `nextCursor` as the next `--offset` while `truncated` is true.

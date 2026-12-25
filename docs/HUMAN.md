@@ -227,9 +227,11 @@ Every write is synchronous and returns the mutated state.
 |----------|--------------|
 | `write.dropNote(db, input)` | Deposit an observation |
 | `write.dropNotes(db, inputs)` | Batch deposit |
-| `write.distill(db, noteId, spellPath)` | Mark consumed by a spell |
+| `write.distill(db, noteId, spellPath?, reason?)` | Mark consumed by a spell, optionally with a reason |
 | `write.expireNotes(db, days?)` | Expire old pending notes |
 | `write.enforceNoteCap(db, cap?)` | Expire oldest pending to cap |
+| `write.routeNote(db, noteId, domain)` | Assign one pending note to a `<chapter>/<spell>` path |
+| `write.expireNote(db, noteId, reason)` | Expire one pending note with a reason |
 
 ### Catalogue (requires SQLite)
 
