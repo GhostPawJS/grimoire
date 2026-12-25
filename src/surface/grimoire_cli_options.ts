@@ -5,6 +5,7 @@ import type { GrimoireToolContext } from '../tools/tool_metadata.ts';
 import { grimoireVersion } from '../version.ts';
 import { defaultGrimoireDb } from './default_grimoire_db.ts';
 import { grimoireSurfaceTools } from './grimoire_surface_tools.ts';
+import { noteCliCommands } from './note_cli_commands.ts';
 import { openGrimoireContext } from './open_grimoire_context.ts';
 import { renderGrimoireSkillCommand } from './render_grimoire_skill_command.ts';
 import { resolveGrimoireDbPath } from './resolve_grimoire_db_path.ts';
@@ -29,6 +30,7 @@ export const grimoireCliOptions: ToolCliOptions<GrimoireToolContext> = {
 		return `State: DB ${resolveGrimoireDbPath(options.db ? { flag: options.db } : {})}\nRoot ${root}\nGit ${resolve(options.gitDir ?? (process.env.GHOSTPAW_GRIMOIRE_GIT_DIR || undefined) ?? join(root, '.grimoire-git'))}\nEnvironment: GHOSTPAW_GRIMOIRE_DB, GHOSTPAW_GRIMOIRE_ROOT, GHOSTPAW_GRIMOIRE_GIT_DIR\nDefault DB notice: stderr; suppress with -q/--quiet or GHOSTPAW_QUIET=1. GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT=1 refuses default DB and bare hone; pass spell paths or --all.`;
 	},
 	tools: grimoireSurfaceTools,
+	cliOnly: noteCliCommands,
 	formatResult: (result, tool, _input, _quiet, compact) => {
 		if (compact && tool.name === 'inspect_grimoire_item' && (result as { ok?: boolean }).ok) {
 			const record = result as {

@@ -4,6 +4,13 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 ## [Unreleased]
 
+### Added
+
+- Route, distill or expire individual pending notes from the CLI and write API. Distillation and expiry can record reasons.
+- Page through pending notes with review offsets, totals and next cursors.
+- Restrict chapter-only note routing to that chapter and report unrouted notes during catalogue runs.
+- Clarify which Master summary headings support compiled reads.
+
 ## [0.7.4] - 2026-11-18
 
 ### Fixed

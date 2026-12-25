@@ -10,6 +10,7 @@ export function mapNoteRow(row: SpellNoteRow): SpellNote {
 		domain: nullableString(row.domain),
 		status: row.status as NoteStatus,
 		distilledBy: nullableString(row.distilled_by),
+		...(row.reason == null ? {} : { reason: row.reason }),
 		createdAt: Number(row.created_at),
 	};
 }

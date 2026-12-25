@@ -12,6 +12,7 @@ export type ToolWarningCode =
 	| 'auth_required'
 	| 'path_unresolved'
 	| 'notes_expired'
+	| 'notes_unrouted'
 	| 'projected'
 	| 'shared_git_dir'
 	| 'empty_result'

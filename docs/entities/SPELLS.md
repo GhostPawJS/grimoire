@@ -75,6 +75,12 @@ Tier requirements at boundaries are structural checks (regex on headings):
 - Expert (6+): must include edge cases and caveats
 - Master (10+): must include a compiled execution summary
 
+At Master rank (10+), validation reports `missing-compiled-summary` unless a heading
+(`#` through `######`) contains `compiled` or `summary` in any letter case.
+Use exactly `## Summary` or `## Compiled` with a concise, non-empty body.
+`renderContent` only extracts `compiledSummary` from these case-sensitive headings,
+up to the next level-two heading or the end of the spell.
+
 ## Chapters
 
 A chapter is a directory under the root. All spells must live in a chapter.

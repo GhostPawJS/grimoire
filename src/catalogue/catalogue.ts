@@ -18,7 +18,7 @@ import { computeChapterBalance } from './compute_chapter_balance.ts';
 import { computeSealVelocity } from './compute_seal_velocity.ts';
 import { computeSpellHealth } from './compute_spell_health.ts';
 import { computeStaleness } from './compute_staleness.ts';
-import { routeNotes } from './route_notes.ts';
+import { routeNotes, unroutedNotes } from './route_notes.ts';
 import type { CatalogueOptions } from './types.ts';
 
 export function catalogue(
@@ -147,6 +147,18 @@ export function catalogue(
 			}
 
 			const notesRouted = routeNotes(db, spellDescriptions, routingThreshold);
+			const remaining = db
+				.prepare(`SELECT id, domain ${unroutedNotes}`)
+				.all<{ id: number; domain: string | null }>();
+			if (remaining.length) {
+				const chapters = remaining
+					.filter((row) => row.domain !== null)
+					.map((row) => `${row.domain} #${row.id}`);
+				warnings.push({
+					code: 'notes_unrouted',
+					message: `${remaining.length} pending note${remaining.length === 1 ? ' remains' : 's remain'} unrouted${chapters.length ? ` (chapter-only: ${chapters.join(', ')})` : ''}.`,
+				});
+			}
 			const orphanClusters = clusterOrphans(db, clusteringThreshold);
 
 			const pendingNoteCount = Number(

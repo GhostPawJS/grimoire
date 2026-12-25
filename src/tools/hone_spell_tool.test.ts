@@ -93,6 +93,10 @@ it('distills note ids even when hone has no content changes', async () => {
 		if (!result.ok) return;
 		assert.equal(result.outcome, 'no_op');
 		assert.deepEqual(result.data.distilledNoteIds, [id]);
+		assert.deepEqual(
+			db.prepare('SELECT distilled_by, reason FROM spell_notes WHERE id = ?').get(id),
+			{ distilled_by: null, reason: 'Honed without changes' },
+		);
 		assert.equal(
 			db.prepare('SELECT status FROM spell_notes WHERE id = ?').get<{ status: string }>(id)?.status,
 			'distilled',

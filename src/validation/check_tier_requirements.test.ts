@@ -52,6 +52,10 @@ describe('checkTierRequirements', () => {
 		const body = '# Usage\n\n## Failure Recovery\n\nSteps.\n\n## Edge Cases\n\nEdge.';
 		const issues = checkTierRequirements(body, 'Master');
 		assert.ok(issues.some((i) => i.code === 'missing-compiled-summary'));
+		assert.match(
+			issues.find((i) => i.code === 'missing-compiled-summary')?.message ?? '',
+			/## Summary or ## Compiled/,
+		);
 	});
 
 	it('passes Master with compiled summary heading', () => {

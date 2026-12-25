@@ -230,6 +230,9 @@
 	".:exports.notes.enforceNoteCap": {
 		"kind": "function"
 	},
+	".:exports.notes.expireNote": {
+		"kind": "function"
+	},
 	".:exports.notes.expireNotes": {
 		"kind": "function"
 	},
@@ -252,6 +255,9 @@
 		"kind": "function"
 	},
 	".:exports.notes.pendingNotes": {
+		"kind": "function"
+	},
+	".:exports.notes.routeNote": {
 		"kind": "function"
 	},
 	".:exports.provenance": {
@@ -1724,6 +1730,9 @@
 	".:exports.write.enforceNoteCap": {
 		"kind": "function"
 	},
+	".:exports.write.expireNote": {
+		"kind": "function"
+	},
 	".:exports.write.expireNotes": {
 		"kind": "function"
 	},
@@ -1743,6 +1752,9 @@
 		"kind": "function"
 	},
 	".:exports.write.rollback": {
+		"kind": "function"
+	},
+	".:exports.write.routeNote": {
 		"kind": "function"
 	},
 	".:exports.write.seal": {
@@ -2105,7 +2117,7 @@
 		"kind": "type",
 		"type": "DraftStatus",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -2323,7 +2335,7 @@
 		"kind": "type",
 		"type": "DraftStatus",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -2831,7 +2843,7 @@
 		"kind": "type",
 		"type": "SpellEventType",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -3054,7 +3066,7 @@
 		"kind": "type",
 		"type": "ResonanceColor",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -3272,7 +3284,7 @@
 		"kind": "type",
 		"type": "ResonanceColor",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -3689,7 +3701,7 @@
 		"kind": "type",
 		"type": "SpellEventType",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -4195,7 +4207,7 @@
 		"kind": "type",
 		"type": "Tier",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -4413,7 +4425,7 @@
 		"kind": "type",
 		"type": "Tier",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -4758,7 +4770,7 @@
 		"kind": "type",
 		"type": "GrimoireErrorCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -5067,11 +5079,11 @@
 		"kind": "type",
 		"type": "GrimoireSkillRegistry",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => ArrayIterator<GrimoireSkill>",
 				"optional": false
 			},
-			"__@unscopables@760": {
+			"__@unscopables@768": {
 				"type": "{ readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; findLast?: boolean | undefined; findLastIndex?: boolean | undefined; toReversed?: boolean | undefined; toSorted?: boolean | undefined; toSpliced?: boolean | undefined; with?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }",
 				"optional": false
 			},
@@ -5427,7 +5439,7 @@
 		"kind": "type",
 		"type": "CatalogueReadinessReason",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -5642,7 +5654,7 @@
 		"kind": "type",
 		"type": "CatalogueReadinessReason",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -5921,7 +5933,7 @@
 				"optional": false
 			},
 			"warnings": {
-				"type": "{ code: \"notes_expired\" | \"projected\"; message: string; }[] | undefined",
+				"type": "{ code: \"notes_unrouted\" | \"notes_expired\" | \"projected\"; message: string; }[] | undefined",
 				"optional": true
 			}
 		},
@@ -5995,11 +6007,11 @@
 				"optional": false
 			},
 			"warnings": {
-				"type": "{ code: \"notes_expired\" | \"projected\"; message: string; }[] | undefined",
+				"type": "{ code: \"notes_unrouted\" | \"notes_expired\" | \"projected\"; message: string; }[] | undefined",
 				"optional": true
 			}
 		},
-		"definition": "interface CatalogueSnapshot { warnings?: { code: 'notes_expired' | 'projected'; message: string; }[]; id: number; computedAt: string; totalSpells: number; chapterDistribution: Record<string, number>; rankDistribution: Record<string, number>; staleSpells: string[]; dormantSpells: string[]; oversizedSpells: string[]; pendingNotes: number; notesRouted: number; orphanClusters: OrphanCluster[]; draftsQueued: number; chapterBalance: Record<string, number>; spellHealth: Record<string, number>; sealVelocity: Record<string, number>; }",
+		"definition": "interface CatalogueSnapshot { warnings?: { code: 'notes_unrouted' | 'notes_expired' | 'projected'; message: string; }[]; id: number; computedAt: string; totalSpells: number; chapterDistribution: Record<string, number>; rankDistribution: Record<string, number>; staleSpells: string[]; dormantSpells: string[]; oversizedSpells: string[]; pendingNotes: number; notesRouted: number; orphanClusters: OrphanCluster[]; draftsQueued: number; chapterBalance: Record<string, number>; spellHealth: Record<string, number>; sealVelocity: Record<string, number>; }",
 		"references": {
 			"OrphanCluster": ".:public.catalogue.OrphanCluster.types.OrphanCluster"
 		}
@@ -6500,7 +6512,7 @@
 	},
 	".:public.notes.distill": {
 		"kind": "value",
-		"type": "(db: GrimoireDb, noteId: number, spellPath: string) => void"
+		"type": "(db: GrimoireDb, noteId: number, spellPath?: string | null, reason?: string) => void"
 	},
 	".:public.notes.dropNote": {
 		"kind": "value",
@@ -6540,6 +6552,10 @@
 	".:public.notes.enforceNoteCap": {
 		"kind": "value",
 		"type": "(db: GrimoireDb, cap: number) => { expired: number; }"
+	},
+	".:public.notes.expireNote": {
+		"kind": "value",
+		"type": "(db: GrimoireDb, noteId: number, reason: string) => void"
 	},
 	".:public.notes.expireNotes": {
 		"kind": "value",
@@ -6662,7 +6678,7 @@
 		"kind": "type",
 		"type": "NoteStatus",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -6877,7 +6893,7 @@
 		"kind": "type",
 		"type": "NoteStatus",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -7099,6 +7115,10 @@
 		"kind": "value",
 		"type": "(db: GrimoireDb, domain?: string) => SpellNote[]"
 	},
+	".:public.notes.routeNote": {
+		"kind": "value",
+		"type": "(db: GrimoireDb, noteId: number, domain: string) => void"
+	},
 	".:public.notes.SpellNote": {
 		"kind": "type",
 		"type": "SpellNote",
@@ -7122,6 +7142,10 @@
 			"id": {
 				"type": "number",
 				"optional": false
+			},
+			"reason": {
+				"type": "string | undefined",
+				"optional": true
 			},
 			"source": {
 				"type": "string",
@@ -7165,6 +7189,10 @@
 				"type": "number",
 				"optional": false
 			},
+			"reason": {
+				"type": "string | undefined",
+				"optional": true
+			},
 			"source": {
 				"type": "string",
 				"optional": false
@@ -7178,7 +7206,7 @@
 				"optional": false
 			}
 		},
-		"definition": "interface SpellNote { id: number; source: string; sourceId: string | null; content: string; domain: string | null; status: NoteStatus; distilledBy: string | null; createdAt: number; }",
+		"definition": "interface SpellNote { id: number; source: string; sourceId: string | null; content: string; domain: string | null; status: NoteStatus; distilledBy: string | null; reason?: string; createdAt: number; }",
 		"references": {
 			"NoteStatus": ".:public.notes.NoteListOptions.types.NoteListOptions.types.NoteStatus"
 		}
@@ -7206,6 +7234,10 @@
 			"id": {
 				"type": "number",
 				"optional": false
+			},
+			"reason": {
+				"type": "string | null | undefined",
+				"optional": true
 			},
 			"source": {
 				"type": "string",
@@ -7249,6 +7281,10 @@
 				"type": "number",
 				"optional": false
 			},
+			"reason": {
+				"type": "string | null | undefined",
+				"optional": true
+			},
 			"source": {
 				"type": "string",
 				"optional": false
@@ -7262,7 +7298,7 @@
 				"optional": false
 			}
 		},
-		"definition": "type SpellNoteRow = { id: number; source: string; source_id: string | null; content: string; domain: string | null; status: string; distilled_by: string | null; created_at: number; };"
+		"definition": "type SpellNoteRow = { id: number; source: string; source_id: string | null; content: string; domain: string | null; status: string; distilled_by: string | null; reason?: string | null; created_at: number; };"
 	},
 	".:public.provenance": {
 		"kind": "namespace"
@@ -7383,7 +7419,7 @@
 		"kind": "type",
 		"type": "ProvenanceSourceType",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -7763,7 +7799,7 @@
 		"kind": "type",
 		"type": "ProvenanceSourceType",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -8280,7 +8316,7 @@
 		"kind": "type",
 		"type": "RegistrySource",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -8592,7 +8628,7 @@
 		"kind": "type",
 		"type": "RegistrySource",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -9916,11 +9952,11 @@
 		"kind": "type",
 		"type": "GrimoireSkillRegistry",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => ArrayIterator<GrimoireSkill>",
 				"optional": false
 			},
-			"__@unscopables@760": {
+			"__@unscopables@768": {
 				"type": "{ readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; findLast?: boolean | undefined; findLastIndex?: boolean | undefined; toReversed?: boolean | undefined; toSorted?: boolean | undefined; toSpliced?: boolean | undefined; with?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }",
 				"optional": false
 			},
@@ -10790,7 +10826,7 @@
 	},
 	".:public.tools.getGrimoireToolByName": {
 		"kind": "value",
-		"type": "(name: string) => GrimoireToolDefinition<{ content: string; source: string; domain?: string; }, ToolResult<{ noteId: number; }>> | GrimoireToolDefinition<{ paths?: string[]; message?: string; note_ids?: number[]; noteIds?: number[]; verbose?: boolean; }, ToolResult<{ spells?: ReturnType<typeof spellWriteData>[]; commitHash: string; rollbackHash?: string; sealedPaths: string[]; ranks: Record<string, number>; tiers: Record<string, TierInfo>; distilledNoteIds: number[]; }>> | GrimoireToolDefinition<{ name: string; strict?: boolean; content: string; chapter?: string; force?: boolean; verbose?: boolean; }, ToolResult<{ path: string; chapter: string; name: string; strict?: boolean; rank: number; tier: string; commit?: string; commitHash?: string; rollbackHash?: string; spell?: Spell; warnings: DuplicationWarning[]; }>> | GrimoireToolDefinition<{ strict?: boolean; path: string; }, ToolResult<{ spell: Spell; tierInfo: TierInfo; validation: SpellValidationResult; resonance?: ResonanceResult & { lastSealAtIso?: string | null; }; provenance?: Provenance; history?: HistoryEntry[]; }>> | GrimoireToolDefinition<{ action: \"submit\"; title: string; rationale: string; noteIds?: number[]; note_ids?: number[]; chapter: string; } | { action: \"approve\"; draftId: number; } | { action: \"dismiss\"; draftId: number; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<({ action: \"shelve\"; path: string; } | { action: \"unshelve\"; path: string; force?: boolean; } | { action: \"move\"; path: string; target: string; force?: boolean; } | { action: \"delete\"; path: string; } | { action: \"repair\"; path: string; } | { action: \"repair_all\"; } | { action: \"rollback\"; path: string; ref: string; }) & { verbose?: boolean; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ strict?: boolean; view: \"chapters\" | \"provenance\" | \"notes\" | \"health\" | \"drafts\" | \"validation\" | \"check\" | \"resonance\" | \"index\"; limit?: number; now?: number; format?: \"prompt\"; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ now?: number; }, ToolResult<CatalogueSnapshot>> | GrimoireToolDefinition<{ action: \"adopt\"; source: string; chapter?: string; strict?: boolean; } | { action: \"search\"; query: string; } | { action: \"check_updates\"; } | { action: \"apply_update\"; path: string; strict?: boolean; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ query: string; chapters?: string[]; }, ToolResult<{ results: (IndexEntry & { score: number; })[]; count: number; }>> | GrimoireToolDefinition<{ strict?: boolean; path: string; content?: string; replace?: { old: string; with: string; }[]; appendSection?: { heading: string; body: string; }; verbose?: boolean; }, ToolResult<{ spell?: Spell; path: string; chapter: string; name: string; rank: number; tier: Tier; commit: string; warnings: never[]; } & { commitHash?: string; rollbackHash?: string; }>> | undefined"
+		"type": "(name: string) => GrimoireToolDefinition<{ content: string; source: string; domain?: string; }, ToolResult<{ noteId: number; }>> | GrimoireToolDefinition<{ paths?: string[]; message?: string; note_ids?: number[]; noteIds?: number[]; verbose?: boolean; }, ToolResult<{ spells?: ReturnType<typeof spellWriteData>[]; commitHash: string; rollbackHash?: string; sealedPaths: string[]; ranks: Record<string, number>; tiers: Record<string, TierInfo>; distilledNoteIds: number[]; }>> | GrimoireToolDefinition<{ name: string; strict?: boolean; content: string; chapter?: string; force?: boolean; verbose?: boolean; }, ToolResult<{ path: string; chapter: string; name: string; strict?: boolean; rank: number; tier: string; commit?: string; commitHash?: string; rollbackHash?: string; spell?: Spell; warnings: DuplicationWarning[]; }>> | GrimoireToolDefinition<{ strict?: boolean; path: string; }, ToolResult<{ spell: Spell; tierInfo: TierInfo; validation: SpellValidationResult; resonance?: ResonanceResult & { lastSealAtIso?: string | null; }; provenance?: Provenance; history?: HistoryEntry[]; }>> | GrimoireToolDefinition<{ action: \"submit\"; title: string; rationale: string; noteIds?: number[]; note_ids?: number[]; chapter: string; } | { action: \"approve\"; draftId: number; } | { action: \"dismiss\"; draftId: number; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<({ action: \"shelve\"; path: string; } | { action: \"unshelve\"; path: string; force?: boolean; } | { action: \"move\"; path: string; target: string; force?: boolean; } | { action: \"delete\"; path: string; } | { action: \"repair\"; path: string; } | { action: \"repair_all\"; } | { action: \"rollback\"; path: string; ref: string; }) & { verbose?: boolean; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ strict?: boolean; view: \"chapters\" | \"provenance\" | \"notes\" | \"health\" | \"drafts\" | \"validation\" | \"check\" | \"resonance\" | \"index\"; limit?: number; offset?: number; now?: number; format?: \"prompt\"; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ now?: number; }, ToolResult<CatalogueSnapshot>> | GrimoireToolDefinition<{ action: \"adopt\"; source: string; chapter?: string; strict?: boolean; } | { action: \"search\"; query: string; } | { action: \"check_updates\"; } | { action: \"apply_update\"; path: string; strict?: boolean; }, ToolResult<Record<string, unknown>>> | GrimoireToolDefinition<{ query: string; chapters?: string[]; }, ToolResult<{ results: (IndexEntry & { score: number; })[]; count: number; }>> | GrimoireToolDefinition<{ strict?: boolean; path: string; content?: string; replace?: { old: string; with: string; }[]; appendSection?: { heading: string; body: string; }; verbose?: boolean; }, ToolResult<{ spell?: Spell; path: string; chapter: string; name: string; rank: number; tier: Tier; commit: string; warnings: never[]; } & { commitHash?: string; rollbackHash?: string; }>> | undefined"
 	},
 	".:public.tools.GrimoireToolContext": {
 		"kind": "type",
@@ -11029,7 +11065,7 @@
 		"kind": "type",
 		"type": "JsonSchemaType",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -11248,11 +11284,11 @@
 		"kind": "type",
 		"type": "ToolEntityKindSet",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => ArrayIterator<\"spell\" | \"note\" | \"draft\" | \"provenance\" | \"cluster\">",
 				"optional": false
 			},
-			"__@unscopables@760": {
+			"__@unscopables@768": {
 				"type": "{ readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; findLast?: boolean | undefined; findLastIndex?: boolean | undefined; toReversed?: boolean | undefined; toSorted?: boolean | undefined; toSpliced?: boolean | undefined; with?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }",
 				"optional": false
 			},
@@ -11389,7 +11425,7 @@
 		"kind": "type",
 		"type": "string",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -11748,7 +11784,7 @@
 		"kind": "type",
 		"type": "ToolEntityKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -11989,7 +12025,7 @@
 		"kind": "type",
 		"type": "ToolNextStepHintKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -12204,7 +12240,7 @@
 		"kind": "type",
 		"type": "ToolOutcomeKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -12437,7 +12473,7 @@
 		"kind": "type",
 		"type": "ToolWarningCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -12646,13 +12682,13 @@
 				"optional": false
 			}
 		},
-		"definition": "type ToolWarningCode = 'auth_required' | 'path_unresolved' | 'notes_expired' | 'projected' | 'shared_git_dir' | 'empty_result' | 'duplication_detected' | 'degraded_no_db' | 'degraded_no_git' | 'invalid_state' | 'oversize' | 'stale';"
+		"definition": "type ToolWarningCode = 'auth_required' | 'path_unresolved' | 'notes_expired' | 'notes_unrouted' | 'projected' | 'shared_git_dir' | 'empty_result' | 'duplication_detected' | 'degraded_no_db' | 'degraded_no_git' | 'invalid_state' | 'oversize' | 'stale';"
 	},
 	".:public.tools.GrimoireToolDefinition.types.GrimoireToolDefinition.types.ToolResult.types.ToolFailure.types.ToolErrorCode": {
 		"kind": "type",
 		"type": "ToolErrorCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -12867,7 +12903,7 @@
 		"kind": "type",
 		"type": "ToolErrorKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -13121,7 +13157,7 @@
 		"kind": "type",
 		"type": "ToolClarificationCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -13379,7 +13415,7 @@
 		"kind": "type",
 		"type": "ToolSideEffects",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -13610,7 +13646,7 @@
 	},
 	".:public.tools.grimoireTools": {
 		"kind": "value",
-		"type": "readonly [GrimoireToolDefinition<{ query: string; chapters?: string[]; }, ToolResult<{ results: (IndexEntry & { score: number; })[]; count: number; }>>, GrimoireToolDefinition<{ strict?: boolean; view: \"chapters\" | \"provenance\" | \"notes\" | \"health\" | \"drafts\" | \"validation\" | \"check\" | \"resonance\" | \"index\"; limit?: number; now?: number; format?: \"prompt\"; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ strict?: boolean; path: string; }, ToolResult<{ spell: Spell; tierInfo: TierInfo; validation: SpellValidationResult; resonance?: ResonanceResult & { lastSealAtIso?: string | null; }; provenance?: Provenance; history?: HistoryEntry[]; }>>, GrimoireToolDefinition<{ name: string; strict?: boolean; content: string; chapter?: string; force?: boolean; verbose?: boolean; }, ToolResult<{ path: string; chapter: string; name: string; strict?: boolean; rank: number; tier: string; commit?: string; commitHash?: string; rollbackHash?: string; spell?: Spell; warnings: DuplicationWarning[]; }>>, GrimoireToolDefinition<{ strict?: boolean; path: string; content?: string; replace?: { old: string; with: string; }[]; appendSection?: { heading: string; body: string; }; verbose?: boolean; }, ToolResult<{ spell?: Spell; path: string; chapter: string; name: string; rank: number; tier: Tier; commit: string; warnings: never[]; } & { commitHash?: string; rollbackHash?: string; }>>, GrimoireToolDefinition<{ paths?: string[]; message?: string; note_ids?: number[]; noteIds?: number[]; verbose?: boolean; }, ToolResult<{ spells?: ReturnType<typeof spellWriteData>[]; commitHash: string; rollbackHash?: string; sealedPaths: string[]; ranks: Record<string, number>; tiers: Record<string, TierInfo>; distilledNoteIds: number[]; }>>, GrimoireToolDefinition<({ action: \"shelve\"; path: string; } | { action: \"unshelve\"; path: string; force?: boolean; } | { action: \"move\"; path: string; target: string; force?: boolean; } | { action: \"delete\"; path: string; } | { action: \"repair\"; path: string; } | { action: \"repair_all\"; } | { action: \"rollback\"; path: string; ref: string; }) & { verbose?: boolean; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ content: string; source: string; domain?: string; }, ToolResult<{ noteId: number; }>>, GrimoireToolDefinition<{ action: \"submit\"; title: string; rationale: string; noteIds?: number[]; note_ids?: number[]; chapter: string; } | { action: \"approve\"; draftId: number; } | { action: \"dismiss\"; draftId: number; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ now?: number; }, ToolResult<CatalogueSnapshot>>, GrimoireToolDefinition<{ action: \"adopt\"; source: string; chapter?: string; strict?: boolean; } | { action: \"search\"; query: string; } | { action: \"check_updates\"; } | { action: \"apply_update\"; path: string; strict?: boolean; }, ToolResult<Record<string, unknown>>>]"
+		"type": "readonly [GrimoireToolDefinition<{ query: string; chapters?: string[]; }, ToolResult<{ results: (IndexEntry & { score: number; })[]; count: number; }>>, GrimoireToolDefinition<{ strict?: boolean; view: \"chapters\" | \"provenance\" | \"notes\" | \"health\" | \"drafts\" | \"validation\" | \"check\" | \"resonance\" | \"index\"; limit?: number; offset?: number; now?: number; format?: \"prompt\"; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ strict?: boolean; path: string; }, ToolResult<{ spell: Spell; tierInfo: TierInfo; validation: SpellValidationResult; resonance?: ResonanceResult & { lastSealAtIso?: string | null; }; provenance?: Provenance; history?: HistoryEntry[]; }>>, GrimoireToolDefinition<{ name: string; strict?: boolean; content: string; chapter?: string; force?: boolean; verbose?: boolean; }, ToolResult<{ path: string; chapter: string; name: string; strict?: boolean; rank: number; tier: string; commit?: string; commitHash?: string; rollbackHash?: string; spell?: Spell; warnings: DuplicationWarning[]; }>>, GrimoireToolDefinition<{ strict?: boolean; path: string; content?: string; replace?: { old: string; with: string; }[]; appendSection?: { heading: string; body: string; }; verbose?: boolean; }, ToolResult<{ spell?: Spell; path: string; chapter: string; name: string; rank: number; tier: Tier; commit: string; warnings: never[]; } & { commitHash?: string; rollbackHash?: string; }>>, GrimoireToolDefinition<{ paths?: string[]; message?: string; note_ids?: number[]; noteIds?: number[]; verbose?: boolean; }, ToolResult<{ spells?: ReturnType<typeof spellWriteData>[]; commitHash: string; rollbackHash?: string; sealedPaths: string[]; ranks: Record<string, number>; tiers: Record<string, TierInfo>; distilledNoteIds: number[]; }>>, GrimoireToolDefinition<({ action: \"shelve\"; path: string; } | { action: \"unshelve\"; path: string; force?: boolean; } | { action: \"move\"; path: string; target: string; force?: boolean; } | { action: \"delete\"; path: string; } | { action: \"repair\"; path: string; } | { action: \"repair_all\"; } | { action: \"rollback\"; path: string; ref: string; }) & { verbose?: boolean; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ content: string; source: string; domain?: string; }, ToolResult<{ noteId: number; }>>, GrimoireToolDefinition<{ action: \"submit\"; title: string; rationale: string; noteIds?: number[]; note_ids?: number[]; chapter: string; } | { action: \"approve\"; draftId: number; } | { action: \"dismiss\"; draftId: number; }, ToolResult<Record<string, unknown>>>, GrimoireToolDefinition<{ now?: number; }, ToolResult<CatalogueSnapshot>>, GrimoireToolDefinition<{ action: \"adopt\"; source: string; chapter?: string; strict?: boolean; } | { action: \"search\"; query: string; } | { action: \"check_updates\"; } | { action: \"apply_update\"; path: string; strict?: boolean; }, ToolResult<Record<string, unknown>>>]"
 	},
 	".:public.tools.honeNext": {
 		"kind": "value",
@@ -13706,7 +13742,7 @@
 		"kind": "type",
 		"type": "JsonSchemaType",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -14066,7 +14102,7 @@
 		"kind": "type",
 		"type": "ToolClarificationCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -14284,11 +14320,11 @@
 		"kind": "type",
 		"type": "ToolDefinitionRegistry",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => ArrayIterator<GrimoireToolDefinition<any, any>>",
 				"optional": false
 			},
-			"__@unscopables@760": {
+			"__@unscopables@768": {
 				"type": "{ readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; findLast?: boolean | undefined; findLastIndex?: boolean | undefined; toReversed?: boolean | undefined; toSorted?: boolean | undefined; toSpliced?: boolean | undefined; with?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }",
 				"optional": false
 			},
@@ -14422,11 +14458,11 @@
 		"kind": "type",
 		"type": "ToolDefinitionRegistry",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => ArrayIterator<GrimoireToolDefinition<any, any>>",
 				"optional": false
 			},
-			"__@unscopables@760": {
+			"__@unscopables@768": {
 				"type": "{ readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; findLast?: boolean | undefined; findLastIndex?: boolean | undefined; toReversed?: boolean | undefined; toSorted?: boolean | undefined; toSpliced?: boolean | undefined; with?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }",
 				"optional": false
 			},
@@ -14560,7 +14596,7 @@
 		"kind": "type",
 		"type": "ToolEntityKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -14778,11 +14814,11 @@
 		"kind": "type",
 		"type": "ToolEntityKindSet",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => ArrayIterator<\"spell\" | \"note\" | \"draft\" | \"provenance\" | \"cluster\">",
 				"optional": false
 			},
-			"__@unscopables@760": {
+			"__@unscopables@768": {
 				"type": "{ readonly [x: number]: boolean | undefined; readonly length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; slice?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; includes?: boolean | undefined; flatMap?: boolean | undefined; flat?: boolean | undefined; at?: boolean | undefined; findLast?: boolean | undefined; findLastIndex?: boolean | undefined; toReversed?: boolean | undefined; toSorted?: boolean | undefined; toSpliced?: boolean | undefined; with?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }",
 				"optional": false
 			},
@@ -14942,7 +14978,7 @@
 		"kind": "type",
 		"type": "ToolErrorCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -15160,7 +15196,7 @@
 		"kind": "type",
 		"type": "ToolErrorKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -15550,7 +15586,7 @@
 		"kind": "type",
 		"type": "ToolNextStepHintKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -15772,7 +15808,7 @@
 		"kind": "type",
 		"type": "ToolOutcomeKind",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -15990,7 +16026,7 @@
 		"kind": "type",
 		"type": "string",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -16247,7 +16283,7 @@
 		"kind": "type",
 		"type": "ToolSideEffects",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -16534,7 +16570,7 @@
 		"kind": "type",
 		"type": "ToolWarningCode",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -16853,7 +16889,7 @@
 		"kind": "type",
 		"type": "ValidationSeverity",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -17098,7 +17134,7 @@
 		"kind": "type",
 		"type": "ValidationSeverity",
 		"members": {
-			"__@iterator@740": {
+			"__@iterator@748": {
 				"type": "() => StringIterator<string>",
 				"optional": false
 			},
@@ -17353,7 +17389,7 @@
 	},
 	".:public.write.distill": {
 		"kind": "value",
-		"type": "(db: GrimoireDb, noteId: number, spellPath: string) => void"
+		"type": "(db: GrimoireDb, noteId: number, spellPath?: string | null, reason?: string) => void"
 	},
 	".:public.write.dropNote": {
 		"kind": "value",
@@ -17366,6 +17402,10 @@
 	".:public.write.enforceNoteCap": {
 		"kind": "value",
 		"type": "(db: GrimoireDb, cap: number) => { expired: number; }"
+	},
+	".:public.write.expireNote": {
+		"kind": "value",
+		"type": "(db: GrimoireDb, noteId: number, reason: string) => void"
 	},
 	".:public.write.expireNotes": {
 		"kind": "value",
@@ -17394,6 +17434,10 @@
 	".:public.write.rollback": {
 		"kind": "value",
 		"type": "(ctx: GitContext, path: string, ref: string) => RollbackResult"
+	},
+	".:public.write.routeNote": {
+		"kind": "value",
+		"type": "(db: GrimoireDb, noteId: number, domain: string) => void"
 	},
 	".:public.write.seal": {
 		"kind": "value",

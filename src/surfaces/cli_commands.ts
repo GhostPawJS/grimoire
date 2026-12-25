@@ -63,7 +63,8 @@ export async function runCliCommand<T>(
 	const stderr = options.stderr ?? process.stderr;
 	const stdin = options.stdin ?? process.stdin;
 	const args = [...argv];
-	const tree = cliCommands(options.tools);
+	const commands = [...options.tools, ...(options.cliOnly ?? [])];
+	const tree = cliCommands(commands);
 	let json = false,
 		quiet = process.env.GHOSTPAW_QUIET === '1',
 		compact = false,
@@ -131,7 +132,7 @@ export async function runCliCommand<T>(
 			} else if (flag !== '--no-color') {
 				const valueFlag =
 					isUpdateFlag(flag) ||
-					options.tools.some((tool) =>
+					commands.some((tool) =>
 						Object.entries(tool.inputSchema.properties ?? {}).some(
 							([name, schema]) => schema.type !== 'boolean' && flag === `--${cliFlagName(name)}`,
 						),

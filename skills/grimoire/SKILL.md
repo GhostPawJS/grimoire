@@ -27,6 +27,8 @@ State: DB = --db / GHOSTPAW_GRIMOIRE_DB / ~/.ghostpaw/grimoire.db; root = --root
 Git history lives at <ROOT>/.grimoire-git; precedence: --git-dir / GHOSTPAW_GRIMOIRE_GIT_DIR / <ROOT>/.grimoire-git. Empty env values are unset; :memory: does not select a filesystem root. --db overrides the DB file only, not the environment-derived root.
 A spell is <chapter>/<name>/SKILL.md with optional scripts/, references/, and assets/. Copy the folder to export it.
 Rank counts distinct commits per spell: Uncheckpointed 0, Apprentice 1–2, Journeyman 3–5, Expert 6–9, Master 10+.
+At Master rank (10+), any heading (# through ######) containing compiled or summary in any case clears missing-compiled-summary. For renderContent, use exactly ## Summary or ## Compiled with a concise, non-empty body ending at the next level-two heading or end of file.
+Use note route <id> --domain <chapter>/<spell> to assign a pending note. Close it with note distill <id> --reason <text> (or --spell <chapter>/<spell>, or both) or note expire <id> --reason <text>.
 Search uses multiple terms across names, descriptions, and bodies with stemming and fuzzy metadata matching.
 Inscribe conflicts when the destination exists; --force replaces it. Identical content and no-change hone return no_op.
 Hone accepts positional paths and --paths. Both --note-ids and --note_ids work for hone and draft submit.
@@ -51,6 +53,7 @@ ghostpaw-grimoire spell hone ops/verify-release --message 'Add recovery' --note-
 ghostpaw-grimoire spell hone --paths ops/verify-release --note_ids 3
 ghostpaw-grimoire note drop 'Checksum mismatch' --source failure --domain ops
 ghostpaw-grimoire review notes
+ghostpaw-grimoire review notes --limit 4 --offset 4
 ghostpaw-grimoire catalogue run --now 2026-10-28
 ghostpaw-grimoire draft submit 'Release checks' --rationale 'Capture evidence' --note-ids 3 --chapter ops
 ghostpaw-grimoire draft approve 1
@@ -135,6 +138,7 @@ Read-only.
 | strict | boolean | no | Reject invalid YAML and unknown frontmatter. |
 | view | string | yes | check, chapters, health, resonance, notes, drafts, validation, provenance, index.  |
 | limit | integer | no | Maximum results to return |
+| offset | integer | no | Notes offset |
 | now | integer | no | Timestamp override |
 | format | string | no | prompt.  |
 

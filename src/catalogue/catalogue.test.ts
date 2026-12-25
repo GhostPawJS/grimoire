@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { logEvent } from '../events/log_event.ts';
 import { createTestDb } from '../lib/test-db.ts';
 import { createTestRoot } from '../lib/test-root.ts';
+import { dropNote, pendingNotes } from '../notes/index.ts';
 import { catalogue } from './catalogue.ts';
 
 describe('catalogue', () => {
@@ -164,4 +165,32 @@ it('reports note cap expiry and keeps future projections out of stored health an
 		db.close();
 		cleanup();
 	}
+});
+
+it('routes within the specified chapter and identifies remaining unrouted notes', (t) => {
+	const db = createTestDb();
+	const { root, cleanup } = createTestRoot({
+		chapters: [
+			{ name: 'ops', spells: [{ name: 'unrelated' }, { name: 'release-check' }] },
+			{ name: 'ops2', spells: [{ name: 'release-checks' }] },
+		],
+	});
+	t.after(cleanup);
+	t.after(() => db.close());
+	const content = 'A test spell named release-checks';
+	dropNote(db, { source: 'test', domain: 'ops', content });
+	dropNote(db, { source: 'test', domain: 'ops', content: 'xyz' });
+	dropNote(db, { source: 'test', domain: 'missing', content });
+	dropNote(db, { source: 'test', content: 'xyz' });
+	const result = catalogue(root, db, { routingThreshold: 0.8 });
+	assert.equal(result.notesRouted, 1);
+	assert.deepEqual(
+		pendingNotes(db).map((note) => note.domain),
+		[null, 'missing', 'ops', 'ops/release-check'],
+	);
+	const warning = result.warnings?.find((w) => w.code === 'notes_unrouted');
+	assert.ok(warning);
+	assert.match(warning.message, /3 pending notes remain unrouted/);
+	assert.match(warning.message, /ops #2/);
+	assert.match(warning.message, /missing #3/);
 });

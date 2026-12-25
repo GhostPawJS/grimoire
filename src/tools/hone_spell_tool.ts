@@ -93,10 +93,15 @@ export const honeSpellTool = defineGrimoireTool<HoneInput, ToolResult<HoneData>>
 						),
 					);
 				} else {
-					const primaryPath = result.sealedPaths[0] ?? input.paths?.[0] ?? '';
+					const primaryPath = result.sealedPaths[0] ?? input.paths?.[0];
 					for (const noteId of noteIds) {
 						try {
-							distill(ctx.db, noteId, primaryPath);
+							distill(
+								ctx.db,
+								noteId,
+								primaryPath,
+								primaryPath ? undefined : 'Honed without changes',
+							);
 							distilledNoteIds.push(noteId);
 						} catch {
 							warnings.push(

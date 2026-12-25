@@ -16,19 +16,19 @@
 	"size": {
 		"full": {
 			"minBytes": 156288,
-			"gzipBytes": 50112
+			"gzipBytes": 50543
 		},
 		"tools": {
 			"minBytes": 155264,
-			"gzipBytes": 49728
+			"gzipBytes": 50148
 		},
 		"read-write": {
 			"minBytes": 155200,
-			"gzipBytes": 49728
+			"gzipBytes": 50128
 		},
 		"mcp": {
 			"minBytes": 95872,
-			"gzipBytes": 32448
+			"gzipBytes": 33018
 		},
 		"cli": {
 			"minBytes": 179904,
@@ -36,7 +36,7 @@
 		},
 		"mcp-server": {
 			"minBytes": 104832,
-			"gzipBytes": 35584
+			"gzipBytes": 36239
 		}
 	}
 }

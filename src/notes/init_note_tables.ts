@@ -10,10 +10,18 @@ export function initNoteTables(db: GrimoireDb): void {
 			domain        TEXT,
 			status        TEXT    NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','distilled','expired')),
 			distilled_by  TEXT,
-			created_at    INTEGER NOT NULL
+			created_at    INTEGER NOT NULL,
+			reason        TEXT
 		)
 	`);
 	db.exec(`
 		CREATE INDEX IF NOT EXISTS idx_notes_status ON spell_notes(status, domain)
 	`);
+	if (
+		!db
+			.prepare('PRAGMA table_info(spell_notes)')
+			.all<{ name: string }>()
+			.some((column) => column.name === 'reason')
+	)
+		db.exec('ALTER TABLE spell_notes ADD COLUMN reason TEXT');
 }

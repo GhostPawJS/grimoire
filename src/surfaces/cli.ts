@@ -23,6 +23,7 @@ export interface ToolCliOptions<TCtx> {
 		compact?: boolean,
 	) => string;
 	tools: readonly SurfaceTool<TCtx>[];
+	cliOnly?: readonly SurfaceTool<TCtx>[];
 	openContext(opts: {
 		db?: string;
 		root?: string;

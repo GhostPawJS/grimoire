@@ -38,7 +38,7 @@ export function checkTierRequirements(body: string, t: Tier): ValidationIssue[] 
 			issues.push({
 				severity: 'warning',
 				code: 'missing-compiled-summary',
-				message: 'Master spells should include a compiled summary',
+				message: 'Master spells should include a compiled summary (## Summary or ## Compiled)',
 			});
 		}
 	}

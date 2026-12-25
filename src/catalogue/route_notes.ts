@@ -2,6 +2,9 @@ import type { GrimoireDb } from '../database.ts';
 import { DEFAULTS } from '../defaults.ts';
 import { trigramJaccard } from '../lib/trigram_jaccard.ts';
 
+export const unroutedNotes =
+	"FROM spell_notes WHERE status = 'pending' AND (domain IS NULL OR instr(domain, '/') = 0)";
+
 export function routeNotes(
 	db: GrimoireDb,
 	spellDescriptions: Map<string, string>,
@@ -10,8 +13,8 @@ export function routeNotes(
 	const t = threshold ?? DEFAULTS.routingThreshold;
 
 	const rows = db
-		.prepare("SELECT id, content FROM spell_notes WHERE domain IS NULL AND status = 'pending'")
-		.all<{ id: number; content: string }>();
+		.prepare(`SELECT id, content, domain ${unroutedNotes}`)
+		.all<{ id: number; content: string; domain: string | null }>();
 
 	let routed = 0;
 
@@ -20,6 +23,7 @@ export function routeNotes(
 		let bestScore = 0;
 
 		for (const [path, description] of spellDescriptions) {
+			if (row.domain !== null && !path.startsWith(`${row.domain}/`)) continue;
 			const score = trigramJaccard(row.content, description);
 			if (score > bestScore) {
 				bestScore = score;

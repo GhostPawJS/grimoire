@@ -263,6 +263,11 @@ ghostpaw-grimoire spell move <path> <target>
 ghostpaw-grimoire spell rollback <path> <ref>
 ghostpaw-grimoire spell repair-all
 ghostpaw-grimoire note drop <content> --source <source>
+ghostpaw-grimoire review notes [--limit <count>] [--offset <count>]
+ghostpaw-grimoire note route <id> --domain <chapter>/<spell>
+ghostpaw-grimoire note distill <id> --reason <text> [--spell <chapter>/<spell>]
+ghostpaw-grimoire note distill <id> --spell <chapter>/<spell>
+ghostpaw-grimoire note expire <id> --reason <text>
 ghostpaw-grimoire draft submit <title> --rationale TEXT --note-ids ID --chapter NAME
 ghostpaw-grimoire draft approve|dismiss <draftId>
 ghostpaw-grimoire catalogue run
@@ -465,6 +470,12 @@ sealed improvements:
 Rank is the only experience counter. Each tier raises the validation bar:
 from Journeyman on, a spell is expected to include failure and recovery paths;
 from Expert on, edge cases; at Master, a compiled summary.
+
+At Master rank (10+), validation reports `missing-compiled-summary` unless a heading
+(`#` through `######`) contains `compiled` or `summary` in any letter case.
+Use exactly `## Summary` or `## Compiled` with a concise, non-empty body.
+`renderContent` only extracts `compiledSummary` from these case-sensitive headings,
+up to the next level-two heading or the end of the spell.
 
 ## Two Audiences
 

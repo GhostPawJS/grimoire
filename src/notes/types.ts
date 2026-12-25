@@ -8,6 +8,7 @@ export type SpellNoteRow = {
 	domain: string | null;
 	status: string;
 	distilled_by: string | null;
+	reason?: string | null;
 	created_at: number;
 };
 
@@ -19,6 +20,7 @@ export interface SpellNote {
 	domain: string | null;
 	status: NoteStatus;
 	distilledBy: string | null;
+	reason?: string;
 	createdAt: number;
 }
 

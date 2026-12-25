@@ -37,3 +37,17 @@ describe('initNoteTables', () => {
 		db.close();
 	});
 });
+
+it('upgrades an existing note table once and retains pending notes', (t) => {
+	const db = openTestDatabase();
+	t.after(() => db.close());
+	db.exec(`CREATE TABLE spell_notes (id INTEGER PRIMARY KEY, source TEXT, source_id TEXT, content TEXT, domain TEXT, status TEXT, distilled_by TEXT, created_at INTEGER);
+	INSERT INTO spell_notes VALUES(1,'test',NULL,'old',NULL,'pending',NULL,0)`);
+	initNoteTables(db);
+	db.exec("UPDATE spell_notes SET reason = 'retained' WHERE id = 1 AND reason IS NULL");
+	initNoteTables(db);
+	assert.deepEqual(db.prepare('SELECT content, reason FROM spell_notes').get(), {
+		content: 'old',
+		reason: 'retained',
+	});
+});

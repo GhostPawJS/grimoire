@@ -20,9 +20,7 @@ export function listNotes(db: GrimoireDb, options: NoteListOptions = {}): SpellN
 	const offset = options.offset ?? 0;
 
 	const rows = db
-		.prepare(
-			`SELECT id, source, source_id, content, domain, status, distilled_by, created_at FROM spell_notes ${where} ORDER BY id DESC LIMIT ? OFFSET ?`,
-		)
+		.prepare(`SELECT * FROM spell_notes ${where} ORDER BY id DESC LIMIT ? OFFSET ?`)
 		.all<SpellNoteRow>(...params, limit, offset);
 	return rows.map(mapNoteRow);
 }

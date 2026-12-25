@@ -5,7 +5,6 @@ import { readCatalogue } from '../health/read_catalogue.ts';
 import { buildIndex } from '../indexing/build_index.ts';
 import { formatIndex } from '../indexing/format_index.ts';
 import { noteCounts } from '../notes/note_counts.ts';
-import { pendingNoteCount } from '../notes/pending_note_count.ts';
 import { pendingNotes } from '../notes/pending_notes.ts';
 import { allProvenance } from '../provenance/all_provenance.ts';
 import { listChapters } from '../spells/list_chapters.ts';
@@ -48,6 +47,7 @@ type ReviewInput = {
 	strict?: boolean;
 	view: ReviewView;
 	limit?: number;
+	offset?: number;
 	now?: number;
 	format?: 'prompt';
 };
@@ -99,6 +99,7 @@ export const reviewGrimoireTool = defineGrimoireTool<
 				'index',
 			]),
 			limit: integerSchema('Maximum results to return'),
+			offset: integerSchema('Notes offset'),
 			now: integerSchema('Timestamp override'),
 			format: enumSchema('Index output format', ['prompt']),
 		},
@@ -183,14 +184,37 @@ export const reviewGrimoireTool = defineGrimoireTool<
 
 				case 'notes': {
 					if (!ctx.db) return dbRequiredFailure('notes');
+					const { offset = 0, limit } = input;
+					for (const value of [offset, limit]) {
+						if (value !== undefined && (!Number.isInteger(value) || value < 0))
+							throw new GrimoireValidationError('Expected non-negative integer offset and limit');
+					}
 					const notes = pendingNotes(ctx.db);
-					const count = pendingNoteCount(ctx.db);
+					const total = notes.length;
 					const counts = noteCounts(ctx.db);
-					const limited = limitedTo(notes);
+					const limited = notes.slice(offset, limit === undefined ? undefined : offset + limit);
+					const returned = limited.length;
+					const truncated = offset + returned < total;
+					const nextCursor = truncated ? offset + returned : null;
 					const entities = limited.slice(0, 10).map(toNoteRef);
+					const pending = `${total} pending note${total === 1 ? '' : 's'}`;
+					const next = truncated ? `; next --offset ${nextCursor}` : '';
+					const summary =
+						truncated || offset > 0
+							? `Showing ${returned} of ${pending} (offset ${offset}${next})`
+							: pending;
 					return success(
-						`${count} pending note${count === 1 ? '' : 's'} across ${counts.length} source${counts.length === 1 ? '' : 's'}.`,
-						{ notes: limited, pendingCount: count, countsBySource: counts },
+						`${summary} across ${counts.length} source${counts.length === 1 ? '' : 's'}.`,
+						{
+							notes: limited,
+							pendingCount: total,
+							total,
+							returned,
+							offset,
+							nextCursor,
+							truncated,
+							countsBySource: counts,
+						},
 						{ entities, next: [reviewViewNext('drafts')] },
 					);
 				}
