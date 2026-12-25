@@ -603,44 +603,44 @@ import type {
 
 ## Performance
 
-Time per call (median of 15, warmed up) with 200 spells that were sealed about three times each and
-10,000 notes and events in a file, on Node 24.14.0 and an Apple M5 that was very busy with other work.
+Time per call (median of 11, warmed up) with 200 spells that were sealed about three times each and
+10,000 notes and events in a file, on Node 24.14.0 and an Apple M5 with some other work going on.
 All three ran in turns, each on its own copy of the data; in brackets is the time saved against
 release 0.7.4. Reads are CPU time without that of Git, which 0.7.4 started for most of them; writes
 are time on the clock with Git included:
 
 | Operation | 0.7.4 | npm package | Native library |
 |---|---:|---:|---:|
-| `read.getSpell` | 4.3 ms | 0.73 ms (83%) | 0.42 ms (90%) |
-| `read.listSpells` | 66 ms | 15 ms (78%) | 12 ms (83%) |
-| `read.allRanks` | 3.4 ms | 0.33 ms (90%) | 0.12 ms (96%) |
-| `search_grimoire` | 59 ms | 16 ms (73%) | 15 ms (75%) |
-| MCP `tools/call` search | 76 ms | 26 ms (66%) | 18 ms (76%) |
-| `inspect_grimoire_item` | 15 ms | 1.4 ms (90%) | 0.76 ms (95%) |
-| `read.validateAll` | 892 ms | 28 ms (97%) | 18 ms (98%) |
-| `write.catalogue` | 48 ms | 12 ms (75%) | 9 ms (81%) |
-| `write.dropNote` | 0.022 ms | 0.016 ms (24%) | 0.014 ms (35%) |
-| `write.inscribe` | 165 ms | 66 ms (60%) | 63 ms (62%) |
-| `write.seal` | 118 ms | 47 ms (60%) | 46 ms (61%) |
-| `write.moveSpell` | 69 ms | 58 ms (15%) | 56 ms (19%) |
-| `write.rollback` | 209 ms | 55 ms (74%) | 52 ms (75%) |
+| `read.getSpell` | 3.2 ms | 0.45 ms (86%) | 0.22 ms (93%) |
+| `read.listSpells` | 37 ms | 6.4 ms (83%) | 5.5 ms (85%) |
+| `read.allRanks` | 3.6 ms | 0.21 ms (94%) | 0.072 ms (98%) |
+| `search_grimoire` | 39 ms | 11 ms (71%) | 9.7 ms (75%) |
+| MCP `tools/call` search | 66 ms | 23 ms (65%) | 16 ms (75%) |
+| `inspect_grimoire_item` | 9.4 ms | 0.86 ms (91%) | 0.49 ms (95%) |
+| `read.validateAll` | 712 ms | 22 ms (97%) | 15 ms (98%) |
+| `write.catalogue` | 60 ms | 15 ms (76%) | 12 ms (80%) |
+| `write.dropNote` | 0.018 ms | 0.013 ms (26%) | 0.012 ms (32%) |
+| `write.inscribe` | 201 ms | 81 ms (60%) | 81 ms (60%) |
+| `write.seal` | 91 ms | 39 ms (57%) | 36 ms (60%) |
+| `write.moveSpell` | 102 ms | 87 ms (14%) | 83 ms (18%) |
+| `write.rollback` | 309 ms | 105 ms (66%) | 76 ms (75%) |
 
 `read.pendingChanges` is one `git status` in all three. In npm, listing or counting notes and
 `write.updateSpell`, where one Git process takes most of the time, take as long as before.
 `read.parseSkillMd` alone takes 0.5 µs longer in npm and 1 to 2 µs natively, where the body is copied.
 
 A whole command, from process start to exit, in CPU time with that of Git; an empty `node` alone took
-about 75 ms on this busy machine:
+30 to 60 ms:
 
 | Command | 0.7.4 | npm package | Native binary |
 |---|---:|---:|---:|
-| `--version` | 79 ms | 74 ms (6%) | 5 ms (93%) |
-| `note drop` | 84 ms | 67 ms (20%) | 6 ms (93%) |
-| `search` | 370 ms | 162 ms (56%) | 27 ms (93%) |
-| `inspect` | 288 ms | 62 ms (79%) | 5 ms (98%) |
-| `spell inscribe` | 846 ms | 174 ms (79%) | 79 ms (91%) |
-| `spell hone` | 690 ms | 141 ms (80%) | 50 ms (93%) |
-| `catalogue run` | 268 ms | 106 ms (60%) | 14 ms (95%) |
+| `--version` | 46 ms | 46 ms (2%) | 3.2 ms (93%) |
+| `note drop` | 60 ms | 50 ms (16%) | 4.5 ms (93%) |
+| `search` | 182 ms | 116 ms (37%) | 21 ms (88%) |
+| `inspect` | 130 ms | 61 ms (53%) | 5.8 ms (96%) |
+| `spell inscribe` | 297 ms | 134 ms (55%) | 60 ms (80%) |
+| `spell hone` | 254 ms | 116 ms (54%) | 47 ms (82%) |
+| `catalogue run` | 190 ms | 98 ms (48%) | 19 ms (90%) |
 
 `node test/parity/speed.mjs <dist> <other dist>` compares two builds this way; `npm run bench` times
 one. Gzip sizes and cold-start medians are budgeted in `budgets.json` and enforced by `npm run check`.
