@@ -4,6 +4,10 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 ## [Unreleased]
 
+### Fixed
+
+- Allow read-only access to notes in databases that predate the `spell_notes.reason` column (#135).
+
 ## [0.7.5] - 2026-12-25
 
 ### Added
