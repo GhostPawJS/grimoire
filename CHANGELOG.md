@@ -4,6 +4,8 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 ## [Unreleased]
 
+## [0.7.6] - 2026-12-26
+
 ### Fixed
 
 - Allow read-only access to notes in databases that predate the `spell_notes.reason` column (#135).
@@ -309,7 +311,8 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 - Initial procedural knowledge library, tool facade, documentation, and browser demo. Early setup and demo improvements are grouped here.
 
-[Unreleased]: https://github.com/GhostPawJS/grimoire/compare/v0.7.5...HEAD
+[Unreleased]: https://github.com/GhostPawJS/grimoire/compare/v0.7.6...HEAD
+[0.7.6]: https://github.com/GhostPawJS/grimoire/compare/v0.7.5...v0.7.6
 [0.7.5]: https://github.com/GhostPawJS/grimoire/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/GhostPawJS/grimoire/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/GhostPawJS/grimoire/compare/v0.7.2...v0.7.3
