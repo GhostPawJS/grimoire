@@ -6,7 +6,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@ghostpaw/grimoire@0.7.6",
+        "@ghostpaw/grimoire@0.8.0",
         "mcp"
       ]
     }
