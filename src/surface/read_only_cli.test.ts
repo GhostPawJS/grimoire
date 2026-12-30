@@ -75,6 +75,86 @@ async function client(server: ReturnType<typeof createGrimoireMcpServer>) {
 			)) as string,
 		).result;
 }
+function writeDemo(root: string) {
+	const spell = join(root, 'general', 'demo');
+	mkdirSync(spell, { recursive: true });
+	writeFileSync(
+		join(spell, 'SKILL.md'),
+		'---\nname: demo\ndescription: Check releases\n---\nCheck releases.',
+	);
+}
+
+function reads(path: string) {
+	const db = new DatabaseSync(path, { readOnly: true });
+	try {
+		return db.prepare("SELECT count(*) AS n FROM spell_events WHERE event='read'").get()?.n;
+	} finally {
+		db.close();
+	}
+}
+
+test('direct CLI and owned MCP inspect each log one read on a writable database', async (t) => {
+	const f = fixture(t);
+	writeDemo(f.root);
+	assert.equal((await invoke(f, 'migrate')).code, 0);
+	assert.equal(reads(f.dbPath), 0);
+	const result = await invoke(f, 'inspect', 'general/demo');
+	assert.equal(result.code, 0, result.err);
+	assert.equal(reads(f.dbPath), 1);
+	const call = await client(createGrimoireMcpServer(f));
+	assert.equal((await call('inspect_grimoire_item', { path: 'general/demo' })).isError, false);
+	assert.equal(reads(f.dbPath), 2);
+});
+
+test('explicit read-only inspect, generic calls and other reads leave writable state unchanged', async (t) => {
+	const f = fixture(t);
+	writeDemo(f.root);
+	assert.equal((await invoke(f, 'migrate')).code, 0);
+	const before = state(f);
+	for (const args of [
+		['inspect', 'general/demo', '--read-only'],
+		['search', 'demo'],
+		['review', 'notes'],
+		['check'],
+		['call', 'inspect_grimoire_item', '{"path":"general/demo"}'],
+		['call', 'search_grimoire', '{"query":"demo"}'],
+		['call', 'review_grimoire', '{"view":"notes"}'],
+	]) {
+		const result = await invoke(f, ...args);
+		assert.equal(result.code, 0, result.err);
+		assert.deepEqual(state(f), before);
+	}
+	const call = await client(createGrimoireMcpServer({ ...f, readOnly: true }));
+	assert.equal((await call('inspect_grimoire_item', { path: 'general/demo' })).isError, false);
+	assert.deepEqual(state(f), before);
+	assert.equal(reads(f.dbPath), 0);
+});
+
+test('default inspect takes a snapshot if either the file or directory is read-only', async (t) => {
+	const f = fixture(t);
+	writeDemo(f.root);
+	assert.equal((await invoke(f, 'migrate')).code, 0);
+	const before = state(f);
+	for (const [file, dir] of [
+		[0o400, 0o700],
+		[0o600, 0o500],
+	] as const) {
+		chmodSync(f.dbPath, file);
+		chmodSync(f.dir, dir);
+		const result = await invoke(f, 'inspect', 'general/demo');
+		assert.equal(result.code, 0, result.err);
+		assert.deepEqual(state(f), before);
+	}
+});
+
+test('default inspect creates a missing database and logs the read', async (t) => {
+	const f = fixture(t);
+	writeDemo(f.root);
+	const result = await invoke(f, 'inspect', 'general/demo');
+	assert.equal(result.code, 0, result.err);
+	assert.equal(reads(f.dbPath), 1);
+});
+
 const add = ['note', 'drop', 'evidence', '--source', 'practice', '--json'];
 test('all views, search, inspect, call and MCP leave a checkpointed database and Git alone', async (t) => {
 	const f = fixture(t);
@@ -82,12 +162,7 @@ test('all views, search, inspect, call and MCP leave a checkpointed database and
 	assert.equal(fresh.code, 0, fresh.err);
 	assert.equal(JSON.parse(fresh.out).before, 0);
 	assert.equal(existsSync(f.root), false);
-	const spell = join(f.root, 'general', 'demo');
-	mkdirSync(spell, { recursive: true });
-	writeFileSync(
-		join(spell, 'SKILL.md'),
-		'---\nname: demo\ndescription: Check releases\n---\nCheck releases.',
-	);
+	writeDemo(f.root);
 	mkdirSync(join(f.dir, '.grimoire-git'));
 	const before = state(f);
 	assert.ok(!before.files.some((file) => /-wal$|-shm$/.test(String(file))));
@@ -124,6 +199,10 @@ test('missing reads and refused writes never create directories', async (t) => {
 	const f = fixture(t);
 	f.dbPath = join(f.dir, 'nested', 'state.db');
 	for (const args of [
+		['inspect', 'general/demo', '--read-only'],
+		['call', 'inspect_grimoire_item', '{"path":"general/demo"}'],
+		['call', 'search_grimoire', '{"query":"demo"}'],
+		['check'],
 		['search', 'demo'],
 		['review', 'notes'],
 		['call', 'review_grimoire', '{"view":"notes"}'],

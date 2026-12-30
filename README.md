@@ -252,13 +252,20 @@ Configure those pragmas when supplying your own writable connection.
 
 ### Read-only access and migrations
 
-`search`, `review` (all views), `check`, `inspect` and their tool calls read a
-query-only snapshot in memory. Reads leave the database, spell root and Git
-history unchanged. Inspect does not log a read event. Snapshots include
-committed changes from an active WAL. A detached WAL without its shared-memory
-index requires recovery by a writer. Allow memory for a copy of the database.
+`inspect` and the built-in MCP server’s `inspect_grimoire_item` record a read
+event by default and create the database if it is missing. Use `inspect --read-only`
+or start the server with `mcp --read-only` to skip logging. Both also fall back
+to a query-only snapshot if the existing database or its directory is read-only.
 
-The first write creates the database. A missing database on a read exits 3.
+`search`, `review` (all views), `check`, and generic CLI calls to read tools
+(including `call inspect_grimoire_item`) always use a query-only snapshot.
+These reads leave the database, spell root and Git history unchanged.
+Snapshot reads exit 3 if the database is missing and create nothing.
+
+Snapshots include committed changes from an active WAL. A detached WAL without
+its shared-memory index requires recovery by a writer. Allow memory for a copy
+of the database.
+
 Compatible older databases, including notes without a reason column, remain
 readable. If a query requires a missing table, the CLI exits 1 and suggests
 `ghostpaw-grimoire migrate`. This command creates or upgrades the database

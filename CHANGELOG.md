@@ -11,7 +11,8 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 ### Fixed
 
-- Read commands and file-backed MCP reads now use query-only snapshots without creating state or migrating older databases. Reads through read-only opens record nothing; writable opens still record read events.
+- CLI `inspect` and owned MCP `inspect_grimoire_item` record a read event by default and create a missing database. Explicit read-only mode and non-writable databases or directories use a snapshot and record nothing.
+- Search, review, check, and generic CLI calls to read tools use query-only snapshots without creating state or migrating older databases.
 
 ## [0.7.6] - 2026-12-26
 

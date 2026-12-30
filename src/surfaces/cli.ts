@@ -31,6 +31,7 @@ export interface ToolCliOptions<TCtx> {
 			gitDir?: string;
 			readOnly?: boolean;
 			migrate?: boolean;
+			recordRead?: boolean;
 		},
 		report?: (before: number, after: number) => void,
 	): TCtx | Promise<TCtx>;

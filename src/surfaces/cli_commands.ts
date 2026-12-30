@@ -376,7 +376,11 @@ export async function runCliCommand<T>(
 		}
 		const context = await options.openContext({
 			...contextOptions(),
-			...(entry.tool.readOnly ? { readOnly: true } : {}),
+			...(entry.path === 'inspect' && !readOnly
+				? { recordRead: true }
+				: entry.tool.readOnly
+					? { readOnly: true }
+					: {}),
 		});
 		try {
 			if (hone && !all && !(input as { paths?: string[] }).paths?.length) {

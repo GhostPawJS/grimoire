@@ -6,7 +6,7 @@ import { grimoireVersion } from '../version.ts';
 import { defaultGrimoireDb } from './default_grimoire_db.ts';
 import { grimoireSurfaceTools } from './grimoire_surface_tools.ts';
 import { noteCliCommands } from './note_cli_commands.ts';
-import { openGrimoireContext } from './open_grimoire_context.ts';
+import { openGrimoireContext, openInspectContext } from './open_grimoire_context.ts';
 import { grimoireSchemaChange, openGrimoireDb } from './open_grimoire_db.ts';
 import { renderGrimoireSkillCommand } from './render_grimoire_skill_command.ts';
 import { resolveGrimoireDbPath } from './resolve_grimoire_db_path.ts';
@@ -66,9 +66,10 @@ export const grimoireCliOptions: ToolCliOptions<GrimoireToolContext> = {
 			db.exec('PRAGMA query_only=ON');
 			return openGrimoireContext({ ...contextOptions(options), db });
 		}
+		const open = options.recordRead ? openInspectContext : openGrimoireContext;
 		const ctx = options.migrate
 			? { root: '', db: await openGrimoireDb(path) }
-			: await openGrimoireContext(contextOptions(options));
+			: await open(contextOptions(options));
 		const change = ctx.db && grimoireSchemaChange.get(ctx.db);
 		if (change) report?.(...change);
 		return ctx;

@@ -2,7 +2,7 @@ import type { GrimoireDb } from '../database.ts';
 import { createMcpServer } from '../surfaces/mcp_server.ts';
 import { defaultGrimoireDb } from './default_grimoire_db.ts';
 import { grimoireMcpOptions } from './grimoire_mcp_options.ts';
-import { openGrimoireContext } from './open_grimoire_context.ts';
+import { openGrimoireContext, openInspectContext } from './open_grimoire_context.ts';
 import { openGrimoireDb } from './open_grimoire_db.ts';
 import { resolveGrimoireDbPath } from './resolve_grimoire_db_path.ts';
 
@@ -32,11 +32,11 @@ export function grimoireOwnedMcpServer(options: ServerOptions = {}) {
 				db = await memory;
 				if (options.readOnly) db.exec('PRAGMA query_only=ON');
 			}
-			const ctx = await openGrimoireContext({
-				...options,
-				...(db ? { db } : {}),
-				readOnly: !!tool.readOnly,
-			});
+			const opts = db ? { ...options, db } : options;
+			const ctx =
+				tool.name === 'inspect_grimoire_item' && !options.readOnly
+					? await openInspectContext(opts)
+					: await openGrimoireContext({ ...opts, readOnly: !!tool.readOnly });
 			try {
 				return await tool.handler(ctx, input);
 			} finally {

@@ -1,4 +1,5 @@
-import { resolve } from 'node:path';
+import { accessSync, constants, existsSync, realpathSync, statSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import type { GrimoireDb } from '../database.ts';
 import { init } from '../init.ts';
 import { resolveGitDir } from '../lib/exec_git.ts';
@@ -32,4 +33,35 @@ export async function openGrimoireContext(
 		if (!options.db) db.close();
 		throw error;
 	}
+}
+
+// Check before opening SQLite, which can create WAL sidecars even on a failed write.
+function writable(path: string) {
+	try {
+		accessSync(path, constants.W_OK);
+		// Respect chmod even when running with elevated privileges.
+		return (statSync(path).mode & 0o222) !== 0;
+	} catch (error) {
+		if (['EACCES', 'EPERM', 'EROFS'].includes((error as NodeJS.ErrnoException).code ?? ''))
+			return false;
+		throw error;
+	}
+}
+
+export async function openInspectContext(
+	options: NonNullable<Parameters<typeof openGrimoireContext>[0]>,
+) {
+	const path = options.dbPath ?? resolveGrimoireDbPath();
+	if (options.db || path === ':memory:' || !existsSync(path)) return openGrimoireContext(options);
+	const file = realpathSync(path);
+	if (writable(file) && writable(dirname(file))) {
+		try {
+			return await openGrimoireContext(options);
+		} catch (error) {
+			// SQLite can report SQLITE_READONLY (including extended codes) after the access check.
+			const { errcode } = error as { errcode?: number };
+			if (errcode === undefined || (errcode & 255) !== 8) throw error;
+		}
+	}
+	return openGrimoireContext({ ...options, readOnly: true });
 }
