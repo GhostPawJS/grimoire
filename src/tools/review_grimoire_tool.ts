@@ -12,7 +12,7 @@ import { listSpells } from '../spells/list_spells.ts';
 import { validateAll } from '../validation/validate_all.ts';
 import { sharedGitWarning } from './shared_git_warning.ts';
 import { translateToolError } from './tool_errors.ts';
-import { defineGrimoireTool, enumSchema, integerSchema, objectSchema } from './tool_metadata.ts';
+import { defineOperation, enumSchema, integerSchema, objectSchema } from './tool_metadata.ts';
 import { reviewGrimoireToolName } from './tool_names.ts';
 import {
 	catalogueNext,
@@ -29,7 +29,7 @@ import {
 	toSpellPathRef,
 	toSpellRef,
 } from './tool_ref.ts';
-import { summarizeCount } from './tool_summary.ts';
+import { count, summarizeCount } from './tool_summary.ts';
 import type { ToolResult } from './tool_types.ts';
 import { toolFailure, toolSuccess, toolWarning } from './tool_types.ts';
 
@@ -62,25 +62,15 @@ function dbRequiredFailure(view: string) {
 	);
 }
 
-export const reviewGrimoireTool = defineGrimoireTool<
+export const reviewGrimoireOperation = defineOperation<
 	ReviewInput,
 	ToolResult<Record<string, unknown>>
 >({
 	name: reviewGrimoireToolName,
 	description:
 		'Review check (resonance and saved catalogue), chapters, health, resonance, notes, drafts, validation, provenance, or index.',
-	whenToUse: 'Review grimoire state by view.',
-	whenNotToUse: 'Inspect one spell with inspect_grimoire_item.',
 	sideEffects: 'none',
 	readOnly: true,
-	supportsClarification: false,
-	targetKinds: ['spell', 'note', 'draft', 'provenance'],
-	inputDescriptions: {
-		view: 'Which dashboard view to display.',
-		limit: 'Maximum number of items to return.',
-		now: 'Timestamp override for time-based calculations.',
-	},
-	outputDescription: 'View-specific data snapshot of the grimoire.',
 	inputSchema: objectSchema(
 		{
 			strict: {
@@ -123,14 +113,14 @@ export const reviewGrimoireTool = defineGrimoireTool<
 			switch (input.view) {
 				case 'chapters': {
 					const chapters = listChapters(ctx.root);
-					const spells = listSpells(ctx.root);
+					const spells = listSpells(ctx.root, { gitDir: ctx.gitDir });
 					const counts: Record<string, number> = {};
 					for (const ch of chapters) {
 						counts[ch] = spells.filter((s) => s.chapter === ch).length;
 					}
 					const entities = spells.slice(0, 10).map(toSpellRef);
 					return success(
-						`Found ${chapters.length} chapter${chapters.length === 1 ? '' : 's'} with ${spells.length} spell${spells.length === 1 ? '' : 's'}.`,
+						`Found ${count(chapters.length, 'chapter')} with ${count(spells.length, 'spell')}.`,
 						{ chapters: counts, totalSpells: spells.length },
 						{ entities, next: [reviewViewNext('index')] },
 					);
@@ -152,7 +142,7 @@ export const reviewGrimoireTool = defineGrimoireTool<
 						);
 					}
 					return success(
-						`Catalogue snapshot from ${snapshot.computedAt}: ${snapshot.totalSpells} spell${snapshot.totalSpells === 1 ? '' : 's'}.`,
+						`Catalogue snapshot from ${snapshot.computedAt}: ${count(snapshot.totalSpells, 'spell')}.`,
 						{ snapshot },
 						{ next: [catalogueNext()] },
 					);
@@ -172,7 +162,7 @@ export const reviewGrimoireTool = defineGrimoireTool<
 					const first = limited[0];
 					const next = first ? [inspectSpellNext(first[0])] : [];
 					return success(
-						`Resonance data for ${sorted.length} spell${sorted.length === 1 ? '' : 's'}.`,
+						`Resonance data for ${count(sorted.length, 'spell')}.`,
 						{
 							resonance: Object.fromEntries(limited),
 							totalSpells: sorted.length,
@@ -197,14 +187,14 @@ export const reviewGrimoireTool = defineGrimoireTool<
 					const truncated = offset + returned < total;
 					const nextCursor = truncated ? offset + returned : null;
 					const entities = limited.slice(0, 10).map(toNoteRef);
-					const pending = `${total} pending note${total === 1 ? '' : 's'}`;
+					const pending = count(total, 'pending note');
 					const next = truncated ? `; next --offset ${nextCursor}` : '';
 					const summary =
 						truncated || offset > 0
 							? `Showing ${returned} of ${pending} (offset ${offset}${next})`
 							: pending;
 					return success(
-						`${summary} across ${counts.length} source${counts.length === 1 ? '' : 's'}.`,
+						`${summary} across ${count(counts.length, 'source')}.`,
 						{
 							notes: limited,
 							pendingCount: total,
@@ -225,14 +215,14 @@ export const reviewGrimoireTool = defineGrimoireTool<
 					const limited = limitedTo(drafts);
 					const entities = limited.slice(0, 10).map(toDraftRef);
 					return success(
-						`${drafts.length} pending draft${drafts.length === 1 ? '' : 's'}.`,
+						`${count(drafts.length, 'pending draft')}.`,
 						{ drafts: limited, totalDrafts: drafts.length },
 						{ entities },
 					);
 				}
 
 				case 'validation': {
-					const results = validateAll(ctx.root, input);
+					const results = validateAll(ctx.root, { ...input, gitDir: ctx.gitDir });
 					const invalid = results.filter((r) => !r.valid);
 					if (input.strict && invalid.length)
 						throw new GrimoireValidationError(
@@ -251,7 +241,7 @@ export const reviewGrimoireTool = defineGrimoireTool<
 					const firstInvalid = invalid[0];
 					const next = firstInvalid ? [manageSpellNext('repair', firstInvalid.path)] : [];
 					return success(
-						`Validated ${results.length} spell${results.length === 1 ? '' : 's'}; ${invalid.length} with issues.`,
+						`Validated ${count(results.length, 'spell')}; ${invalid.length} with issues.`,
 						{ results: limited, invalidCount: invalid.length },
 						{ entities, next, warnings: [] },
 					);
@@ -281,7 +271,7 @@ export const reviewGrimoireTool = defineGrimoireTool<
 					const unsealed = entries.filter((entry) => entry.rank === 0).map((entry) => entry.path);
 					if (unsealed.length) next.unshift(honeNext(unsealed));
 					return success(
-						`Grimoire index with ${entries.length} spell${entries.length === 1 ? '' : 's'}.`,
+						`Grimoire index with ${count(entries.length, 'spell')}.`,
 						input.format === 'prompt'
 							? { formatted }
 							: { entries: limited, formatted, totalEntries: entries.length },
@@ -294,3 +284,20 @@ export const reviewGrimoireTool = defineGrimoireTool<
 		}
 	},
 });
+
+export const reviewGrimoireTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	ReviewInput,
+	ToolResult<Record<string, unknown>>
+> = {
+	...reviewGrimoireOperation,
+	whenToUse: 'Review grimoire state by view.',
+	whenNotToUse: 'Inspect one spell with inspect_grimoire_item.',
+	supportsClarification: false,
+	targetKinds: ['spell', 'note', 'draft', 'provenance'],
+	inputDescriptions: {
+		view: 'Which dashboard view to display.',
+		limit: 'Maximum number of items to return.',
+		now: 'Timestamp override for time-based calculations.',
+	},
+	outputDescription: 'View-specific data snapshot of the grimoire.',
+};

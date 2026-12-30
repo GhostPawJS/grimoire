@@ -42,6 +42,7 @@ export const grimoireCheatCommands = [
 
 export const grimoireCheatSheet = `## CLI cheat sheet
 
+Search, review, check and inspect use read-only snapshots. Missing DB exits 3. Use migrate --json to create or upgrade the DB. --read-only refuses writes, including migrate and all scout actions, also with mcp.
 Default DB opens print "using default db <absolute path>" on stderr; suppress with -q/--quiet or GHOSTPAW_QUIET=1.
 GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT=1 refuses default DB opens and bare spell hone (exit 2, no writes). Set --db or GHOSTPAW_GRIMOIRE_DB; --root/--git-dir and GHOSTPAW_GRIMOIRE_ROOT/GHOSTPAW_GRIMOIRE_GIT_DIR select spell storage separately.
 Hone paths or --all (every pending edit). Bare hone warns and lists paths; bare hone will require --all in a future minor. --all with paths exits 2. --paths and --note-ids/--note_ids are accepted.

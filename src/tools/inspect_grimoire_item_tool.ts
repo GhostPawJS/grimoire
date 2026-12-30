@@ -15,7 +15,7 @@ import type { SpellValidationResult } from '../validation/types.ts';
 import { validate } from '../validation/validate.ts';
 import { sharedGitWarning } from './shared_git_warning.ts';
 import { translateToolError } from './tool_errors.ts';
-import { defineGrimoireTool, objectSchema, stringSchema } from './tool_metadata.ts';
+import { defineOperation, objectSchema, stringSchema } from './tool_metadata.ts';
 import { inspectGrimoireItemToolName } from './tool_names.ts';
 import { honeNext, manageSpellNext, reviewViewNext } from './tool_next.ts';
 import { toProvenanceRef, toSpellRef } from './tool_ref.ts';
@@ -33,19 +33,11 @@ type InspectData = {
 	history?: HistoryEntry[];
 };
 
-export const inspectGrimoireItemTool = defineGrimoireTool<InspectInput, ToolResult<InspectData>>({
+export const inspectGrimoireItemOperation = defineOperation<InspectInput, ToolResult<InspectData>>({
 	name: inspectGrimoireItemToolName,
 	description: 'Inspect spell content, tier, resonance, validation, provenance, and history.',
-	whenToUse: 'Inspect one spell by path.',
-	whenNotToUse: 'Use review_grimoire for an overview.',
 	sideEffects: 'none',
 	readOnly: true,
-	supportsClarification: false,
-	targetKinds: ['spell'],
-	inputDescriptions: {
-		path: 'chapter/name',
-	},
-	outputDescription: 'Spell content, health, provenance, and history.',
 	inputSchema: objectSchema(
 		{
 			strict: {
@@ -60,7 +52,7 @@ export const inspectGrimoireItemTool = defineGrimoireTool<InspectInput, ToolResu
 		try {
 			const spell = getSpell(ctx.root, input.path, ctx.db, ctx.gitDir);
 			const ti = tierInfo(spell.rank);
-			const validationResult = validate(ctx.root, input.path, input);
+			const validationResult = validate(ctx.root, input.path, { ...input, gitDir: ctx.gitDir });
 
 			if (input.strict && !validationResult.valid)
 				throw new GrimoireValidationError(
@@ -133,3 +125,18 @@ export const inspectGrimoireItemTool = defineGrimoireTool<InspectInput, ToolResu
 		}
 	},
 });
+
+export const inspectGrimoireItemTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	InspectInput,
+	ToolResult<InspectData>
+> = {
+	...inspectGrimoireItemOperation,
+	whenToUse: 'Inspect one spell by path.',
+	whenNotToUse: 'Use review_grimoire for an overview.',
+	supportsClarification: false,
+	targetKinds: ['spell'],
+	inputDescriptions: {
+		path: 'chapter/name',
+	},
+	outputDescription: 'Spell content, health, provenance, and history.',
+};

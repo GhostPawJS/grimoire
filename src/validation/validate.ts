@@ -15,7 +15,7 @@ const NAME_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function validate(
 	root: string,
 	path: string,
-	options?: { strict?: boolean },
+	options?: { strict?: boolean; gitDir?: string | undefined },
 ): SpellValidationResult {
 	const issues: ValidationIssue[] = [];
 	resolveSpellPath(root, path);
@@ -32,20 +32,13 @@ export function validate(
 	const content = readFileSync(skillMdPath, 'utf-8');
 
 	const result = validateSkillMd(content, options);
-	for (const error of result.errors) {
-		issues.push({
-			severity: 'error',
-			code: error.includes('unknown frontmatter field')
+	for (const severity of ['error', 'warning'] as const) {
+		for (const message of result[`${severity}s`]) {
+			const code = message.includes('unknown frontmatter field')
 				? 'unknown-frontmatter-field'
-				: 'invalid-frontmatter',
-			message: error,
-		});
-	}
-	for (const warning of result.warnings) {
-		const code = warning.includes('unknown frontmatter field')
-			? 'unknown-frontmatter-field'
-			: 'invalid-frontmatter';
-		issues.push({ severity: 'warning', code, message: warning });
+				: 'invalid-frontmatter';
+			issues.push({ severity, code, message });
+		}
 	}
 
 	const segments = path.split('/');
@@ -85,7 +78,7 @@ export function validate(
 	}
 
 	if (isGitAvailable() && parsed.ok) {
-		const r = rank({ root }, path);
+		const r = rank({ root, ...(options?.gitDir ? { gitDir: options.gitDir } : {}) }, path);
 		const t = tier(r);
 		const tierIssues = checkTierRequirements(parsed.body, t);
 		issues.push(...tierIssues);

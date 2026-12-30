@@ -75,13 +75,13 @@ test('reads on a read-only unmigrated database succeed without adding spell_note
 	}
 
 	for (const suffix of ['-wal', '-shm']) chmodSync(dbPath + suffix, 0o400);
-	const blocked = await run(['review', 'notes']);
+	const blocked = await run(['migrate']);
 	assert.notEqual(blocked.code, 0, blocked.out);
 	assert.match(blocked.out + blocked.err, /readonly/i);
 	assert.equal(reasonColumn(dbPath), 0);
 
 	for (const suffix of ['-wal', '-shm']) rmSync(dbPath + suffix, { force: true });
-	const migrated = await run(['review', 'notes']);
+	const migrated = await run(['migrate']);
 	assert.equal(migrated.code, 0, migrated.err);
 	assert.equal(reasonColumn(dbPath), 1);
 });

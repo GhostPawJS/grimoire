@@ -5,7 +5,7 @@ import { assertSpellExists } from '../spells/assert_spell_exists.ts';
 import { updateSpell } from '../spells/update_spell.ts';
 import { spellWriteData } from './spell_write_data.ts';
 import { translateToolError } from './tool_errors.ts';
-import { defineGrimoireTool, objectSchema, stringSchema } from './tool_metadata.ts';
+import { defineOperation, objectSchema, stringSchema } from './tool_metadata.ts';
 import { honeSpellToolName, updateSpellToolName } from './tool_names.ts';
 import { inspectSpellNext, useToolNext } from './tool_next.ts';
 import type { ToolResult } from './tool_types.ts';
@@ -24,20 +24,11 @@ type UpdateSpellData = ReturnType<typeof spellWriteData> & {
 	rollbackHash?: string;
 };
 
-export const updateSpellTool = defineGrimoireTool<UpdateSpellInput, ToolResult<UpdateSpellData>>({
+export const updateSpellOperation = defineOperation<UpdateSpellInput, ToolResult<UpdateSpellData>>({
 	name: updateSpellToolName,
 	description: 'Write new content to an existing spell, leaving the change uncommitted.',
-	whenToUse: 'Edit existing content, then seal with hone_spell.',
-	whenNotToUse: 'Create with inscribe_spell; checkpoint with hone_spell.',
 	sideEffects: 'writes_state',
 	readOnly: false,
-	supportsClarification: false,
-	targetKinds: ['spell'],
-	inputDescriptions: {
-		path: 'chapter/name',
-		content: 'Full SKILL.md with YAML frontmatter and Markdown; inspect first.',
-	},
-	outputDescription: 'Uncommitted spell metadata; hone_spell seals edits.',
 	inputSchema: objectSchema(
 		{
 			strict: {
@@ -109,3 +100,19 @@ export const updateSpellTool = defineGrimoireTool<UpdateSpellInput, ToolResult<U
 		}
 	},
 });
+
+export const updateSpellTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	UpdateSpellInput,
+	ToolResult<UpdateSpellData>
+> = {
+	...updateSpellOperation,
+	whenToUse: 'Edit existing content, then seal with hone_spell.',
+	whenNotToUse: 'Create with inscribe_spell; checkpoint with hone_spell.',
+	supportsClarification: false,
+	targetKinds: ['spell'],
+	inputDescriptions: {
+		path: 'chapter/name',
+		content: 'Full SKILL.md with YAML frontmatter and Markdown; inspect first.',
+	},
+	outputDescription: 'Uncommitted spell metadata; hone_spell seals edits.',
+};

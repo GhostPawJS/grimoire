@@ -11,6 +11,12 @@ export interface GitContext {
 	gitDir?: string;
 }
 
+const gitOptions: import('node:child_process').ExecFileSyncOptionsWithStringEncoding = {
+	encoding: 'utf-8',
+	timeout: 10_000,
+	stdio: ['ignore', 'pipe', 'pipe'],
+};
+
 export function execGit(
 	ctx: GitContext,
 	args: readonly string[],
@@ -26,22 +32,16 @@ export function execGit(
 		);
 	}
 	const dir = resolveGitDir(ctx.root, ctx.gitDir);
-	const output = execFileSync('git', ['--work-tree', ctx.root, '--git-dir', dir, ...args], {
-		encoding: 'utf-8',
-		timeout: 10_000,
-		stdio: 'pipe',
-		shell: false,
-	});
+	const output = execFileSync(
+		'git',
+		['--work-tree', ctx.root, '--git-dir', dir, ...args],
+		gitOptions,
+	);
 	return options?.trim === false ? output.trimEnd() : output.trim();
 }
 
 export function initBareRepo(gitDir: string): void {
-	execFileSync('git', ['init', '--bare', '--quiet', '--', gitDir], {
-		encoding: 'utf-8',
-		timeout: 10_000,
-		stdio: 'pipe',
-		shell: false,
-	});
+	execFileSync('git', ['init', '--bare', '--quiet', '--', gitDir], gitOptions);
 	mkdirSync(join(gitDir, 'info'), { recursive: true });
 	writeFileSync(join(gitDir, 'info', 'exclude'), '/.grimoire-git/\n');
 }

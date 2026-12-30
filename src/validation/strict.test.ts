@@ -15,6 +15,7 @@ import { inscribe } from '../spells/inscribe.ts';
 import { updateSpell } from '../spells/update_spell.ts';
 import { grimoireCliOptions } from '../surface/grimoire_cli_options.ts';
 import { grimoireToolExamples } from '../surface/grimoire_tool_examples.ts';
+import { openGrimoireDb } from '../surface/open_grimoire_db.ts';
 import { runToolCli } from '../surfaces/cli.ts';
 import { grimoireTools } from '../tools/tool_registry.ts';
 import { validateToolInput } from '../tools/validate_tool_input.ts';
@@ -57,6 +58,7 @@ test('library and CLI validation preserve warnings by default and fail in strict
 				(i) => i.code === 'unknown-frontmatter-field' && i.severity === 'error',
 			),
 		);
+		(await openGrimoireDb(join(root, 'test.db'))).close();
 		for (const args of [
 			['review', 'validation'],
 			['inspect', 'general/example'],

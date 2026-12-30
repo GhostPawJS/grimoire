@@ -199,7 +199,7 @@ The install check runs on ubuntu-24.04, macos-15 and windows-2025.
 
 ## Running inside sandboxed agent harnesses
 
-Inside a Codex CLI `--sandbox workspace-write` session, the database and its
+For writes inside a Codex CLI `--sandbox workspace-write` session, the database and its
 parent directory must be inside a writable root, including SQLite's `-wal` and
 `-shm` side files. A default DB under `~/.ghostpaw` outside those roots can fail
 with `SQLITE_CANTOPEN` or `EPERM` (often exit 70; directory creation failures
@@ -221,7 +221,7 @@ Alternatively, set `sandbox_workspace_write.writable_roots` in
 writable_roots = ["/absolute/dir-with-db"]
 ```
 
-The spell root and Git directory must also be inside writable roots. Select
+For writes, the spell root and Git directory must also be inside writable roots. Select
 `--root ./state/spells` (or `GHOSTPAW_GRIMOIRE_ROOT`) as well as `--db`;
 `--db` alone does not relocate the spell root. Git defaults to
 `<root>/.grimoire-git`; keep it there or select a writable directory with
@@ -247,12 +247,35 @@ work tree or HEAD tree identifies this root. The original stays in place, with a
 `MIGRATED_TO` marker. Shared or uncertain legacy repositories stay at their old
 location and produce one `shared_git_dir` warning per result; new writes use
 the root-local repository. Git writes use a per-repository advisory
-lock and path-scoped commits. File databases use WAL and a five-second busy timeout.
-Library callers supply their database and should configure those pragmas before use.
+lock and path-scoped commits. Writable file connections use WAL and a five-second busy timeout.
+Configure those pragmas when supplying your own writable connection.
+
+### Read-only access and migrations
+
+`search`, `review` (all views), `check`, `inspect` and their tool calls read a
+query-only snapshot in memory. Reads leave the database, spell root and Git
+history unchanged. Inspect does not log a read event. Snapshots include
+committed changes from an active WAL. A detached WAL without its shared-memory
+index requires recovery by a writer. Allow memory for a copy of the database.
+
+The first write creates the database. A missing database on a read exits 3.
+Compatible older databases, including notes without a reason column, remain
+readable. If a query requires a missing table, the CLI exits 1 and suggests
+`ghostpaw-grimoire migrate`. This command creates or upgrades the database
+without initializing spells or Git. With `--json` it returns `ok`, `before` and
+`after`. The numbers are SQLite schema counters local to that database.
+Writes print one upgrade notice to stderr when an existing schema changes.
+
+Use `--read-only` to refuse all writes, including `migrate`, direct tool calls
+and every `scout` action. `mcp --read-only` applies the same restriction.
+The server opens and closes file connections per call and keeps `:memory:`
+state for the session. See [the file API](docs/HUMAN.md#read-only-files).
 
 ## CLI
 
 ```text
+ghostpaw-grimoire migrate [--json]
+ghostpaw-grimoire --read-only mcp
 ghostpaw-grimoire search <query>
 ghostpaw-grimoire review <check|chapters|health|resonance|notes|drafts|validation|provenance|index>
 ghostpaw-grimoire inspect <path>

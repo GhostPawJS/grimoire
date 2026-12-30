@@ -21,7 +21,7 @@ export const grimoireSkillSpec = {
 
 ## Running inside sandboxed agent harnesses
 
-Inside a Codex CLI \`--sandbox workspace-write\` session, the database and its
+For writes inside a Codex CLI \`--sandbox workspace-write\` session, the database and its
 parent directory must be inside a writable root, including SQLite's \`-wal\` and
 \`-shm\` side files. A default DB under \`~/.ghostpaw\` outside those roots can fail
 with \`SQLITE_CANTOPEN\` or \`EPERM\` (often exit 70; directory creation failures
@@ -43,7 +43,7 @@ Alternatively, set \`sandbox_workspace_write.writable_roots\` in
 writable_roots = ["/absolute/dir-with-db"]
 \`\`\`
 
-The spell root and Git directory must also be inside writable roots. Select
+For writes, the spell root and Git directory must also be inside writable roots. Select
 \`--root ./state/spells\` (or \`GHOSTPAW_GRIMOIRE_ROOT\`) as well as \`--db\`;
 \`--db\` alone does not relocate the spell root. Git defaults to
 \`<root>/.grimoire-git\`; keep it there or select a writable directory with

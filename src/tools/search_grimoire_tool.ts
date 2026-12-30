@@ -2,7 +2,7 @@ import { buildIndex } from '../indexing/build_index.ts';
 import { scoreSearch } from '../indexing/score_search.ts';
 import type { IndexEntry } from '../indexing/types.ts';
 import { translateToolError } from './tool_errors.ts';
-import { arraySchema, defineGrimoireTool, objectSchema, stringSchema } from './tool_metadata.ts';
+import { arraySchema, defineOperation, objectSchema, stringSchema } from './tool_metadata.ts';
 import { searchGrimoireToolName } from './tool_names.ts';
 import { honeNext, inspectSpellNext, reviewViewNext } from './tool_next.ts';
 import { toIndexEntryRef } from './tool_ref.ts';
@@ -13,20 +13,11 @@ import { toolSuccess, toolWarning } from './tool_types.ts';
 type SearchInput = { query: string; chapters?: string[] };
 type SearchData = { results: (IndexEntry & { score: number })[]; count: number };
 
-export const searchGrimoireTool = defineGrimoireTool<SearchInput, ToolResult<SearchData>>({
+export const searchGrimoireOperation = defineOperation<SearchInput, ToolResult<SearchData>>({
 	name: searchGrimoireToolName,
 	description: 'Search spell names, descriptions, and bodies.',
-	whenToUse: 'Find spells by topic or partial name.',
-	whenNotToUse: 'Inspect known paths with inspect_grimoire_item.',
 	sideEffects: 'none',
 	readOnly: true,
-	supportsClarification: false,
-	targetKinds: ['spell'],
-	inputDescriptions: {
-		query: 'Terms with stemming and fuzzy name/description matching.',
-		chapters: 'Optional list of chapters to restrict the search to.',
-	},
-	outputDescription: 'Matching spell metadata.',
 	inputSchema: objectSchema(
 		{
 			query: stringSchema('Search query'),
@@ -62,3 +53,19 @@ export const searchGrimoireTool = defineGrimoireTool<SearchInput, ToolResult<Sea
 		}
 	},
 });
+
+export const searchGrimoireTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	SearchInput,
+	ToolResult<SearchData>
+> = {
+	...searchGrimoireOperation,
+	whenToUse: 'Find spells by topic or partial name.',
+	whenNotToUse: 'Inspect known paths with inspect_grimoire_item.',
+	supportsClarification: false,
+	targetKinds: ['spell'],
+	inputDescriptions: {
+		query: 'Terms with stemming and fuzzy name/description matching.',
+		chapters: 'Optional list of chapters to restrict the search to.',
+	},
+	outputDescription: 'Matching spell metadata.',
+};

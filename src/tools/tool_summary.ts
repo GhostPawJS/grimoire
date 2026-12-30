@@ -1,6 +1,11 @@
+function formatCount(n: number, singular: string, plural = `${singular}s`): string {
+	return `${n} ${n === 1 ? singular : plural}`;
+}
+
+export { formatCount as count };
+
 export function summarizeCount(count: number, singular: string, plural = `${singular}s`): string {
-	if (count === 1) return `Found 1 ${singular}.`;
-	return `Found ${count} ${plural}.`;
+	return `Found ${formatCount(count, singular, plural)}.`;
 }
 
 export function summarizeSpellAction(action: string, path: string): string {

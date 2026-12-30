@@ -24,15 +24,24 @@ export interface ToolCliOptions<TCtx> {
 	) => string;
 	tools: readonly SurfaceTool<TCtx>[];
 	cliOnly?: readonly SurfaceTool<TCtx>[];
-	openContext(opts: {
-		db?: string;
-		root?: string;
-		gitDir?: string;
-		readOnly?: boolean;
-	}): TCtx | Promise<TCtx>;
+	openContext(
+		opts: {
+			db?: string;
+			root?: string;
+			gitDir?: string;
+			readOnly?: boolean;
+			migrate?: boolean;
+		},
+		report?: (before: number, after: number) => void,
+	): TCtx | Promise<TCtx>;
 	closeContext?: (ctx: TCtx) => void | Promise<void>;
 	commands?: {
-		mcp?: (opts: { db?: string; root?: string; gitDir?: string }) => unknown | Promise<unknown>;
+		mcp?: (opts: {
+			readOnly?: boolean;
+			db?: string;
+			root?: string;
+			gitDir?: string;
+		}) => unknown | Promise<unknown>;
 		skill?: (args: string[]) => string | Promise<string>;
 	};
 	stdin?: Readable & { isTTY?: boolean };
@@ -44,32 +53,37 @@ export async function runToolCli<TCtx>(
 	options: ToolCliOptions<TCtx>,
 ): Promise<number> {
 	const original = options;
+	const end = argv.indexOf('--');
+	const globals = argv.slice(0, end < 0 ? argv.length : end);
+	const readOnly = globals.includes('--read-only');
+	if (readOnly) argv = argv.filter((arg, i) => arg !== '--read-only' || (end >= 0 && i > end));
 	options = {
 		...options,
-		openContext: (opts) => {
+		openContext: (opts, report) => {
+			if (readOnly && !opts.readOnly) throw new CliUsageError('--read-only refuses writes');
 			const path = opts.db === undefined ? original.defaultDbPath?.() : undefined;
-			const end = argv.indexOf('--');
 			if (
 				path &&
 				process.env.GHOSTPAW_QUIET !== '1' &&
-				!argv.slice(0, end < 0 ? argv.length : end).some((arg) => arg === '-q' || arg === '--quiet')
+				!globals.some((arg) => arg === '-q' || arg === '--quiet')
 			)
 				(original.stderr ?? process.stderr).write(`using default db ${path}\n`);
-			return original.openContext(opts);
+			return original.openContext(opts, (before, after) => {
+				if (before && before !== after)
+					(original.stderr ?? process.stderr).write(
+						`Grimoire database schema upgraded (${before} -> ${after}).\n`,
+					);
+				report?.(before, after);
+			});
 		},
 	};
-	const end = argv.indexOf('--');
-	if (
-		argv
-			.slice(0, end < 0 ? argv.length : end)
-			.some((arg) => ['--version', '-V', '-v'].includes(arg))
-	) {
+	if (globals.some((arg) => ['--version', '-V', '-v'].includes(arg))) {
 		(options.stdout ?? process.stdout).write(
 			cliVersionOutput(options.version, argv, { bin: options.bin }),
 		);
 		return 0;
 	}
-	const modern = await runCliCommand(argv, options);
+	const modern = await runCliCommand(argv, options, readOnly);
 	if (modern !== undefined) return modern;
 	const explicitJson = argv.includes('--json') && !argv.includes('tools');
 	const stdout = options.stdout ?? process.stdout;
@@ -93,7 +107,7 @@ export async function runToolCli<TCtx>(
 		return code;
 	};
 	const failCause = (cause: unknown) =>
-		fail(errorMessage(cause), cause instanceof CliUsageError ? 2 : 70);
+		fail(errorMessage(cause), (cause as { exitCode?: number })?.exitCode ?? 70);
 	for (let i = 0; i < args.length; i++) {
 		const token = args[i] as string;
 		if (token === '--') break;
@@ -156,7 +170,7 @@ export async function runToolCli<TCtx>(
 		} catch (cause) {
 			return failCause(cause);
 		}
-		await options.commands.mcp(ctxOptions);
+		await options.commands.mcp(readOnly ? { ...ctxOptions, readOnly } : ctxOptions);
 		return 0;
 	}
 	const name = command === 'call' || command === 'describe' ? args.shift() : command;
@@ -175,6 +189,7 @@ export async function runToolCli<TCtx>(
 		);
 		return 0;
 	}
+	if (readOnly && !tool.readOnly) return fail('--read-only refuses writes');
 	let input: unknown = {};
 	try {
 		if (command === 'call') {
@@ -246,9 +261,7 @@ export async function runToolCli<TCtx>(
 	try {
 		context = await options.openContext({
 			...ctxOptions,
-			...(tool.name === 'review_grimoire' && (input as Record<string, unknown>).view === 'check'
-				? { readOnly: true }
-				: {}),
+			...(tool.readOnly ? { readOnly: true } : {}),
 		});
 	} catch (cause) {
 		return failCause(cause);
@@ -265,6 +278,8 @@ export async function runToolCli<TCtx>(
 			return 3;
 		if (!isErrorResult(result)) return 0;
 		const code = (result as { error?: { code?: string } }).error?.code;
+		if (code === 'invalid_state' && tool.readOnly)
+			stderr.write(`${(result as { summary: string }).summary}\n`);
 		return cliErrorCode(code) ?? 1;
 	} catch (cause) {
 		return failCause(cause);

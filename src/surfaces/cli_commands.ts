@@ -58,6 +58,7 @@ export function cliCommands<T>(tools: readonly SurfaceTool<T>[]) {
 export async function runCliCommand<T>(
 	argv: string[],
 	options: ToolCliOptions<T>,
+	readOnly = false,
 ): Promise<number | undefined> {
 	const stdout = options.stdout ?? process.stdout;
 	const stderr = options.stderr ?? process.stderr;
@@ -151,6 +152,23 @@ export async function runCliCommand<T>(
 			args.shift();
 		}
 		if (!args.length) help = true;
+		if (args[0] === 'migrate') {
+			if (args.length > 1) throw new CliUsageError('Unexpected migrate argument');
+			if (help)
+				stdout.write(
+					`Usage: ${options.bin} migrate [--json]\nCreate or upgrade the database schema.\n`,
+				);
+			else {
+				const ctx = await options.openContext(
+					{ ...contextOptions(), migrate: true },
+					(before, after) => {
+						if (json) stdout.write(`${JSON.stringify({ ok: true, before, after })}\n`);
+					},
+				);
+				await options.closeContext?.(ctx);
+			}
+			return 0;
+		}
 		const entry = tree.find((command) =>
 			command.path.split(' ').every((part, i) => args[i] === part),
 		);
@@ -241,7 +259,7 @@ export async function runCliCommand<T>(
 			stdout.write(
 				entry
 					? renderCliHelp(specFor(entry))
-					: `${options.bin} ${options.version}\n${options.description}\n${options.describeDb ? `\n${options.describeDb(contextOptions())}\n` : ''}\nCommands:\n${matches.map((command) => `  ${command.path}  ${command.description}`).join('\n')}\n  mcp, skill, tools [--json], describe <tool>, call <tool> [JSON|-], completions <bash|zsh|fish>, version\nGlobal flags: --db <path>, --root <path>, --git-dir <path>, --json, -q, --quiet, --compact, --help/-h, --version/-V/-v, --no-color\n`,
+					: `${options.bin} ${options.version}\n${options.description}\n${options.describeDb ? `\n${options.describeDb(contextOptions())}\n` : ''}\nCommands:\n${matches.map((command) => `  ${command.path}  ${command.description}`).join('\n')}\n  migrate  Create or upgrade the database schema.\n  mcp, skill, tools [--json], describe <tool>, call <tool> [JSON|-], completions <bash|zsh|fish>, version\nGlobal flags: --read-only, --db <path>, --root <path>, --git-dir <path>, --json, -q, --quiet, --compact, --help/-h, --version/-V/-v, --no-color\n`,
 			);
 			return 0;
 		}
@@ -267,6 +285,7 @@ export async function runCliCommand<T>(
 			return 0;
 		}
 		if (!entry) throw new CliUsageError(`Unknown command: ${args.join(' ')}`);
+		if (readOnly && !entry.tool.readOnly) throw new CliUsageError('--read-only refuses writes');
 		const rest = args.slice(entry.path.split(' ').length);
 		let base: unknown = {};
 		const spec = specFor(entry);
@@ -357,9 +376,7 @@ export async function runCliCommand<T>(
 		}
 		const context = await options.openContext({
 			...contextOptions(),
-			...(entry.tool.name === 'review_grimoire' && input.view === 'check'
-				? { readOnly: true }
-				: {}),
+			...(entry.tool.readOnly ? { readOnly: true } : {}),
 		});
 		try {
 			if (hone && !all && !(input as { paths?: string[] }).paths?.length) {
@@ -413,7 +430,7 @@ export async function runCliCommand<T>(
 	} catch (error) {
 		return fail(
 			errorMessage(error),
-			error instanceof CliUsageError ? 2 : 70,
+			(error as { exitCode?: number })?.exitCode ?? 70,
 			error instanceof CliUsageError ? error.errorCode : 'internal_error',
 		);
 	}

@@ -31,6 +31,7 @@ export type RenderedContent = {
 };
 
 export type ListSpellsOptions = {
+	gitDir?: string | undefined;
 	chapters?: string[];
 };
 

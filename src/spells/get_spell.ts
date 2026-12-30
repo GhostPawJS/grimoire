@@ -32,7 +32,7 @@ export function getSpell(root: string, path: string, db?: GrimoireDb, gitDir?: s
 		: {};
 	const rank = ranks[path] ?? 0;
 
-	if (db) {
+	if (db?.prepare('PRAGMA query_only').get()?.query_only === 0) {
 		logEvent(db, { spell: path, event: 'read' });
 	}
 

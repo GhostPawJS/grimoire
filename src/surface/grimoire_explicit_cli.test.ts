@@ -80,6 +80,7 @@ test('default DB notices and explicit refusal preserve CLI output and avoid defa
 			0,
 		],
 		[['mcp'], { GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT: '1' }, false, 2],
+		[['migrate'], { GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT: '1' }, false, 2],
 		[
 			['review', 'index'],
 			{ GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT: '1', GHOSTPAW_GRIMOIRE_DB: ':memory:' },
@@ -92,6 +93,13 @@ test('default DB notices and explicit refusal preserve CLI output and avoid defa
 	] as [string[], NodeJS.ProcessEnv, boolean, number][]) {
 		const f = fixture();
 		try {
+			if (
+				status === 0 &&
+				args[0] === 'review' &&
+				!args.includes('--db') &&
+				!extra.GHOSTPAW_GRIMOIRE_DB
+			)
+				assert.equal(f.run(['migrate']).status, 0);
 			const result = f.run(args, extra);
 			assert.equal(result.status, status, result.stderr);
 			assert.equal(result.stderr.includes('using default db '), notice, args.join(' '));
@@ -259,7 +267,7 @@ for (const isTTY of [true, false]) {
 	test(`quiet inspect, hone and update preserve ${isTTY ? 'terminal' : 'piped'} stdout and omit the default DB notice`, () => {
 		const f = fixture();
 		try {
-			// Inspect records reads and computes time-decayed resonance. Keep each read at seal time.
+			// Inspect computes time-decayed resonance. Keep each read at seal time.
 			const env = {
 				NODE_OPTIONS: `--import=data:text/javascript,Date.now=()=>1700000000000;process.stdout.isTTY=${isTTY}`,
 			};
@@ -303,6 +311,36 @@ test('note drop help and missing-source error show the same required flag', () =
 		assert.equal(missing.status, 2);
 		assert.ok(missing.stderr.includes('Missing required argument: source'));
 		assert.ok(missing.stderr.includes(usage));
+	} finally {
+		f.close();
+	}
+});
+
+test('mcp --read-only serves reads and rejects writes without initializing spells', () => {
+	const f = fixture();
+	try {
+		const db = join(f.dir, 'state.db');
+		assert.equal(f.run(['--db', db, 'migrate']).status, 0);
+		const input = [
+			{ method: 'initialize' },
+			{
+				method: 'tools/call',
+				params: { name: 'drop_note', arguments: { source: 'test', content: 'blocked' } },
+			},
+			{ method: 'tools/call', params: { name: 'review_grimoire', arguments: { view: 'notes' } } },
+		]
+			.map((request, id) => JSON.stringify({ jsonrpc: '2.0', id, ...request }))
+			.join('\n');
+		const result = f.run(['mcp', '--db', db, '--read-only'], {}, input);
+		assert.equal(result.status, 0, result.stderr);
+		const replies = result.stdout
+			.trim()
+			.split('\n')
+			.map((line) => JSON.parse(line).result);
+		assert.equal(replies[1].isError, true);
+		assert.match(replies[1].content[0].text, /--read-only/);
+		assert.equal(replies[2].structuredContent.data.total, 0);
+		assert.equal(existsSync(f.env.GHOSTPAW_GRIMOIRE_ROOT), false);
 	} finally {
 		f.close();
 	}

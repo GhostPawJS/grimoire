@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import type { GrimoireDb } from '../database.ts';
 import { history } from '../git/history.ts';
 import type { ToolResult } from './tool_types.ts';
@@ -64,15 +65,36 @@ export interface GrimoireToolDefinition<
 // biome-ignore lint/suspicious/noExplicitAny: registry needs to hold heterogeneous tool definitions
 export type ToolDefinitionRegistry = readonly GrimoireToolDefinition<any, any>[];
 
+// CLI and MCP expose just the executable part of a tool. Keep the extra
+// library documentation tree-shakeable without duplicating handlers.
+type Operation<I, R extends ToolResult<unknown>> = Pick<
+	GrimoireToolDefinition<I, R>,
+	'name' | 'description' | 'sideEffects' | 'readOnly' | 'inputSchema' | 'handler'
+>;
+
 export function defineGrimoireTool<TInput, TResult extends ToolResult<unknown>>(
 	tool: GrimoireToolDefinition<TInput, TResult>,
 ): GrimoireToolDefinition<TInput, TResult> {
+	return defineOperation(tool);
+}
+
+export function defineOperation<I, R extends ToolResult<unknown>>(
+	tool: GrimoireToolDefinition<I, R>,
+): GrimoireToolDefinition<I, R>;
+export function defineOperation<I, R extends ToolResult<unknown>>(
+	tool: Operation<I, R>,
+): Operation<I, R>;
+export function defineOperation<TInput, TResult extends ToolResult<unknown>>(
+	tool: Operation<TInput, TResult>,
+): Operation<TInput, TResult> {
 	const handler = tool.handler;
 	return {
 		...tool,
 		handler(ctx, input) {
 			const failure = validateToolInput(tool.inputSchema, input);
 			if (failure) return failure as TResult;
+			if (tool.readOnly && !ctx.gitDir)
+				ctx = { ...ctx, gitDir: resolve(ctx.root, '.grimoire-git') };
 			const action = (input as { action?: string }).action;
 			const writesSpell =
 				['inscribe_spell', 'update_spell', 'hone_spell', 'manage_spell'].includes(tool.name) ||

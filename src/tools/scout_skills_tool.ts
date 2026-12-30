@@ -5,7 +5,7 @@ import { scout } from '../scouting/scout.ts';
 import { sharedGitWarning } from './shared_git_warning.ts';
 import { translateToolError } from './tool_errors.ts';
 import type { GrimoireToolContext } from './tool_metadata.ts';
-import { defineGrimoireTool, enumSchema, objectSchema, stringSchema } from './tool_metadata.ts';
+import { defineOperation, enumSchema, objectSchema, stringSchema } from './tool_metadata.ts';
 import { scoutSkillsToolName } from './tool_names.ts';
 import { inspectSpellNext, useToolNext } from './tool_next.ts';
 import { toSpellPathRef, toSpellRef } from './tool_ref.ts';
@@ -19,23 +19,14 @@ type ScoutInput =
 	| { action: 'check_updates' }
 	| { action: 'apply_update'; path: string; strict?: boolean };
 
-export const scoutSkillsTool = defineGrimoireTool<ScoutInput, ToolResult<Record<string, unknown>>>({
+export const scoutSkillsOperation = defineOperation<
+	ScoutInput,
+	ToolResult<Record<string, unknown>>
+>({
 	name: scoutSkillsToolName,
 	description: 'Scout, search, adopt, and update spells from external sources.',
-	whenToUse: 'Find, import, or update external skills.',
-	whenNotToUse: 'Write locally with inscribe_spell or hone_spell.',
 	sideEffects: 'writes_state',
 	readOnly: false,
-	supportsClarification: false,
-	targetKinds: ['spell', 'provenance'],
-	inputDescriptions: {
-		action: 'Import, search, check, or apply updates.',
-		source: 'Adopt source.',
-		chapter: 'Adoption chapter.',
-		query: 'Search query (search only).',
-		path: 'Spell path to update (apply_update only).',
-	},
-	outputDescription: 'Imported spells, matches, or update results.',
 	inputSchema: objectSchema(
 		{
 			strict: {
@@ -201,3 +192,22 @@ export const scoutSkillsTool = defineGrimoireTool<ScoutInput, ToolResult<Record<
 		}
 	},
 });
+
+export const scoutSkillsTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	ScoutInput,
+	ToolResult<Record<string, unknown>>
+> = {
+	...scoutSkillsOperation,
+	whenToUse: 'Find, import, or update external skills.',
+	whenNotToUse: 'Write locally with inscribe_spell or hone_spell.',
+	supportsClarification: false,
+	targetKinds: ['spell', 'provenance'],
+	inputDescriptions: {
+		action: 'Import, search, check, or apply updates.',
+		source: 'Adopt source.',
+		chapter: 'Adoption chapter.',
+		query: 'Search query (search only).',
+		path: 'Spell path to update (apply_update only).',
+	},
+	outputDescription: 'Imported spells, matches, or update results.',
+};

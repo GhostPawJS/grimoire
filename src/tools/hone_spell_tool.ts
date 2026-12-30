@@ -13,7 +13,7 @@ import { spellWriteData } from './spell_write_data.ts';
 import { translateToolError } from './tool_errors.ts';
 import {
 	arraySchema,
-	defineGrimoireTool,
+	defineOperation,
 	integerSchema,
 	objectSchema,
 	stringSchema,
@@ -41,21 +41,11 @@ type HoneData = {
 	distilledNoteIds: number[];
 };
 
-export const honeSpellTool = defineGrimoireTool<HoneInput, ToolResult<HoneData>>({
+export const honeSpellOperation = defineOperation<HoneInput, ToolResult<HoneData>>({
 	name: honeSpellToolName,
 	description: 'Seal pending spell changes into a git commit, advancing spell ranks.',
-	whenToUse: 'Checkpoint edits from update_spell; note_ids records absorbed notes.',
-	whenNotToUse: 'No edits or absorbed notes.',
 	sideEffects: 'writes_state',
 	readOnly: false,
-	supportsClarification: false,
-	targetKinds: ['spell'],
-	inputDescriptions: {
-		paths: 'Spell paths; omitted seals all pending changes.',
-		message: 'Commit message.',
-		note_ids: 'IDs of notes absorbed into this seal.',
-	},
-	outputDescription: 'Commit, sealed paths, ranks, tiers, and distilled note IDs.',
 	inputSchema: objectSchema(
 		{
 			paths: arraySchema(stringSchema('Spell path'), 'Spell paths to seal'),
@@ -174,3 +164,20 @@ export const honeSpellTool = defineGrimoireTool<HoneInput, ToolResult<HoneData>>
 		}
 	},
 });
+
+export const honeSpellTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	HoneInput,
+	ToolResult<HoneData>
+> = {
+	...honeSpellOperation,
+	whenToUse: 'Checkpoint edits from update_spell; note_ids records absorbed notes.',
+	whenNotToUse: 'No edits or absorbed notes.',
+	supportsClarification: false,
+	targetKinds: ['spell'],
+	inputDescriptions: {
+		paths: 'Spell paths; omitted seals all pending changes.',
+		message: 'Commit message.',
+		note_ids: 'IDs of notes absorbed into this seal.',
+	},
+	outputDescription: 'Commit, sealed paths, ranks, tiers, and distilled note IDs.',
+};

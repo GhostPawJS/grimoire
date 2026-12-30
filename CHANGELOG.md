@@ -4,6 +4,15 @@ All notable changes are documented here using [Keep a Changelog 1.1.0](https://k
 
 ## [Unreleased]
 
+### Added
+
+- Add `--read-only` for CLI and MCP, `migrate [--json]` for explicit schema upgrades, and file and context openers in `@ghostpaw/grimoire/mcp`.
+- Report existing database schema upgrades once on stderr.
+
+### Fixed
+
+- Read commands and file-backed MCP reads now use query-only snapshots without creating state or migrating older databases. Reads through read-only opens record nothing; writable opens still record read events.
+
 ## [0.7.6] - 2026-12-26
 
 ### Fixed

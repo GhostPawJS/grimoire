@@ -36,15 +36,15 @@ export function initNoteTables(db: GrimoireDb): void {
 	const exists = db.prepare('SELECT 1 FROM sqlite_master WHERE name = ?');
 	const createTable = `
 		CREATE TABLE IF NOT EXISTS spell_notes (
-			id            INTEGER PRIMARY KEY,
-			source        TEXT    NOT NULL,
-			source_id     TEXT,
-			content       TEXT    NOT NULL,
-			domain        TEXT,
-			status        TEXT    NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','distilled','expired')),
-			distilled_by  TEXT,
-			created_at    INTEGER NOT NULL,
-			reason        TEXT
+			id INTEGER PRIMARY KEY,
+			source TEXT NOT NULL,
+			source_id TEXT,
+			content TEXT NOT NULL,
+			domain TEXT,
+			status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','distilled','expired')),
+			distilled_by TEXT,
+			created_at INTEGER NOT NULL,
+			reason TEXT
 		)
 	`;
 	const createIndex = `

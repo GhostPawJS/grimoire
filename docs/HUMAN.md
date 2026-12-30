@@ -43,6 +43,30 @@ CLIs, backends, or custom interfaces.
 Root re-exports also surface concrete error classes without the `errors.`
 prefix.
 
+## Read-only files
+
+Use the Node file openers from the `/mcp` entry point independently of a server.
+
+```ts
+import { read } from '@ghostpaw/grimoire';
+import { openGrimoireDb } from '@ghostpaw/grimoire/mcp';
+
+const db = await openGrimoireDb('./state/grimoire.db', true);
+try {
+  console.log(read.pendingNotes(db));
+} finally {
+  db.close();
+}
+```
+
+For tool handlers, use `await openGrimoireContext({ dbPath, root, readOnly: true })`
+and close `context.db` when finished. A file read copies a consistent snapshot
+into memory and enables SQLite query-only mode. Open again to see later commits.
+Supplying an existing connection leaves its permissions and lifetime with the
+caller. To initialize or upgrade a file explicitly, run
+`ghostpaw-grimoire --db ./state/grimoire.db migrate --json`. Repeating it on a
+current file returns matching `before` and `after` schema counters.
+
 ## Minimal Session
 
 ```ts

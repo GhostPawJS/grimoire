@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
+import { createTestDb } from '../lib/test-db.ts';
 import { createTestRoot } from '../lib/test-root.ts';
 import { inspectGrimoireItemTool } from './inspect_grimoire_item_tool.ts';
 
@@ -85,5 +86,45 @@ describe('inspectGrimoireItemTool', () => {
 		assert.equal(result.ok, false);
 		if (result.ok) return;
 		assert.equal(result.outcome, 'error');
+	});
+
+	describe('inspect read events', () => {
+		const reads = (db: ReturnType<typeof createTestDb>) =>
+			Number(
+				db
+					.prepare("SELECT count(*) AS c FROM spell_events WHERE spell = ? AND event = 'read'")
+					.get<{ c: number }>('basics/hello-world')?.c,
+			);
+
+		it('records a read event when the database is writable', async () => {
+			const db = createTestDb();
+			try {
+				const before = reads(db);
+				const result = await inspectGrimoireItemTool.handler(
+					{ root, db },
+					{ path: 'basics/hello-world' },
+				);
+				assert.equal(result.ok, true);
+				assert.equal(reads(db), before + 1);
+			} finally {
+				db.close();
+			}
+		});
+
+		it('skips the read event on a query-only connection', async () => {
+			const db = createTestDb();
+			try {
+				db.exec('PRAGMA query_only=ON');
+				const before = reads(db);
+				const result = await inspectGrimoireItemTool.handler(
+					{ root, db },
+					{ path: 'basics/hello-world' },
+				);
+				assert.equal(result.ok, true);
+				assert.equal(reads(db), before);
+			} finally {
+				db.close();
+			}
+		});
 	});
 });

@@ -8154,11 +8154,11 @@
 	},
 	".:public.read.validate": {
 		"kind": "value",
-		"type": "(root: string, path: string, options?: { strict?: boolean; }) => SpellValidationResult"
+		"type": "(root: string, path: string, options?: { strict?: boolean; gitDir?: string | undefined; }) => SpellValidationResult"
 	},
 	".:public.read.validateAll": {
 		"kind": "value",
-		"type": "(root: string, options?: { strict?: boolean; }) => SpellValidationResult[]"
+		"type": "(root: string, options?: { strict?: boolean; gitDir?: string | undefined; }) => SpellValidationResult[]"
 	},
 	".:public.read.validateSkillMd": {
 		"kind": "value",
@@ -10501,6 +10501,10 @@
 			"chapters": {
 				"type": "string[] | undefined",
 				"optional": true
+			},
+			"gitDir": {
+				"type": "string | undefined",
+				"optional": true
 			}
 		},
 		"definition": "type index$3_ListSpellsOptions = ListSpellsOptions;",
@@ -10515,9 +10519,13 @@
 			"chapters": {
 				"type": "string[] | undefined",
 				"optional": true
+			},
+			"gitDir": {
+				"type": "string | undefined",
+				"optional": true
 			}
 		},
-		"definition": "type ListSpellsOptions = { chapters?: string[]; };"
+		"definition": "type ListSpellsOptions = { gitDir?: string | undefined; chapters?: string[]; };"
 	},
 	".:public.spells.moveSpell": {
 		"kind": "value",
@@ -17102,11 +17110,11 @@
 	},
 	".:public.validation.validate": {
 		"kind": "value",
-		"type": "(root: string, path: string, options?: { strict?: boolean; }) => SpellValidationResult"
+		"type": "(root: string, path: string, options?: { strict?: boolean; gitDir?: string | undefined; }) => SpellValidationResult"
 	},
 	".:public.validation.validateAll": {
 		"kind": "value",
-		"type": "(root: string, options?: { strict?: boolean; }) => SpellValidationResult[]"
+		"type": "(root: string, options?: { strict?: boolean; gitDir?: string | undefined; }) => SpellValidationResult[]"
 	},
 	".:public.validation.ValidationIssue": {
 		"kind": "type",
@@ -17496,6 +17504,12 @@
 		"kind": "string",
 		"value": "2024-11-05"
 	},
+	"./mcp:exports.openGrimoireContext": {
+		"kind": "function"
+	},
+	"./mcp:exports.openGrimoireDb": {
+		"kind": "function"
+	},
 	"./mcp:exports.serveGrimoireMcp": {
 		"kind": "function"
 	},
@@ -17504,13 +17518,43 @@
 	},
 	"./mcp:public.createGrimoireMcpServer": {
 		"kind": "value",
-		"type": "(options?: { db?: GrimoireDb; dbPath?: string; root?: string; gitDir?: string; }) => McpServer",
+		"type": "(options?: ServerOptions) => McpServer",
 		"references": {
-			"GrimoireDb": "./mcp:public.createGrimoireMcpServer.types.GrimoireDb",
-			"McpServer": "./mcp:public.McpServer"
+			"McpServer": "./mcp:public.McpServer",
+			"ServerOptions": "./mcp:public.createGrimoireMcpServer.types.ServerOptions"
 		}
 	},
-	"./mcp:public.createGrimoireMcpServer.types.GrimoireDb": {
+	"./mcp:public.createGrimoireMcpServer.types.ServerOptions": {
+		"kind": "type",
+		"type": "ServerOptions",
+		"members": {
+			"db": {
+				"type": "GrimoireDb | undefined",
+				"optional": true
+			},
+			"dbPath": {
+				"type": "string | undefined",
+				"optional": true
+			},
+			"gitDir": {
+				"type": "string | undefined",
+				"optional": true
+			},
+			"readOnly": {
+				"type": "boolean | undefined",
+				"optional": true
+			},
+			"root": {
+				"type": "string | undefined",
+				"optional": true
+			}
+		},
+		"definition": "interface ServerOptions { db?: GrimoireDb; dbPath?: string; root?: string; gitDir?: string; readOnly?: boolean; }",
+		"references": {
+			"GrimoireDb": "./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb"
+		}
+	},
+	"./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb": {
 		"kind": "type",
 		"type": "GrimoireDb",
 		"members": {
@@ -17529,10 +17573,10 @@
 		},
 		"definition": "type GrimoireDb = { exec(sql: string): void; prepare(sql: string): GrimoireStatement; close(): void; };",
 		"references": {
-			"GrimoireStatement": "./mcp:public.createGrimoireMcpServer.types.GrimoireDb.types.GrimoireStatement"
+			"GrimoireStatement": "./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb.types.GrimoireStatement"
 		}
 	},
-	"./mcp:public.createGrimoireMcpServer.types.GrimoireDb.types.GrimoireStatement": {
+	"./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb.types.GrimoireStatement": {
 		"kind": "type",
 		"type": "GrimoireStatement",
 		"members": {
@@ -17551,11 +17595,11 @@
 		},
 		"definition": "interface GrimoireStatement { run(...params: unknown[]): GrimoireRunResult; get<TRecord extends Record<string, unknown>>(...params: unknown[]): TRecord | undefined; all<TRecord extends Record<string, unknown>>(...params: unknown[]): TRecord[]; }",
 		"references": {
-			"GrimoireRunResult": "./mcp:public.createGrimoireMcpServer.types.GrimoireDb.types.GrimoireStatement.types.GrimoireRunResult",
-			"TRecord": "./mcp:public.createGrimoireMcpServer.types.GrimoireDb.types.GrimoireStatement.types.TRecord"
+			"GrimoireRunResult": "./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb.types.GrimoireStatement.types.GrimoireRunResult",
+			"TRecord": "./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb.types.GrimoireStatement.types.TRecord"
 		}
 	},
-	"./mcp:public.createGrimoireMcpServer.types.GrimoireDb.types.GrimoireStatement.types.GrimoireRunResult": {
+	"./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb.types.GrimoireStatement.types.GrimoireRunResult": {
 		"kind": "type",
 		"type": "GrimoireRunResult",
 		"members": {
@@ -17570,7 +17614,7 @@
 		},
 		"definition": "interface GrimoireRunResult { lastInsertRowid: number | bigint; changes?: number | bigint | undefined; }"
 	},
-	"./mcp:public.createGrimoireMcpServer.types.GrimoireDb.types.GrimoireStatement.types.TRecord": {
+	"./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb.types.GrimoireStatement.types.TRecord": {
 		"kind": "value",
 		"type": "any"
 	},
@@ -17777,11 +17821,25 @@
 		"kind": "value",
 		"type": "any"
 	},
+	"./mcp:public.openGrimoireContext": {
+		"kind": "value",
+		"type": "(options?: { db?: GrimoireDb; dbPath?: string; root?: string; gitDir?: string; readOnly?: boolean; }) => Promise<{ root: string; db: GrimoireDb; gitDir: string; gitDirExplicit: boolean; }>",
+		"references": {
+			"GrimoireDb": "./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb"
+		}
+	},
+	"./mcp:public.openGrimoireDb": {
+		"kind": "value",
+		"type": "(path: string, readOnly?: boolean) => Promise<GrimoireDb>",
+		"references": {
+			"GrimoireDb": "./mcp:public.createGrimoireMcpServer.types.ServerOptions.types.GrimoireDb"
+		}
+	},
 	"./mcp:public.serveGrimoireMcp": {
 		"kind": "value",
-		"type": "(options?: { db?: GrimoireDb; dbPath?: string; root?: string; gitDir?: string; }) => Promise<void>",
+		"type": "(options?: ServerOptions) => Promise<void>",
 		"references": {
-			"GrimoireDb": "./mcp:public.createGrimoireMcpServer.types.GrimoireDb"
+			"ServerOptions": "./mcp:public.createGrimoireMcpServer.types.ServerOptions"
 		}
 	},
 	"./mcp:public.serveMcpStdio": {

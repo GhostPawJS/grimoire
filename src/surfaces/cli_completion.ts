@@ -4,8 +4,8 @@ interface CompletionCommand {
 }
 
 export function cliCompletion(bin: string, shell: string, commands: CompletionCommand[]): string {
-	const nouns = [...new Set(commands.map((command) => command.path.split(' ')[0]))];
-	const globals = '--help --json -q --quiet --compact --root --db --git-dir';
+	const nouns = ['migrate', ...new Set(commands.map((command) => command.path.split(' ')[0]))];
+	const globals = '--help --json -q --quiet --compact --root --db --git-dir --read-only';
 	const cases = nouns.map((noun) => {
 		const verbs = commands
 			.filter((command) => command.path.startsWith(`${noun} `))
@@ -50,6 +50,6 @@ compdef _grimoire_complete ${aliases}
 `;
 	return `${aliases
 		.split(' ')
-		.map((name) => `complete -c ${name} -f -a '${nouns.join(' ')}'`)
+		.map((name) => `complete -c ${name} -f -a '${nouns.join(' ')} --read-only'`)
 		.join('\n')}\n`;
 }

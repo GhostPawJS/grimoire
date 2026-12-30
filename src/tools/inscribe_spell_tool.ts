@@ -4,7 +4,7 @@ import { inscribe } from '../spells/inscribe.ts';
 import type { DuplicationWarning, Spell } from '../spells/types.ts';
 import { sharedGitWarning } from './shared_git_warning.ts';
 import { translateToolError } from './tool_errors.ts';
-import { defineGrimoireTool, objectSchema, stringSchema } from './tool_metadata.ts';
+import { defineOperation, objectSchema, stringSchema } from './tool_metadata.ts';
 import { inscribeSpellToolName } from './tool_names.ts';
 import { inspectSpellNext, searchNext } from './tool_next.ts';
 import { toSpellRef } from './tool_ref.ts';
@@ -33,25 +33,14 @@ type InscribeToolData = {
 	warnings: DuplicationWarning[];
 };
 
-export const inscribeSpellTool = defineGrimoireTool<
+export const inscribeSpellOperation = defineOperation<
 	InscribeToolInput,
 	ToolResult<InscribeToolData>
 >({
 	name: inscribeSpellToolName,
 	description: 'Create a spell from SKILL.md content (YAML frontmatter and Markdown).',
-	whenToUse: 'Create a spell.',
-	whenNotToUse: 'Edit with update_spell, then seal with hone_spell.',
 	sideEffects: 'writes_state',
 	readOnly: false,
-	supportsClarification: false,
-	targetKinds: ['spell'],
-	inputDescriptions: {
-		force: 'Overwrite the target spell.',
-		name: 'Spell name in kebab-case.',
-		content: 'Full SKILL.md content.',
-		chapter: 'Chapter; defaults to general.',
-	},
-	outputDescription: 'Spell metadata and duplication warnings; verbose adds content.',
 	inputSchema: objectSchema(
 		{
 			strict: {
@@ -131,3 +120,21 @@ export const inscribeSpellTool = defineGrimoireTool<
 		}
 	},
 });
+
+export const inscribeSpellTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	InscribeToolInput,
+	ToolResult<InscribeToolData>
+> = {
+	...inscribeSpellOperation,
+	whenToUse: 'Create a spell.',
+	whenNotToUse: 'Edit with update_spell, then seal with hone_spell.',
+	supportsClarification: false,
+	targetKinds: ['spell'],
+	inputDescriptions: {
+		force: 'Overwrite the target spell.',
+		name: 'Spell name in kebab-case.',
+		content: 'Full SKILL.md content.',
+		chapter: 'Chapter; defaults to general.',
+	},
+	outputDescription: 'Spell metadata and duplication warnings; verbose adds content.',
+};

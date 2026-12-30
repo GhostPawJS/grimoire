@@ -1,8 +1,33 @@
 import type { SurfaceTool } from '../surfaces/surface_types.ts';
+import { dropNoteOperation } from '../tools/drop_note_tool.ts';
+import { honeSpellOperation } from '../tools/hone_spell_tool.ts';
+import { inscribeSpellOperation } from '../tools/inscribe_spell_tool.ts';
+import { inspectGrimoireItemOperation } from '../tools/inspect_grimoire_item_tool.ts';
+import { manageDraftOperation } from '../tools/manage_draft_tool.ts';
+import { manageSpellOperation } from '../tools/manage_spell_tool.ts';
+import { reviewGrimoireOperation } from '../tools/review_grimoire_tool.ts';
+import { runCatalogueOperation } from '../tools/run_catalogue_tool.ts';
+import { scoutSkillsOperation } from '../tools/scout_skills_tool.ts';
+import { searchGrimoireOperation } from '../tools/search_grimoire_tool.ts';
 import type { GrimoireToolContext, JsonSchema } from '../tools/tool_metadata.ts';
-import { grimoireTools } from '../tools/tool_registry.ts';
+import { toolFailure } from '../tools/tool_types.ts';
+import { updateSpellOperation } from '../tools/update_spell_tool.ts';
 import { parseCliTime } from './parse_cli_time.ts';
 import { parseNoteContent } from './parse_note_content.ts';
+
+const operations = [
+	searchGrimoireOperation,
+	reviewGrimoireOperation,
+	inspectGrimoireItemOperation,
+	inscribeSpellOperation,
+	updateSpellOperation,
+	honeSpellOperation,
+	manageSpellOperation,
+	dropNoteOperation,
+	manageDraftOperation,
+	runCatalogueOperation,
+	scoutSkillsOperation,
+] as const;
 
 // Enum values, containers, and array item types do not need repeated prose.
 function compactSchema(schema: JsonSchema, field = true): JsonSchema {
@@ -19,7 +44,7 @@ function compactSchema(schema: JsonSchema, field = true): JsonSchema {
 	return rest;
 }
 
-const grimoireMcpSurfaceTools: readonly SurfaceTool<GrimoireToolContext>[] = grimoireTools.map(
+const grimoireMcpSurfaceTools: readonly SurfaceTool<GrimoireToolContext>[] = operations.map(
 	(tool) => ({
 		name: tool.name,
 		description: tool.description,
@@ -27,7 +52,19 @@ const grimoireMcpSurfaceTools: readonly SurfaceTool<GrimoireToolContext>[] = gri
 		readOnly: tool.readOnly,
 		sideEffects: tool.sideEffects,
 		inputSchema: { ...compactSchema(tool.inputSchema), type: 'object' },
-		handler: tool.handler as SurfaceTool<GrimoireToolContext>['handler'],
+		handler(ctx, input) {
+			const result = tool.handler(ctx, input as never);
+			if (
+				tool.readOnly &&
+				!(result instanceof Promise) &&
+				'error' in result &&
+				/^no such (table|column):/i.test(result.error.message)
+			) {
+				const hint = `${result.error.message}; run ghostpaw-grimoire migrate`;
+				return toolFailure('system', 'invalid_state', hint, hint);
+			}
+			return result;
+		},
 	}),
 );
 

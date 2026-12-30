@@ -1,4 +1,4 @@
-import { type GrimoireError, isGrimoireError } from '../errors.ts';
+import { isGrimoireError } from '../errors.ts';
 import { errorMessage } from '../lib/error_message.ts';
 import { reviewViewNext, searchNext } from './tool_next.ts';
 import type {
@@ -16,57 +16,51 @@ interface TranslateToolErrorOptions {
 	summary?: string;
 }
 
-function mapGrimoireErrorCode(code: string): { kind: ToolErrorKind; toolCode: ToolErrorCode } {
-	switch (code) {
-		case 'GRIMOIRE_CONFLICT':
-			return { kind: 'domain', toolCode: 'conflict' };
-		case 'GRIMOIRE_NOT_FOUND':
-			return { kind: 'domain', toolCode: 'not_found' };
-		case 'GRIMOIRE_VALIDATION':
-			return { kind: 'protocol', toolCode: 'validation_failed' };
-		case 'GRIMOIRE_STATE':
-			return { kind: 'domain', toolCode: 'invalid_state' };
-		default:
-			return { kind: 'system', toolCode: 'system_error' };
-	}
-}
-
-function buildRecoveryHints(error: GrimoireError): ToolNextStepHint[] {
-	if (error.code === 'GRIMOIRE_NOT_FOUND') {
-		return [
-			searchNext('', 'Search for the spell by name to find the correct path.'),
-			reviewViewNext('chapters', 'Browse chapters to find the spell.'),
-		];
-	}
-	return [];
-}
-
 export function translateToolError(
 	error: unknown,
 	options: TranslateToolErrorOptions = {},
 ): ToolFailure {
 	if (isGrimoireError(error)) {
-		const { kind, toolCode } = mapGrimoireErrorCode(error.code);
-		const next = options.next ?? buildRecoveryHints(error);
-		const result = toolFailure(kind, toolCode, options.summary ?? error.message, error.message, {
-			...(options.entities ? { entities: options.entities } : {}),
-			...(next.length > 0 ? { next } : {}),
-		});
-		if (error.code === 'GRIMOIRE_NOT_FOUND') {
-			result.error.recovery = error.message.startsWith('Rollback failed')
-				? 'For rollback, use inspect <path> to find an existing history hash.'
-				: 'Search by name to locate the spell.';
+		const { code, message } = error;
+		const fail = (
+			kind: ToolErrorKind,
+			key: ToolErrorCode,
+			recovery = 'Resolve the reported state or repository configuration and retry.',
+			next?: ToolNextStepHint[],
+		) =>
+			toolFailure(kind, key, options.summary ?? message, message, {
+				entities: options.entities,
+				next: options.next ?? next,
+				recovery,
+			});
+		switch (code) {
+			case 'GRIMOIRE_NOT_FOUND':
+				return fail(
+					'domain',
+					'not_found',
+					message.startsWith('Rollback failed')
+						? 'For rollback, use inspect <path> to find an existing history hash.'
+						: 'Search by name to locate the spell.',
+					[
+						searchNext('', 'Search for the spell by name to find the correct path.'),
+						reviewViewNext('chapters', 'Browse chapters to find the spell.'),
+					],
+				);
+			case 'GRIMOIRE_CONFLICT':
+				return fail(
+					'domain',
+					'conflict',
+					message.includes('force: true')
+						? 'Inspect the existing spell before replacing it.'
+						: 'Choose another target or pass force: true to replace it.',
+				);
+			case 'GRIMOIRE_VALIDATION':
+				return fail('protocol', 'validation_failed', 'Fix the invalid input fields and retry.');
+			case 'GRIMOIRE_STATE':
+				return fail('domain', 'invalid_state');
+			default:
+				return fail('system', 'system_error');
 		}
-		if (error.code === 'GRIMOIRE_CONFLICT')
-			result.error.recovery = error.message.includes('force: true')
-				? 'Inspect the existing spell before replacing it.'
-				: 'Choose another target or pass force: true to replace it.';
-		if (error.code === 'GRIMOIRE_VALIDATION') {
-			result.error.recovery = 'Fix the invalid input fields and retry.';
-		}
-		if (!result.error.recovery)
-			result.error.recovery = 'Resolve the reported state or repository configuration and retry.';
-		return result;
 	}
 	const message = errorMessage(error);
 	return toolFailure(

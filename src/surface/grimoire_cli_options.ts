@@ -7,13 +7,20 @@ import { defaultGrimoireDb } from './default_grimoire_db.ts';
 import { grimoireSurfaceTools } from './grimoire_surface_tools.ts';
 import { noteCliCommands } from './note_cli_commands.ts';
 import { openGrimoireContext } from './open_grimoire_context.ts';
+import { grimoireSchemaChange, openGrimoireDb } from './open_grimoire_db.ts';
 import { renderGrimoireSkillCommand } from './render_grimoire_skill_command.ts';
 import { resolveGrimoireDbPath } from './resolve_grimoire_db_path.ts';
 import { resolveGrimoireRoot } from './resolve_grimoire_root.ts';
 import { serveGrimoireMcp } from './serve_grimoire_mcp.ts';
 
-function contextOptions(options: { db?: string; root?: string; gitDir?: string }) {
+function contextOptions(options: {
+	db?: string;
+	root?: string;
+	gitDir?: string;
+	readOnly?: boolean;
+}) {
 	return {
+		...(options.readOnly ? { readOnly: true } : {}),
 		...(options.db === undefined ? {} : { dbPath: options.db }),
 		...(options.root === undefined ? {} : { root: options.root }),
 		...(options.gitDir === undefined ? {} : { gitDir: options.gitDir }),
@@ -51,11 +58,20 @@ export const grimoireCliOptions: ToolCliOptions<GrimoireToolContext> = {
 		const hash = data?.commitHash || data?.rollbackHash;
 		return `${record.summary}\n${hash ? `${data?.commitHash && record.outcome !== 'no_op' ? 'commit' : 'rollback'} ${hash.slice(0, 8)}\n` : ''}`;
 	},
-	openContext: async (options) => {
-		return openGrimoireContext({
-			...(options.readOnly ? { readOnly: true } : {}),
-			...contextOptions(options),
-		});
+	openContext: async (options, report) => {
+		const path = options.db ?? resolveGrimoireDbPath();
+		// CLI memory reads start with an empty, usable Grimoire and no filesystem state.
+		if (options.readOnly && path === ':memory:') {
+			const db = await openGrimoireDb(path);
+			db.exec('PRAGMA query_only=ON');
+			return openGrimoireContext({ ...contextOptions(options), db });
+		}
+		const ctx = options.migrate
+			? { root: '', db: await openGrimoireDb(path) }
+			: await openGrimoireContext(contextOptions(options));
+		const change = ctx.db && grimoireSchemaChange.get(ctx.db);
+		if (change) report?.(...change);
+		return ctx;
 	},
 	closeContext: (ctx) => ctx.db?.close(),
 	commands: {

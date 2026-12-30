@@ -5,7 +5,7 @@ import { assertNoteIds } from '../notes/assert_note_ids.ts';
 import { translateToolError } from './tool_errors.ts';
 import {
 	arraySchema,
-	defineGrimoireTool,
+	defineOperation,
 	enumSchema,
 	integerSchema,
 	objectSchema,
@@ -28,27 +28,14 @@ type ManageDraftInput =
 	| { action: 'approve'; draftId: number }
 	| { action: 'dismiss'; draftId: number };
 
-export const manageDraftTool = defineGrimoireTool<
+export const manageDraftOperation = defineOperation<
 	ManageDraftInput,
 	ToolResult<Record<string, unknown>>
 >({
 	name: manageDraftToolName,
 	description: 'Submit, approve, or dismiss spell drafts.',
-	whenToUse: 'Propose, approve, or dismiss drafts backed by notes.',
-	whenNotToUse: 'Create directly with inscribe_spell.',
 	sideEffects: 'writes_state',
 	readOnly: false,
-	supportsClarification: false,
-	targetKinds: ['draft'],
-	inputDescriptions: {
-		action: 'Draft action: submit, approve, or dismiss.',
-		title: 'Draft title (submit only).',
-		rationale: 'Why this draft should become a spell (submit only).',
-		noteIds: 'IDs of notes backing this draft (submit only).',
-		chapter: 'Chapter for the potential spell (submit only).',
-		draftId: 'ID of the draft (approve/dismiss only).',
-	},
-	outputDescription: 'The result of the draft action.',
 	inputSchema: objectSchema(
 		{
 			action: enumSchema('Draft action to perform: submit, approve, or dismiss.', [
@@ -122,3 +109,23 @@ export const manageDraftTool = defineGrimoireTool<
 		}
 	},
 });
+
+export const manageDraftTool: import('./tool_metadata.ts').GrimoireToolDefinition<
+	ManageDraftInput,
+	ToolResult<Record<string, unknown>>
+> = {
+	...manageDraftOperation,
+	whenToUse: 'Propose, approve, or dismiss drafts backed by notes.',
+	whenNotToUse: 'Create directly with inscribe_spell.',
+	supportsClarification: false,
+	targetKinds: ['draft'],
+	inputDescriptions: {
+		action: 'Draft action: submit, approve, or dismiss.',
+		title: 'Draft title (submit only).',
+		rationale: 'Why this draft should become a spell (submit only).',
+		noteIds: 'IDs of notes backing this draft (submit only).',
+		chapter: 'Chapter for the potential spell (submit only).',
+		draftId: 'ID of the draft (approve/dismiss only).',
+	},
+	outputDescription: 'The result of the draft action.',
+};

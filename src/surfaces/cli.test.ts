@@ -149,7 +149,7 @@ test('CLI coerces schema flags, aliases, arrays, objects and global options', as
 	]);
 	assert.equal(result.code, 0);
 	assert.equal(result.closes, 1);
-	assert.deepEqual(result.contexts, [{ db: ':memory:' }]);
+	assert.deepEqual(result.contexts, [{ db: ':memory:', readOnly: true }]);
 	assert.deepEqual(JSON.parse(result.out).input, {
 		someValue: 5,
 		enabled: true,

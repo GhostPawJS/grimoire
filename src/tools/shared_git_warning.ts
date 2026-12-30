@@ -11,7 +11,9 @@ export function sharedGitWarning(ctx: GrimoireToolContext): ToolWarning[] {
 	const marker = resolve(legacy, 'MIGRATED_TO');
 	return (!ctx.gitDir || resolve(ctx.gitDir) === destination) &&
 		existsSync(legacy) &&
-		resolveGitDir(ctx.root) === destination &&
+		(ctx.db?.prepare('PRAGMA query_only').get()?.query_only === 1
+			? existsSync(destination)
+			: resolveGitDir(ctx.root) === destination) &&
 		(!existsSync(marker) || readFileSync(marker, 'utf8').trim() !== destination)
 		? [
 				toolWarning(

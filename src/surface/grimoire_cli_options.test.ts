@@ -182,6 +182,7 @@ test('CLI flags, aliases, time formats, group help, and usage hints stay consist
 		0,
 	);
 	assert.deepEqual(contexts.at(-1), {
+		readOnly: true,
 		db: '/tmp/flag.db',
 		root: '/tmp/flag-root',
 		gitDir: '/tmp/flag-git',

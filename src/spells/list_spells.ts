@@ -9,7 +9,9 @@ import type { ListSpellsOptions, Spell } from './types.ts';
 
 export function listSpells(root: string, options?: ListSpellsOptions): Spell[] {
 	const discovered = discoverSpells(root);
-	const ranks = isGitAvailable() ? allRanks({ root }) : {};
+	const ranks = isGitAvailable()
+		? allRanks({ root, ...(options?.gitDir ? { gitDir: options.gitDir } : {}) })
+		: {};
 
 	const results: Spell[] = [];
 	for (const entry of discovered) {

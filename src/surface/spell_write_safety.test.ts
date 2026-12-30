@@ -89,7 +89,7 @@ test('database directory creation and bad parent CLI error', async () => {
 			},
 		});
 		const code = await runToolCli(
-			['--db', join(directory, 'state.db'), '--root', root, 'review', 'chapters'],
+			['--db', join(directory, 'state.db'), '--root', root, 'migrate'],
 			{ ...grimoireCliOptions, stdout: sink, stderr: sink },
 		);
 		assert.equal(code, 2);

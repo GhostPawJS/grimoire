@@ -20,6 +20,7 @@ On Windows, use install.ps1 from the same repository; it also verifies SHA256SUM
 
 ## CLI cheat sheet
 
+Search, review, check and inspect use read-only snapshots. Missing DB exits 3. Use migrate --json to create or upgrade the DB. --read-only refuses writes, including migrate and all scout actions, also with mcp.
 Default DB opens print "using default db <absolute path>" on stderr; suppress with -q/--quiet or GHOSTPAW_QUIET=1.
 GHOSTPAW_GRIMOIRE_REQUIRE_EXPLICIT=1 refuses default DB opens and bare spell hone (exit 2, no writes). Set --db or GHOSTPAW_GRIMOIRE_DB; --root/--git-dir and GHOSTPAW_GRIMOIRE_ROOT/GHOSTPAW_GRIMOIRE_GIT_DIR select spell storage separately.
 Hone paths or --all (every pending edit). Bare hone warns and lists paths; bare hone will require --all in a future minor. --all with paths exits 2. --paths and --note-ids/--note_ids are accepted.
@@ -75,7 +76,7 @@ Grimoire manages local procedural knowledge as spells, notes, and drafts. Search
 
 ## Running inside sandboxed agent harnesses
 
-Inside a Codex CLI `--sandbox workspace-write` session, the database and its
+For writes inside a Codex CLI `--sandbox workspace-write` session, the database and its
 parent directory must be inside a writable root, including SQLite's `-wal` and
 `-shm` side files. A default DB under `~/.ghostpaw` outside those roots can fail
 with `SQLITE_CANTOPEN` or `EPERM` (often exit 70; directory creation failures
@@ -97,7 +98,7 @@ Alternatively, set `sandbox_workspace_write.writable_roots` in
 writable_roots = ["/absolute/dir-with-db"]
 ```
 
-The spell root and Git directory must also be inside writable roots. Select
+For writes, the spell root and Git directory must also be inside writable roots. Select
 `--root ./state/spells` (or `GHOSTPAW_GRIMOIRE_ROOT`) as well as `--db`;
 `--db` alone does not relocate the spell root. Git defaults to
 `<root>/.grimoire-git`; keep it there or select a writable directory with
